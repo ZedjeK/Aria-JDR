@@ -1,0 +1,234 @@
+{
+ "nom": "banc-grenade",
+ "scene": "Combat en cours dans un hangar. Deux gangers au couteau, épaule contre épaule, avancent vers Kaito. Kaito a une grenade à fragmentation à la ceinture. C'est au tour de Kaito.",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "attaquer_zone",
+    {
+     "attaquant": "joueur",
+     "cibles": [
+      "ganger_1",
+      "ganger_2"
+     ],
+     "arme": "Grenade à fragmentation"
+    }
+   ]
+  ],
+  "Boum."
+ ],
+ "actions": [
+  [
+   "tour",
+   "Je dégoupille ma grenade et je la lance sur les deux gangers."
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## La scène\n\nCombat en cours dans un hangar. Deux gangers au couteau, épaule contre épaule, avancent vers Kaito. Kaito a une grenade à fragmentation à la ceinture. C'est au tour de Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[\"combat\"], {\"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je dégoupille ma grenade et je la lance sur les deux gangers."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "rejoindre_combat",
+    "action_combat",
+    "inventaire",
+    "attaquer",
+    "attaquer_zone",
+    "lancer_drone",
+    "stabiliser",
+    "fouiller",
+    "fin_de_tour",
+    "fin_combat",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## La scène\n\nCombat en cours dans un hangar. Deux gangers au couteau, épaule contre épaule, avancent vers Kaito. Kaito a une grenade à fragmentation à la ceinture. C'est au tour de Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[\"combat\"], {\"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je dégoupille ma grenade et je la lance sur les deux gangers."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "attaquer_zone",
+        "arguments": "{\"attaquant\":\"joueur\",\"cibles\":[\"ganger_1\",\"ganger_2\"],\"arme\":\"Grenade à fragmentation\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"attaquant\": \"Kaito\", \"arme\": \"Grenade à fragmentation\", \"competence\": \"Athlétisme\", \"attaque\": {\"jet\": 18, \"valeur\": 35, \"degre\": \"réussite\", \"reussi\": true}, \"issue\": \"réussite\", \"jet_degats\": 9, \"cibles\": [{\"qui\": \"Ganger\", \"esquive\": {\"jet\": 16, \"valeur\": 45, \"degre\": \"réussite majeure\", \"reussi\": true}, \"degats\": 0}, {\"qui\": \"Ganger\", \"esquive\": {\"jet\": 64, \"valeur\": 45, \"degre\": \"échec\", \"reussi\": false}, \"degats_bruts\": 9, \"armure\": 0, \"degats\": 9, \"pv\": 1, \"blessure_grave\": true, \"etat\": \"inconscient\", \"test_constitution\": {\"jet\": 98, \"valeur\": 50, \"degre\": \"échec\", \"reussi\": false}}], \"effets\": [\"Grenade à fragmentation est utilisée : elle ne sert qu'une fois.\"]}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "rejoindre_combat",
+    "action_combat",
+    "inventaire",
+    "attaquer",
+    "attaquer_zone",
+    "lancer_drone",
+    "stabiliser",
+    "fouiller",
+    "fin_de_tour",
+    "fin_combat",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "Boum.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "attaquer_zone",
+     "arguments": {
+      "attaquant": "joueur",
+      "cibles": [
+       "ganger_1",
+       "ganger_2"
+      ],
+      "arme": "Grenade à fragmentation"
+     },
+     "resultat": {
+      "attaquant": "Kaito",
+      "arme": "Grenade à fragmentation",
+      "competence": "Athlétisme",
+      "attaque": {
+       "jet": 18,
+       "valeur": 35,
+       "degre": "réussite",
+       "reussi": true
+      },
+      "issue": "réussite",
+      "jet_degats": 9,
+      "cibles": [
+       {
+        "qui": "Ganger",
+        "esquive": {
+         "jet": 16,
+         "valeur": 45,
+         "degre": "réussite majeure",
+         "reussi": true
+        },
+        "degats": 0
+       },
+       {
+        "qui": "Ganger",
+        "esquive": {
+         "jet": 64,
+         "valeur": 45,
+         "degre": "échec",
+         "reussi": false
+        },
+        "degats_bruts": 9,
+        "armure": 0,
+        "degats": 9,
+        "pv": 1,
+        "blessure_grave": true,
+        "etat": "inconscient",
+        "test_constitution": {
+         "jet": 98,
+         "valeur": 50,
+         "degre": "échec",
+         "reussi": false
+        }
+       }
+      ],
+      "effets": [
+       "Grenade à fragmentation est utilisée : elle ne sert qu'une fois."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## La scène\n\nCombat en cours dans un hangar. Deux gangers au couteau, épaule contre épaule, avancent vers Kaito. Kaito a une grenade à fragmentation à la ceinture. C'est au tour de Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[\"combat\"], {\"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "Je dégoupille ma grenade et je la lance sur les deux gangers."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "attaquer_zone",
+      "arguments": "{\"attaquant\":\"joueur\",\"cibles\":[\"ganger_1\",\"ganger_2\"],\"arme\":\"Grenade à fragmentation\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"attaquant\": \"Kaito\", \"arme\": \"Grenade à fragmentation\", \"competence\": \"Athlétisme\", \"attaque\": {\"jet\": 18, \"valeur\": 35, \"degre\": \"réussite\", \"reussi\": true}, \"issue\": \"réussite\", \"jet_degats\": 9, \"cibles\": [{\"qui\": \"Ganger\", \"esquive\": {\"jet\": 16, \"valeur\": 45, \"degre\": \"réussite majeure\", \"reussi\": true}, \"degats\": 0}, {\"qui\": \"Ganger\", \"esquive\": {\"jet\": 64, \"valeur\": 45, \"degre\": \"échec\", \"reussi\": false}, \"degats_bruts\": 9, \"armure\": 0, \"degats\": 9, \"pv\": 1, \"blessure_grave\": true, \"etat\": \"inconscient\", \"test_constitution\": {\"jet\": 98, \"valeur\": 50, \"degre\": \"échec\", \"reussi\": false}}], \"effets\": [\"Grenade à fragmentation est utilisée : elle ne sert qu'une fois.\"]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Boum."
+  }
+ ],
+ "fil": []
+}

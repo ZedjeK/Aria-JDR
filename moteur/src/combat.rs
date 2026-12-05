@@ -1401,7 +1401,7 @@ impl Default for OptionsZone<'_> {
 // --- Le combat -------------------------------------------------------------------------------------------------
 
 /// Un combat en cours. Les méthodes renvoient des rapports que le MJ raconte.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Combat {
     /// Les dés du combat (ceux de la session, qu'elle lui prête le temps du combat).
     pub des: Des,

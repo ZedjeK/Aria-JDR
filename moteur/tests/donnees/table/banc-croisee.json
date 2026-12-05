@@ -1,0 +1,421 @@
+{
+ "nom": "banc-croisee",
+ "scene": "La Ruche, à la sortie du pont, en plein jour.",
+ "historique": [
+  {
+   "role": "user",
+   "content": "Je passe le pont, direction la Ruche."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "monde",
+      "arguments": "{\"ici\": \"la Ruche\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"quartier\": \"la Ruche\", \"district\": \"la Ceinture\", \"maitre\": \"les Chromés\", \"type\": \"gang\", \"controle\": 6, \"dispute\": true, \"district_domine_par\": \"les Chromés\", \"reputation\": {}, \"commerce\": \"marché noir ouvert\", \"securite\": \"pas de police ; racket et bagarres\", \"place_forte\": \"un tripot des Chromés, où le joueur n'entre pas\", \"rencontre_de_rue\": {\"rencontre\": \"Un junkie en manque brandit une lame et veut ton argent.\", \"famille\": \"danger\", \"pnj\": {\"nom\": \"Tetsuo Inoue\", \"sexe\": \"homme\", \"role\": \"voyou\", \"menace\": \"moyenne\", \"caractere\": \"colérique\", \"signe\": \"une dent en or\"}, \"consigne\": \"Un danger : le joueur choisit comment il réagit. Rien n'est joué d'avance. S'il entre en scène, crée-le avec creer_pnj et « rencontre » à vrai : son nom, son rôle et sa menace sont déjà fixés.\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "À peine le pont passé, un homme te barre la rue, une lame qui tremble au bout du bras. Tetsuo Inoue, en manque, sourit de sa dent en or : « Ton fric. Maintenant. » Que fais-tu ?"
+  }
+ ],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "creer_pnj",
+    {
+     "identifiant": "tetsuo",
+     "nom": "Tetsuo Inoue",
+     "camp": "ennemis",
+     "rencontre": true
+    }
+   ]
+  ],
+  [
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "tetsuo"
+     ]
+    }
+   ]
+  ],
+  "Le combat s'engage."
+ ],
+ "actions": [
+  [
+   "tour",
+   "Je ne lui donne rien : je dégaine et je tire."
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### La trame (pour toi seul)\n\n- L'antagoniste : les Chromés ; derrière, le chef en personne. Il veut s'emparer de quelque chose qui ne lui appartient pas.\n- Acte 1 sur 3. L'antagoniste reste dans l'ombre : le personnage ne croise que ses hommes et ses traces.\n- Ce qu'il doit encore découvrir, que tu sèmes sans jamais le dire : Les Chromés achètent tous les entrepôts du canal, à perte.\n- Tu ne relances jamais la trame de toi-même : la mission principale attend que le joueur y aille. Deviner n'est pas prouver : tant qu'il n'a pas compris, les PNJ nient.\n\n### Le temps qu'il fait\n\n- Automne, couvert.\n- Tu le racontes, tu ne le choisis pas. Les effets ne jouent que dehors.\n\n\n## La scène\n\nLa Ruche, à la sortie du pont, en plein jour.\n\nmonde=True aleatoire=True combat_classique=False familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je passe le pont, direction la Ruche."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "monde",
+        "arguments": "{\"ici\": \"la Ruche\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"quartier\": \"la Ruche\", \"district\": \"la Ceinture\", \"maitre\": \"les Chromés\", \"type\": \"gang\", \"controle\": 6, \"dispute\": true, \"district_domine_par\": \"les Chromés\", \"reputation\": {}, \"commerce\": \"marché noir ouvert\", \"securite\": \"pas de police ; racket et bagarres\", \"place_forte\": \"un tripot des Chromés, où le joueur n'entre pas\", \"rencontre_de_rue\": {\"rencontre\": \"Un junkie en manque brandit une lame et veut ton argent.\", \"famille\": \"danger\", \"pnj\": {\"nom\": \"Tetsuo Inoue\", \"sexe\": \"homme\", \"role\": \"voyou\", \"menace\": \"moyenne\", \"caractere\": \"colérique\", \"signe\": \"une dent en or\"}, \"consigne\": \"Un danger : le joueur choisit comment il réagit. Rien n'est joué d'avance. S'il entre en scène, crée-le avec creer_pnj et « rencontre » à vrai : son nom, son rôle et sa menace sont déjà fixés.\"}}"
+    },
+    {
+     "role": "assistant",
+     "content": "À peine le pont passé, un homme te barre la rue, une lame qui tremble au bout du bras. Tetsuo Inoue, en manque, sourit de sa dent en or : « Ton fric. Maintenant. » Que fais-tu ?"
+    },
+    {
+     "role": "user",
+     "content": "Je ne lui donne rien : je dégaine et je tire."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "monde",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### La trame (pour toi seul)\n\n- L'antagoniste : les Chromés ; derrière, le chef en personne. Il veut s'emparer de quelque chose qui ne lui appartient pas.\n- Acte 1 sur 3. L'antagoniste reste dans l'ombre : le personnage ne croise que ses hommes et ses traces.\n- Ce qu'il doit encore découvrir, que tu sèmes sans jamais le dire : Les Chromés achètent tous les entrepôts du canal, à perte.\n- Tu ne relances jamais la trame de toi-même : la mission principale attend que le joueur y aille. Deviner n'est pas prouver : tant qu'il n'a pas compris, les PNJ nient.\n\n### Le temps qu'il fait\n\n- Automne, couvert.\n- Tu le racontes, tu ne le choisis pas. Les effets ne jouent que dehors.\n\n\n## La scène\n\nLa Ruche, à la sortie du pont, en plein jour.\n\nmonde=True aleatoire=True combat_classique=False familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je passe le pont, direction la Ruche."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "monde",
+        "arguments": "{\"ici\": \"la Ruche\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"quartier\": \"la Ruche\", \"district\": \"la Ceinture\", \"maitre\": \"les Chromés\", \"type\": \"gang\", \"controle\": 6, \"dispute\": true, \"district_domine_par\": \"les Chromés\", \"reputation\": {}, \"commerce\": \"marché noir ouvert\", \"securite\": \"pas de police ; racket et bagarres\", \"place_forte\": \"un tripot des Chromés, où le joueur n'entre pas\", \"rencontre_de_rue\": {\"rencontre\": \"Un junkie en manque brandit une lame et veut ton argent.\", \"famille\": \"danger\", \"pnj\": {\"nom\": \"Tetsuo Inoue\", \"sexe\": \"homme\", \"role\": \"voyou\", \"menace\": \"moyenne\", \"caractere\": \"colérique\", \"signe\": \"une dent en or\"}, \"consigne\": \"Un danger : le joueur choisit comment il réagit. Rien n'est joué d'avance. S'il entre en scène, crée-le avec creer_pnj et « rencontre » à vrai : son nom, son rôle et sa menace sont déjà fixés.\"}}"
+    },
+    {
+     "role": "assistant",
+     "content": "À peine le pont passé, un homme te barre la rue, une lame qui tremble au bout du bras. Tetsuo Inoue, en manque, sourit de sa dent en or : « Ton fric. Maintenant. » Que fais-tu ?"
+    },
+    {
+     "role": "user",
+     "content": "Je ne lui donne rien : je dégaine et je tire."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "creer_pnj",
+        "arguments": "{\"identifiant\":\"tetsuo\",\"nom\":\"Tetsuo Inoue\",\"camp\":\"ennemis\",\"rencontre\":true}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"erreur\": \"Paramètre inconnu : « nom ». Paramètres possibles : ['camp', 'faction', 'identifiant', 'menace', 'origine', 'rencontre', 'role', 'sexe', 'tenancier', 'vehicule'].\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "monde",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### La trame (pour toi seul)\n\n- L'antagoniste : les Chromés ; derrière, le chef en personne. Il veut s'emparer de quelque chose qui ne lui appartient pas.\n- Acte 1 sur 3. L'antagoniste reste dans l'ombre : le personnage ne croise que ses hommes et ses traces.\n- Ce qu'il doit encore découvrir, que tu sèmes sans jamais le dire : Les Chromés achètent tous les entrepôts du canal, à perte.\n- Tu ne relances jamais la trame de toi-même : la mission principale attend que le joueur y aille. Deviner n'est pas prouver : tant qu'il n'a pas compris, les PNJ nient.\n\n### Le temps qu'il fait\n\n- Automne, couvert.\n- Tu le racontes, tu ne le choisis pas. Les effets ne jouent que dehors.\n\n\n## La scène\n\nLa Ruche, à la sortie du pont, en plein jour.\n\nmonde=True aleatoire=True combat_classique=False familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je passe le pont, direction la Ruche."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "monde",
+        "arguments": "{\"ici\": \"la Ruche\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"quartier\": \"la Ruche\", \"district\": \"la Ceinture\", \"maitre\": \"les Chromés\", \"type\": \"gang\", \"controle\": 6, \"dispute\": true, \"district_domine_par\": \"les Chromés\", \"reputation\": {}, \"commerce\": \"marché noir ouvert\", \"securite\": \"pas de police ; racket et bagarres\", \"place_forte\": \"un tripot des Chromés, où le joueur n'entre pas\", \"rencontre_de_rue\": {\"rencontre\": \"Un junkie en manque brandit une lame et veut ton argent.\", \"famille\": \"danger\", \"pnj\": {\"nom\": \"Tetsuo Inoue\", \"sexe\": \"homme\", \"role\": \"voyou\", \"menace\": \"moyenne\", \"caractere\": \"colérique\", \"signe\": \"une dent en or\"}, \"consigne\": \"Un danger : le joueur choisit comment il réagit. Rien n'est joué d'avance. S'il entre en scène, crée-le avec creer_pnj et « rencontre » à vrai : son nom, son rôle et sa menace sont déjà fixés.\"}}"
+    },
+    {
+     "role": "assistant",
+     "content": "À peine le pont passé, un homme te barre la rue, une lame qui tremble au bout du bras. Tetsuo Inoue, en manque, sourit de sa dent en or : « Ton fric. Maintenant. » Que fais-tu ?"
+    },
+    {
+     "role": "user",
+     "content": "Je ne lui donne rien : je dégaine et je tire."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "creer_pnj",
+        "arguments": "{\"identifiant\":\"tetsuo\",\"nom\":\"Tetsuo Inoue\",\"camp\":\"ennemis\",\"rencontre\":true}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"erreur\": \"Paramètre inconnu : « nom ». Paramètres possibles : ['camp', 'faction', 'identifiant', 'menace', 'origine', 'rencontre', 'role', 'sexe', 'tenancier', 'vehicule'].\"}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "debut_combat",
+        "arguments": "{\"pnj\":[\"tetsuo\"]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"erreur\": \"« pnj[0] » vaut 'tetsuo', mais doit être l'une de ces valeurs : [].\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "monde",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "Le combat s'engage.",
+   "interrompu": false,
+   "jetons": 15,
+   "appels": [
+    {
+     "outil": "creer_pnj",
+     "arguments": {
+      "identifiant": "tetsuo",
+      "nom": "Tetsuo Inoue",
+      "camp": "ennemis",
+      "rencontre": true
+     },
+     "resultat": {
+      "erreur": "Paramètre inconnu : « nom ». Paramètres possibles : ['camp', 'faction', 'identifiant', 'menace', 'origine', 'rencontre', 'role', 'sexe', 'tenancier', 'vehicule']."
+     }
+    },
+    {
+     "outil": "debut_combat",
+     "arguments": {
+      "pnj": [
+       "tetsuo"
+      ]
+     },
+     "resultat": {
+      "erreur": "« pnj[0] » vaut 'tetsuo', mais doit être l'une de ces valeurs : []."
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### La trame (pour toi seul)\n\n- L'antagoniste : les Chromés ; derrière, le chef en personne. Il veut s'emparer de quelque chose qui ne lui appartient pas.\n- Acte 1 sur 3. L'antagoniste reste dans l'ombre : le personnage ne croise que ses hommes et ses traces.\n- Ce qu'il doit encore découvrir, que tu sèmes sans jamais le dire : Les Chromés achètent tous les entrepôts du canal, à perte.\n- Tu ne relances jamais la trame de toi-même : la mission principale attend que le joueur y aille. Deviner n'est pas prouver : tant qu'il n'a pas compris, les PNJ nient.\n\n### Le temps qu'il fait\n\n- Automne, couvert.\n- Tu le racontes, tu ne le choisis pas. Les effets ne jouent que dehors.\n\n\n## La scène\n\nLa Ruche, à la sortie du pont, en plein jour.\n\nmonde=True aleatoire=True combat_classique=False familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "Je passe le pont, direction la Ruche."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "monde",
+      "arguments": "{\"ici\": \"la Ruche\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"quartier\": \"la Ruche\", \"district\": \"la Ceinture\", \"maitre\": \"les Chromés\", \"type\": \"gang\", \"controle\": 6, \"dispute\": true, \"district_domine_par\": \"les Chromés\", \"reputation\": {}, \"commerce\": \"marché noir ouvert\", \"securite\": \"pas de police ; racket et bagarres\", \"place_forte\": \"un tripot des Chromés, où le joueur n'entre pas\", \"rencontre_de_rue\": {\"rencontre\": \"Un junkie en manque brandit une lame et veut ton argent.\", \"famille\": \"danger\", \"pnj\": {\"nom\": \"Tetsuo Inoue\", \"sexe\": \"homme\", \"role\": \"voyou\", \"menace\": \"moyenne\", \"caractere\": \"colérique\", \"signe\": \"une dent en or\"}, \"consigne\": \"Un danger : le joueur choisit comment il réagit. Rien n'est joué d'avance. S'il entre en scène, crée-le avec creer_pnj et « rencontre » à vrai : son nom, son rôle et sa menace sont déjà fixés.\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "À peine le pont passé, un homme te barre la rue, une lame qui tremble au bout du bras. Tetsuo Inoue, en manque, sourit de sa dent en or : « Ton fric. Maintenant. » Que fais-tu ?"
+  },
+  {
+   "role": "user",
+   "content": "Je ne lui donne rien : je dégaine et je tire."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "creer_pnj",
+      "arguments": "{\"identifiant\":\"tetsuo\",\"nom\":\"Tetsuo Inoue\",\"camp\":\"ennemis\",\"rencontre\":true}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"erreur\": \"Paramètre inconnu : « nom ». Paramètres possibles : ['camp', 'faction', 'identifiant', 'menace', 'origine', 'rencontre', 'role', 'sexe', 'tenancier', 'vehicule'].\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "debut_combat",
+      "arguments": "{\"pnj\":[\"tetsuo\"]}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"erreur\": \"« pnj[0] » vaut 'tetsuo', mais doit être l'une de ces valeurs : [].\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Le combat s'engage."
+  }
+ ],
+ "fil": []
+}

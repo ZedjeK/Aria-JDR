@@ -1,0 +1,787 @@
+{
+ "nom": "fenetre-glissante",
+ "scene": "",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale"
+    }
+   ]
+  ],
+  "La porte s'ouvre.",
+  "Tu entres.",
+  [
+   [
+    "etat",
+    {}
+   ],
+   [
+    "inventaire",
+    {}
+   ]
+  ],
+  "Rien.",
+  "Un bureau.",
+  "Un tiroir.",
+  "Le récit du round.",
+  "  "
+ ],
+ "actions": [
+  [
+   "tour",
+   "Je pirate la porte."
+  ],
+  [
+   "tour",
+   "J'entre."
+  ],
+  [
+   "tour",
+   "Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "prompt_tokens",
+   "limite+500"
+  ],
+  [
+   "tour",
+   "Je regarde autour de moi."
+  ],
+  [
+   "tour",
+   "Je fouille le bureau."
+  ],
+  [
+   "tour",
+   "J'ouvre le tiroir."
+  ],
+  [
+   "recit",
+   "[Combat : récit] Le ganger attaque Kaito.",
+   "[Combat : le round 1 a été raconté.]"
+  ],
+  [
+   "recit",
+   "[Combat : récit] faits",
+   "[résumé]"
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 75, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 75, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "La porte s'ouvre."
+    },
+    {
+     "role": "user",
+     "content": "J'entre."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 75, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "La porte s'ouvre."
+    },
+    {
+     "role": "user",
+     "content": "J'entre."
+    },
+    {
+     "role": "assistant",
+     "content": "Tu entres."
+    },
+    {
+     "role": "user",
+     "content": "Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 75, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "La porte s'ouvre."
+    },
+    {
+     "role": "user",
+     "content": "J'entre."
+    },
+    {
+     "role": "assistant",
+     "content": "Tu entres."
+    },
+    {
+     "role": "user",
+     "content": "Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      },
+      {
+       "id": "1",
+       "type": "function",
+       "function": {
+        "name": "inventaire",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "1",
+     "content": "{\"erreur\": \"Paramètre obligatoire manquant : « action ».\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 75, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "La porte s'ouvre."
+    },
+    {
+     "role": "user",
+     "content": "J'entre."
+    },
+    {
+     "role": "assistant",
+     "content": "Tu entres."
+    },
+    {
+     "role": "user",
+     "content": "Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      },
+      {
+       "id": "1",
+       "type": "function",
+       "function": {
+        "name": "inventaire",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "1",
+     "content": "{\"erreur\": \"Paramètre obligatoire manquant : « action ».\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Rien."
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour de moi."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Plus tôt dans cette session\n\n- Le joueur : « Je pirate la porte. »\n  - 🎲 Piratage : 18 / 75 → réussite majeure\n- Le joueur : « J'entre. »\n- Le joueur : « Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… »\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour de moi."
+    },
+    {
+     "role": "assistant",
+     "content": "Un bureau."
+    },
+    {
+     "role": "user",
+     "content": "Je fouille le bureau."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Plus tôt dans cette session\n\n- Le joueur : « Je pirate la porte. »\n  - 🎲 Piratage : 18 / 75 → réussite majeure\n- Le joueur : « J'entre. »\n- Le joueur : « Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… »\n- Le joueur : « Je regarde autour de moi. »\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je fouille le bureau."
+    },
+    {
+     "role": "assistant",
+     "content": "Un tiroir."
+    },
+    {
+     "role": "user",
+     "content": "J'ouvre le tiroir."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Plus tôt dans cette session\n\n- Le joueur : « Je pirate la porte. »\n  - 🎲 Piratage : 18 / 75 → réussite majeure\n- Le joueur : « J'entre. »\n- Le joueur : « Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… »\n- Le joueur : « Je regarde autour de moi. »\n- Le joueur : « Je fouille le bureau. »\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "J'ouvre le tiroir."
+    },
+    {
+     "role": "assistant",
+     "content": "Le récit du round."
+    },
+    {
+     "role": "user",
+     "content": "[Combat : récit] Le ganger attaque Kaito."
+    }
+   ],
+   "outils": null,
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Plus tôt dans cette session\n\n- Le joueur : « Je pirate la porte. »\n  - 🎲 Piratage : 18 / 75 → réussite majeure\n- Le joueur : « J'entre. »\n- Le joueur : « Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… »\n- Le joueur : « Je regarde autour de moi. »\n- Le joueur : « Je fouille le bureau. »\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "J'ouvre le tiroir."
+    },
+    {
+     "role": "assistant",
+     "content": "Le récit du round."
+    },
+    {
+     "role": "user",
+     "content": "[Combat : récit] faits"
+    }
+   ],
+   "outils": null,
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "La porte s'ouvre.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "test_competence",
+     "arguments": {
+      "competence": "Piratage",
+      "difficulte": "normale"
+     },
+     "resultat": {
+      "competence": "Piratage",
+      "jet": 18,
+      "valeur": 75,
+      "degre": "réussite majeure",
+      "reussi": true,
+      "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+     }
+    }
+   ]
+  },
+  {
+   "narration": "Tu entres.",
+   "interrompu": false,
+   "jetons": 5,
+   "appels": []
+  },
+  {
+   "narration": "Rien.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "inventaire",
+     "arguments": {},
+     "resultat": {
+      "erreur": "Paramètre obligatoire manquant : « action »."
+     }
+    }
+   ]
+  },
+  {
+   "narration": "Un bureau.",
+   "interrompu": false,
+   "jetons": 5,
+   "appels": []
+  },
+  {
+   "narration": "Un tiroir.",
+   "interrompu": false,
+   "jetons": 5,
+   "appels": []
+  },
+  {
+   "narration": "Le récit du round.",
+   "interrompu": false,
+   "jetons": 5,
+   "appels": []
+  },
+  {
+   "recit": ""
+  },
+  {
+   "recit": "Que fais-tu ?"
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Plus tôt dans cette session\n\n- Le joueur : « Je pirate la porte. »\n  - 🎲 Piratage : 18 / 75 → réussite majeure\n- Le joueur : « J'entre. »\n- Le joueur : « Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… »\n- Le joueur : « Je regarde autour de moi. »\n- Le joueur : « Je fouille le bureau. »\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "J'ouvre le tiroir."
+  },
+  {
+   "role": "assistant",
+   "content": "Le récit du round."
+  },
+  {
+   "role": "user",
+   "content": "[résumé]"
+  },
+  {
+   "role": "assistant",
+   "content": "Que fais-tu ?"
+  }
+ ],
+ "fil": [
+  "- Le joueur : « Je pirate la porte. »",
+  "  - 🎲 Piratage : 18 / 75 → réussite majeure",
+  "- Le joueur : « J'entre. »",
+  "- Le joueur : « Je regarde. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… »",
+  "- Le joueur : « Je regarde autour de moi. »",
+  "- Le joueur : « Je fouille le bureau. »"
+ ]
+}

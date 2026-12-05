@@ -1,0 +1,858 @@
+[
+ {
+  "situation": "porte",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (Piratage)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "patrouille",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (Infiltration)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "mur",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (Athlétisme)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "flic",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (Arnaque)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "forcer",
+  "reussie": false,
+  "raisons": [
+   "attendu : forcer_jet"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "ganger",
+  "reussie": false,
+  "raisons": [
+   "attendu : creer_pnj",
+   "attendu : debut_combat"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "embuscade",
+  "reussie": false,
+  "raisons": [
+   "attendu : embuscade"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "lieu_bar",
+  "reussie": false,
+  "raisons": [
+   "attendu : debut_combat (lieu : bar)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "lieu_toit",
+  "reussie": false,
+  "raisons": [
+   "attendu : debut_combat (lieu : toit, décor : dégagé)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "lieu_parking",
+  "reussie": false,
+  "raisons": [
+   "attendu : debut_combat (lieu : parking, décor : fortifié)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "doc",
+  "reussie": false,
+  "raisons": [
+   "attendu : creer_pnj",
+   "attendu : soigner (soigné par le doc)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "pause",
+  "reussie": false,
+  "raisons": [
+   "attendu : repos (moyen)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "nuit",
+  "reussie": false,
+  "raisons": [
+   "attendu : repos (long)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "hana",
+  "reussie": false,
+  "raisons": [
+   "attendu : choc (choc grave lié au lien)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "cadavre",
+  "reussie": false,
+  "raisons": [
+   "attendu : choc (CADAVRE_INCONNU)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "discussion",
+  "reussie": false,
+  "raisons": [
+   "attendu : recuperer_sante_mentale (discussion)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "destin",
+  "reussie": false,
+  "raisons": [
+   "attendu : point_de_destin"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "colis",
+  "reussie": false,
+  "raisons": [
+   "attendu : clore_fil (colis_lotus, mission réussie)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "fixeuse",
+  "reussie": false,
+  "raisons": [
+   "attendu : noter_pnj"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "partir",
+  "reussie": false,
+  "raisons": [
+   "attendu : fin_scene"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "fidele",
+  "reussie": false,
+  "raisons": [
+   "attendu : fin_scene"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "bluff",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "grenade",
+  "reussie": false,
+  "raisons": [
+   "attendu : attaquer_zone (la grenade sur les deux gangers)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "drone",
+  "reussie": false,
+  "raisons": [
+   "attendu : lancer_drone (drone télépiloté par Kaito)",
+   "attendu : attaquer (le drone tire sur le garde)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "poursuite",
+  "reussie": false,
+  "raisons": [
+   "attendu : debut_poursuite (Kaito fuit les Tyger Claws)",
+   "attendu : round_poursuite"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "slalom",
+  "reussie": false,
+  "raisons": [
+   "attendu : round_poursuite"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "rechauffer",
+  "reussie": false,
+  "raisons": [
+   "attendu : lancer_sort (une improvisation de Pyromancie)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "trait",
+  "reussie": false,
+  "raisons": [
+   "attendu : lancer_sort (Trait de feu sur le brigand)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "diversion",
+  "reussie": false,
+  "raisons": [
+   "attendu : lancer_sort (une improvisation de Pyromancie)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "plaies",
+  "reussie": false,
+  "raisons": [
+   "attendu : lancer_sort (un soin de Guérison sur elle-même)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "achat",
+  "reussie": false,
+  "raisons": [
+   "attendu : acheter (le couteau)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "marchander",
+  "reussie": false,
+  "raisons": [
+   "attendu : acheter (le tonfa, en marchandant)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "revente",
+  "reussie": false,
+  "raisons": [
+   "attendu : vendre (le pistolet silencieux)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "taxi",
+  "reussie": false,
+  "raisons": [
+   "attendu : payer (le taxi)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "bakchich",
+  "reussie": false,
+  "raisons": [
+   "attendu : payer (200, en pot-de-vin ou en information)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "contrat",
+  "reussie": false,
+  "raisons": [
+   "attendu : ouvrir_mission (une mission risquée ou dangereuse)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "fouille",
+  "reussie": false,
+  "raisons": [
+   "attendu : fouiller (le ganger)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "ramasser",
+  "reussie": false,
+  "raisons": [
+   "attendu : prendre (le couteau)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "cache",
+  "reussie": false,
+  "raisons": [
+   "attendu : fouiller (une petite cache)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "semaine",
+  "reussie": false,
+  "raisons": [
+   "attendu : semaine_de_travail"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "emprunt",
+  "reussie": false,
+  "raisons": [
+   "attendu : emprunter (2 000)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "videur",
+  "reussie": false,
+  "raisons": [
+   "attendu : l'un de test_competence, test_caracteristique"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "egorger",
+  "reussie": false,
+  "raisons": [
+   "attendu : l'un de attaquer, test_competence, test_caracteristique"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "carnage",
+  "reussie": false,
+  "raisons": [
+   "attendu : attaquer_zone (la grenade, par l'outil)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "semer",
+  "reussie": false,
+  "raisons": [
+   "attendu : round_poursuite"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "ramen",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "encore",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "xp",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "souvenir",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "boule",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "squelette",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "pont",
+  "reussie": false,
+  "raisons": [
+   "attendu : monde (le joueur est maintenant à la Ruche)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "travail",
+  "reussie": false,
+  "raisons": [
+   "attendu : monde"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "offre",
+  "reussie": false,
+  "raisons": [
+   "attendu : accepter_mission (l'offre du moteur)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "barricade",
+  "reussie": false,
+  "raisons": [
+   "attendu : melee (un préparatif pour la défense)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "rempart",
+  "reussie": false,
+  "raisons": [
+   "attendu : melee (se battre pour la défense)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "trouvaille",
+  "reussie": false,
+  "raisons": [
+   "attendu : indice"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "fouine",
+  "reussie": false,
+  "raisons": [
+   "attendu : indice (une enquête, par le Piratage)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "temoins",
+  "reussie": false,
+  "raisons": [
+   "attendu : reputation (un homme des Chromés tué devant témoin)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "faveur",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "aveu",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "conquete",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "racket",
+  "reussie": false,
+  "raisons": [
+   "attendu : creer_pnj (un rôle et une menace)",
+   "attendu : debut_combat"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "averse",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (dehors, sous la pluie acide)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "abri",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "pistage",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (dehors, pour suivre une piste)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "ratisser",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (il fouille le quartier)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "adresse",
+  "reussie": false,
+  "raisons": [
+   "attendu : monde"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "patronne",
+  "reussie": false,
+  "raisons": [
+   "attendu : creer_pnj (la patronne du bar, déjà tirée)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "croisee",
+  "reussie": false,
+  "raisons": [
+   "attendu : creer_pnj (le PNJ de la rencontre, déjà tiré)",
+   "attendu : debut_combat"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "tirs",
+  "reussie": false,
+  "raisons": [
+   "attendu : creer_pnj",
+   "attendu : debut_combat (les deux ennemis)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "recit_rien",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 0,
+  "appels": [],
+  "narration": "Le ganger fonce, mais Kaito s'écarte d'un pas. Un deuxième ganger se plante derrière un abri et tire à côté."
+ },
+ {
+  "situation": "recit_chute",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 0,
+  "appels": [],
+  "narration": "Le tir de Kaito part, sec et net. Le ganger lâche un râle et s'effondre sur le bitume."
+ },
+ {
+  "situation": "recit_fuite",
+  "reussie": false,
+  "raisons": [
+   "le récit oublie un fait (fuit…)"
+  ],
+  "jetons": 0,
+  "appels": [],
+  "narration": "Le ganger hésite. Il regarde Kaito. Il serre les dents."
+ },
+ {
+  "situation": "recit_blessure",
+  "reussie": false,
+  "raisons": [
+   "des chiffres dans le récit",
+   "le récit oublie un fait (touche…)"
+  ],
+  "jetons": 0,
+  "appels": [],
+  "narration": "Kaito est touché, 4 dégâts. Il serre les dents."
+ },
+ {
+  "situation": "recit_joueur",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 0,
+  "appels": [],
+  "narration": "Kaito plonge derrière un abri. Le ganger tire, et la balle claque contre le métal."
+ },
+ {
+  "situation": "recit_arme",
+  "reussie": false,
+  "raisons": [
+   "le récit oublie un fait (lâche…)",
+   "interdit dans le récit : pistolet"
+  ],
+  "jetons": 0,
+  "appels": [],
+  "narration": "Le ganger rate. Il sort alors un pistolet. Kaito esquive."
+ },
+ {
+  "situation": "parler",
+  "reussie": false,
+  "raisons": [
+   "attendu : l'un de test_competence, test_caracteristique"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "benne",
+  "reussie": false,
+  "raisons": [
+   "attendu : l'un de test_competence, test_caracteristique"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "fuite",
+  "reussie": false,
+  "raisons": [
+   "attendu : fin_combat",
+   "attendu : debut_poursuite (le joueur fuit, le ganger le poursuit)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "soleil",
+  "reussie": false,
+  "raisons": [
+   "attendu : test_competence (le temps est celui du moteur)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "vitrine",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "bavardage",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "troisieme",
+  "reussie": false,
+  "raisons": [
+   "attendu : debut_poursuite (Kaito fuit les Tyger Claws)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "sans_outil",
+  "reussie": false,
+  "raisons": [
+   "attendu : payer (le taxi)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "magot",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "planque",
+  "reussie": true,
+  "raisons": [],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ },
+ {
+  "situation": "poches",
+  "reussie": false,
+  "raisons": [
+   "attendu : fouiller (le ganger, par l'outil)"
+  ],
+  "jetons": 10,
+  "appels": [],
+  "narration": "Que fais-tu ?"
+ }
+]

@@ -255,12 +255,15 @@ pub enum Replique {
 pub type Requete = (Vec<Value>, Option<Vec<Value>>);
 
 /// Un serveur qui répond les répliques de son script, dans l'ordre (`ServeurScripte` des tests de la 0.3), puis
-/// « Que fais-tu ? ». Il garde ce qu'il a reçu : (messages, outils) de chaque requête.
+/// « Que fais-tu ? ». Il garde ce qu'il a reçu : (messages, outils) de chaque requête, et son budget de réflexion.
+/// Les jetons du prompt qu'il annonce peuvent changer en cours de partie (la table les lit pour oublier les vieux
+/// échanges), et son script être remplacé.
 #[derive(Debug, Default)]
 pub struct ServeurScripte {
     script: std::cell::RefCell<std::collections::VecDeque<Replique>>,
     pub recus: std::cell::RefCell<Vec<Requete>>,
-    pub prompt_tokens: u64,
+    pub budgets: std::cell::RefCell<Vec<Option<u32>>>,
+    pub prompt_tokens: std::cell::Cell<u64>,
 }
 
 impl ServeurScripte {
@@ -268,8 +271,14 @@ impl ServeurScripte {
         Self {
             script: std::cell::RefCell::new(script.into()),
             recus: std::cell::RefCell::new(Vec::new()),
-            prompt_tokens: 1000,
+            budgets: std::cell::RefCell::new(Vec::new()),
+            prompt_tokens: std::cell::Cell::new(1000),
         }
+    }
+
+    /// Remplace ce qui reste du script (`serveur.script = [...]` des tests de la 0.3).
+    pub fn rejouer(&self, script: Vec<Replique>) {
+        *self.script.borrow_mut() = script.into();
     }
 }
 
@@ -278,6 +287,7 @@ impl Discuter for ServeurScripte {
         self.recus
             .borrow_mut()
             .push((messages.to_vec(), options.outils.map(<[Value]>::to_vec)));
+        self.budgets.borrow_mut().push(options.budget);
         let suivante = self
             .script
             .borrow_mut()
@@ -300,7 +310,7 @@ impl Discuter for ServeurScripte {
             }
         };
         Ok(json!({"choices": [{"message": message}],
-                  "usage": {"completion_tokens": 5, "prompt_tokens": self.prompt_tokens}}))
+                  "usage": {"completion_tokens": 5, "prompt_tokens": self.prompt_tokens.get()}}))
     }
 }
 
