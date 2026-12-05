@@ -5,6 +5,10 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+## 0.4.0-essai.1
+
+Version d'essai de la 0.4, publiée en préversion (décision 0014) : à jouer en vrai avant de publier la 0.4.0.
+
 ### Ajouté
 
 - `tools\proteger-depot.ps1`, repris du dépôt modèle : il pose et relit les protections GitHub du dépôt (fusion en squash, rulesets de la branche par défaut et des tags `v*`, check `tests` exigé, règle CodeQL, signalement privé, alertes et correctifs Dependabot, secret scanning, releases immuables, actions épinglées par SHA), après avoir enregistré l'état d'avant dans `.work\`.

@@ -15,13 +15,15 @@ Space Grotesk : Medium, SemiBold et Bold (latin), embarquées dans l'exe
   Version      : paquet npm @fontsource/space-grotesk 5.3.0 (interface\package.json)
   Source       : https://github.com/floriankarsten/space-grotesk, via https://fontsource.org
   Licence      : SIL Open Font License 1.1
-  Vérification : à renseigner
+  Vérification : installé par npm ci depuis le registre npm, avec l'empreinte d'intégrité (SHA-512) que fixe
+                 interface\package-lock.json
 
 IBM Plex Mono : Regular et Bold (latin), embarquées dans l'exe
   Version      : paquet npm @fontsource/ibm-plex-mono 5.3.0 (interface\package.json)
   Source       : https://github.com/IBM/plex, via https://fontsource.org
   Licence      : SIL Open Font License 1.1
-  Vérification : à renseigner
+  Vérification : installé par npm ci depuis le registre npm, avec l'empreinte d'intégrité (SHA-512) que fixe
+                 interface\package-lock.json
 
 Runtime et bibliothèques
 ------------------------
@@ -31,16 +33,18 @@ WebView2 : non embarqué. L'exe utilise le moteur WebView2 installé dans Window
   Licence      : celle de Microsoft Edge WebView2, installé avec Windows
 
 Bibliothèque standard de Rust, compilée dans l'exe
-  Version      : à renseigner : celle de rust-toolchain.toml au moment de la version
+  Version      : 1.100.0 (rust-toolchain.toml)
   Source       : https://github.com/rust-lang/rust
   Licence      : MIT ou Apache-2.0
-  Vérification : à renseigner
+  Vérification : installée par rustup depuis le canal officiel (static.rust-lang.org), dont rustup contrôle les
+                 empreintes SHA-256
 
 Paquets npm embarqués dans l'interface (@tauri-apps/api, Svelte)
-  Version      : à renseigner : celles de interface\package-lock.json au moment de la version
+  Version      : @tauri-apps/api 2.12.5, svelte 5.59.2 (interface\package-lock.json)
   Source       : https://github.com/tauri-apps/tauri et https://github.com/sveltejs/svelte
   Licence      : MIT ou Apache-2.0 (@tauri-apps/api), MIT (Svelte)
-  Vérification : à renseigner
+  Vérification : installés par npm ci depuis le registre npm, avec l'empreinte d'intégrité (SHA-512) que fixe
+                 interface\package-lock.json
 
 Crates Rust compilées dans l'exe (dont Tauri : tauri, wry, tao…)
   Version      : celles de Cargo.lock, dans la liste ci-dessous
@@ -50,7 +54,7 @@ Crates Rust compilées dans l'exe (dont Tauri : tauri, wry, tao…)
                  origine contrôlées par cargo deny (deny.toml) à chaque passage des tests
 
 [généré par tools\licences-rust.ps1 : ne pas modifier à la main]
-Cargo.lock (SHA-256, fins de ligne LF) : 0c3c4cc48ed6a4426ba68ff7ade1e5d83afe8c5e94c7fc00b177ccb32cf44736
+Cargo.lock (SHA-256, fins de ligne LF) : 83cf492d05bd08b2dfa2c7b04021757a6e6a34596cb0c76ce143e72d07bb4c9e
 
 adler2 2.0.1
   Source  : https://github.com/oyvindln/adler2
@@ -67,13 +71,13 @@ alloc-stdlib 0.3.0
 anyhow 1.0.104
   Source  : https://github.com/dtolnay/anyhow
   Licence : MIT OR Apache-2.0
-aria-appli 0.4.0
+aria-appli 0.4.0-essai.1
   Source  : https://crates.io/crates/aria-appli
   Licence : MIT
 aria-coeur 2.3.0
   Source  : https://crates.io/crates/aria-coeur
   Licence : MIT
-aria-moteur 0.4.0
+aria-moteur 0.4.0-essai.1
   Source  : https://crates.io/crates/aria-moteur
   Licence : MIT
 base64 0.23.1
@@ -3268,7 +3272,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-MIT License, pour : aria-coeur 2.3.0, aria-appli 0.4.0, aria-moteur 0.4.0, brotli-decompressor 6.3.2, dpi 0.1.2, tauri-plugin-single-instance 2.5.5, webview2-com-macros 0.8.1, webview2-com-sys 0.39.1, webview2-com 0.39.1, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.61.2, windows-threading 0.2.1, windows-version 0.1.7, windows 0.62.2
+MIT License, pour : aria-coeur 2.3.0, aria-appli 0.4.0-essai.1, aria-moteur 0.4.0-essai.1, brotli-decompressor 6.3.2, dpi 0.1.2, tauri-plugin-single-instance 2.5.5, webview2-com-macros 0.8.1, webview2-com-sys 0.39.1, webview2-com 0.39.1, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.61.2, windows-threading 0.2.1, windows-version 0.1.7, windows 0.62.2
 
 MIT License
 
@@ -5085,4 +5089,4 @@ the following restrictions:
 Autres composants
 -----------------
 
-(à compléter : un bloc par composant que l'appli ajoute, sur le même modèle ; supprime cette ligne s'il n'y en a pas)
+Aucun : la bibliothèque, les univers et les prompts embarqués dans l'exe sont écrits pour Aria JDR (licence MIT).
