@@ -7,9 +7,18 @@
   import { Fenetre, type Famille, type Pastille } from 'aria-interface';
   import logo from './logo.svg';
   import Accueil from './pages/Accueil.svelte';
+  import Partie from './pages/Partie.svelte';
 
   // Les familles des pages du travail de l'appli. À adapter.
-  const familles: Famille[] = [{ titre: 'Travail', pages: [{ id: 'accueil', titre: 'Accueil' }] }];
+  const familles: Famille[] = [
+    {
+      titre: 'Jeu',
+      pages: [
+        { id: 'partie', titre: 'Partie' },
+        { id: 'accueil', titre: 'Accueil' },
+      ],
+    },
+  ];
 
   /** Part libre du disque, mesurée par la page d'accueil ; null tant que rien n'est mesuré. */
   let fraction = $state<number | null>(null);
@@ -26,7 +35,9 @@
 
 <Fenetre {logo} {familles} {pastilles}>
   {#snippet contenu(page, outils)}
-    {#if page === 'accueil'}
+    {#if page === 'partie'}
+      <Partie signaler={outils.signaler} />
+    {:else if page === 'accueil'}
       <Accueil identite={outils.identite} bind:fraction bind:mesure signaler={outils.signaler} />
     {/if}
   {/snippet}
