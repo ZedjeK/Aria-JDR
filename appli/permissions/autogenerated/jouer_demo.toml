@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-jouer-demo"
+description = "Enables the jouer_demo command without any pre-configured scope."
+commands.allow = ["jouer_demo"]
+
+[[permission]]
+identifier = "deny-jouer-demo"
+description = "Denies the jouer_demo command without any pre-configured scope."
+commands.deny = ["jouer_demo"]

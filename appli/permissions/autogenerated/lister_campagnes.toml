@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lister-campagnes"
+description = "Enables the lister_campagnes command without any pre-configured scope."
+commands.allow = ["lister_campagnes"]
+
+[[permission]]
+identifier = "deny-lister-campagnes"
+description = "Denies the lister_campagnes command without any pre-configured scope."
+commands.deny = ["lister_campagnes"]

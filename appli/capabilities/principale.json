@@ -3,7 +3,27 @@
   "description": "La fenêtre principale : les commandes de l'appli, une par une. Celles du socle, l'écoute des événements et les gestes de la barre de titre sont autorisés par le socle au lancement.",
   "windows": ["principale"],
   "permissions": [
-    "allow-mesurer-disque",
-    "allow-essayer-tache-longue"
+    "allow-etat-partie",
+    "allow-evenements-partie",
+    "allow-repondre-partie",
+    "allow-arreter-partie",
+    "allow-carte-partie",
+    "allow-combat-partie",
+    "allow-etat-mj",
+    "allow-lister-campagnes",
+    "allow-jeter-campagne",
+    "allow-lister-corbeille",
+    "allow-restaurer-campagne",
+    "allow-vider-corbeille",
+    "allow-options-creation",
+    "allow-nouveau-personnage",
+    "allow-nouvelle-campagne",
+    "allow-reprendre-campagne",
+    "allow-qualifier-mj",
+    "allow-jouer-demo",
+    "allow-lister-personnages",
+    "allow-supprimer-personnage",
+    "allow-lire-reglages-jeu",
+    "allow-enregistrer-reglages-jeu"
   ]
 }

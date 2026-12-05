@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-nouveau-personnage"
+description = "Enables the nouveau_personnage command without any pre-configured scope."
+commands.allow = ["nouveau_personnage"]
+
+[[permission]]
+identifier = "deny-nouveau-personnage"
+description = "Denies the nouveau_personnage command without any pre-configured scope."
+commands.deny = ["nouveau_personnage"]

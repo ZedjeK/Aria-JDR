@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-repondre-partie"
+description = "Enables the repondre_partie command without any pre-configured scope."
+commands.allow = ["repondre_partie"]
+
+[[permission]]
+identifier = "deny-repondre-partie"
+description = "Denies the repondre_partie command without any pre-configured scope."
+commands.deny = ["repondre_partie"]

@@ -18,11 +18,14 @@ tauri-build = { version = "2.7.6", features = [] }
 # Le socle partagé des applis Aria (décision 0007). Dans le dépôt modèle, par son chemin ; init.ps1 le remplace par
 # la dépendance git du dépôt modèle, épinglée par le tag de sa version.
 aria-coeur = { git = "https://github.com/ZedjeK/Aria-Modele", tag = "v2.3.0", features = ["fenetre"] }
+# Le moteur du jeu (moteur\), sans fenêtre ni appel à Windows.
+aria-moteur = { path = "../moteur" }
 serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+# L'heure locale de Windows, pour dater la corbeille comme la 0.3.
+time = { version = "0.3.55", features = ["local-offset"] }
 tauri = { version = "2.12.7", features = ["tray-icon"] }
-
-[target.'cfg(windows)'.dependencies]
-windows = { version = "0.62.2", features = ["Win32_Storage_FileSystem"] }
 
 [lints]
 workspace = true

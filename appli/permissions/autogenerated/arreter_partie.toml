@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-arreter-partie"
+description = "Enables the arreter_partie command without any pre-configured scope."
+commands.allow = ["arreter_partie"]
+
+[[permission]]
+identifier = "deny-arreter-partie"
+description = "Denies the arreter_partie command without any pre-configured scope."
+commands.deny = ["arreter_partie"]

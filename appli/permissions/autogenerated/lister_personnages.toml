@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lister-personnages"
+description = "Enables the lister_personnages command without any pre-configured scope."
+commands.allow = ["lister_personnages"]
+
+[[permission]]
+identifier = "deny-lister-personnages"
+description = "Denies the lister_personnages command without any pre-configured scope."
+commands.deny = ["lister_personnages"]

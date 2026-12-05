@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-carte-partie"
+description = "Enables the carte_partie command without any pre-configured scope."
+commands.allow = ["carte_partie"]
+
+[[permission]]
+identifier = "deny-carte-partie"
+description = "Denies the carte_partie command without any pre-configured scope."
+commands.deny = ["carte_partie"]

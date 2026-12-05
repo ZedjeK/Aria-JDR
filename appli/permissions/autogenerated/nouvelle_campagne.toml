@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-nouvelle-campagne"
+description = "Enables the nouvelle_campagne command without any pre-configured scope."
+commands.allow = ["nouvelle_campagne"]
+
+[[permission]]
+identifier = "deny-nouvelle-campagne"
+description = "Denies the nouvelle_campagne command without any pre-configured scope."
+commands.deny = ["nouvelle_campagne"]

@@ -5,7 +5,30 @@
 // ne liste que les siennes.
 
 /// Les commandes de l'appli (main.rs, `generate_handler!`).
-const COMMANDES_APPLI: &[&str] = &["mesurer_disque", "essayer_tache_longue"];
+const COMMANDES_APPLI: &[&str] = &[
+    "etat_partie",
+    "evenements_partie",
+    "repondre_partie",
+    "arreter_partie",
+    "carte_partie",
+    "combat_partie",
+    "etat_mj",
+    "lister_campagnes",
+    "jeter_campagne",
+    "lister_corbeille",
+    "restaurer_campagne",
+    "vider_corbeille",
+    "options_creation",
+    "nouveau_personnage",
+    "nouvelle_campagne",
+    "reprendre_campagne",
+    "qualifier_mj",
+    "jouer_demo",
+    "lister_personnages",
+    "supprimer_personnage",
+    "lire_reglages_jeu",
+    "enregistrer_reglages_jeu",
+];
 
 fn main() {
     let socle = std::env::var("DEP_ARIA_COEUR_COMMANDES").unwrap_or_default();

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-supprimer-personnage"
+description = "Enables the supprimer_personnage command without any pre-configured scope."
+commands.allow = ["supprimer_personnage"]
+
+[[permission]]
+identifier = "deny-supprimer-personnage"
+description = "Denies the supprimer_personnage command without any pre-configured scope."
+commands.deny = ["supprimer_personnage"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-options-creation"
+description = "Enables the options_creation command without any pre-configured scope."
+commands.allow = ["options_creation"]
+
+[[permission]]
+identifier = "deny-options-creation"
+description = "Denies the options_creation command without any pre-configured scope."
+commands.deny = ["options_creation"]
