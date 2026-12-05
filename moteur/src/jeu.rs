@@ -1309,7 +1309,7 @@ pub fn mj_charge(
 ) -> Result<Option<MjCharge>, Interrompu> {
     let Some(profil) = banc::profil_valide(emplacements) else {
         console.sortie(
-            "Pas de MJ qualifié sur ce PC. Lance d'abord le banc : .venv\\Scripts\\python.exe -m aria.banc",
+            "Pas de MJ qualifié sur ce PC. Lance d'abord sa qualification, dans la page « MJ de ce PC ».",
         )?;
         return Ok(None);
     };
