@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reprendre-campagne"
+description = "Enables the reprendre_campagne command without any pre-configured scope."
+commands.allow = ["reprendre_campagne"]
+
+[[permission]]
+identifier = "deny-reprendre-campagne"
+description = "Denies the reprendre_campagne command without any pre-configured scope."
+commands.deny = ["reprendre_campagne"]

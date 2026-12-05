@@ -138,8 +138,10 @@ export const optionsCreation = (): Promise<OptionsCreation> => invoke<OptionsCre
 export const nouvelleCampagne = (demande: DemandeNouvelle): Promise<void> =>
   invoke<void>('nouvelle_campagne', { demande });
 export const reprendreCampagne = (nom: string): Promise<void> => invoke<void>('reprendre_campagne', { nom });
-export const nouveauPersonnage = (genre: string, cran: string): Promise<void> =>
-  invoke<void>('nouveau_personnage', { genre, cran });
+export const nouveauPersonnage = (genre: string, cran: string, avecMj: boolean): Promise<void> =>
+  invoke<void>('nouveau_personnage', { genre, cran, avecMj });
+/** Qualifie le MJ de ce PC dans la page Partie : plus d'une heure. */
+export const qualifierMj = (): Promise<void> => invoke<void>('qualifier_mj');
 
 /** Un personnage prêt, pour la page Personnages. */
 export interface DescriptionPersonnage {

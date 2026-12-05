@@ -238,11 +238,7 @@ impl Partie {
         }
     }
 
-    /// Vrai si une partie tourne (on ne met pas à jour l'appli pendant une partie ou un banc).
-    #[expect(
-        dead_code,
-        reason = "branché sur Appli::empecher_mise_a_jour quand le socle 2.4.0 sera publié"
-    )]
+    /// Vrai si une partie tourne (une seule à la fois ; on ne met pas à jour l'appli pendant une partie ou un banc).
     pub fn active(&self) -> bool {
         self.verrou().actif
     }

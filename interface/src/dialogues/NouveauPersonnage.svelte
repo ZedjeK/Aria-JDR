@@ -16,6 +16,7 @@
   let options = $state.raw<OptionsCreation | null>(null);
   let genre = $state('Cyberpunk');
   let cran = $state('débutant');
+  let avecMj = $state(false);
   let erreur = $state('');
   let occupe = $state(false);
 
@@ -36,7 +37,7 @@
     erreur = '';
     occupe = true;
     try {
-      await nouveauPersonnage(genre, cran);
+      await nouveauPersonnage(genre, cran, avecMj);
       demarree();
     } catch (e) {
       erreur = messageErreur(e);
@@ -63,7 +64,13 @@
           {#each options.crans as c (c)}<option value={c}>{c}</option>{/each}
         </select>
       </label>
-      <p class="note">Tu donnes son nom et sa personnalité, puis tu choisis ses compétences et son équipement.</p>
+      <label class="ligne">
+        <input type="checkbox" bind:checked={avecMj} /> Le MJ propose le nom et la personnalité (charge le MJ)
+      </label>
+      <p class="note">
+        {avecMj ? 'Le MJ propose' : 'Tu donnes'} son nom et sa personnalité, puis tu choisis ses compétences et son
+        équipement.
+      </p>
     </form>
   {:else if !erreur}
     <p class="note">Lecture des choix…</p>
@@ -84,6 +91,11 @@
   label {
     display: grid;
     gap: 0.2rem;
+  }
+  label.ligne {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
   }
   select {
     background: var(--fond);
