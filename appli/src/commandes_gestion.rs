@@ -8,6 +8,7 @@ use aria_coeur::journal;
 use tauri::State;
 
 use crate::gestion::{self, DescriptionCampagne, EtatMj, Jetee};
+use crate::options_creation::{self, OptionsCreation};
 use crate::partie::Partie;
 
 #[tauri::command]
@@ -67,4 +68,13 @@ pub fn vider_corbeille(etat: State<'_, Etat>, confirme: bool) -> Result<usize, S
         &format!("Corbeille vidée : {nombre} campagne(s) effacée(s)."),
     );
     Ok(nombre)
+}
+
+/// Les choix des formulaires de création : genres, tons, types de campagne, expériences, personnages prêts.
+#[tauri::command]
+pub async fn options_creation(etat: State<'_, Etat>) -> Result<OptionsCreation, String> {
+    let donnees = etat.dossier.racine().to_path_buf();
+    tauri::async_runtime::spawn_blocking(move || options_creation::options(&donnees))
+        .await
+        .map_err(|e| format!("lecture des choix interrompue : {e}"))?
 }

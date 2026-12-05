@@ -69,7 +69,7 @@
 <div class="page">
   <ASavoir>
     Tes campagnes sont dans le dossier de données du jeu. Mettre une campagne à la corbeille ne l'efface pas : elle
-    se restaure tant que la corbeille n'est pas vidée.
+    se restaure tant que la corbeille n'est pas vidée. On commence ou on reprend une campagne dans la page Partie.
   </ASavoir>
 
   <Panneau titre="Campagnes">

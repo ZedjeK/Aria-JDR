@@ -6,15 +6,15 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod commandes;
+mod commandes_demarrage;
 mod commandes_gestion;
 mod commandes_partie;
 mod commandes_reglages;
 mod disque;
 mod gestion;
-mod reglages_jeu;
-// Rien ne démarre encore de partie : la boucle de jeu se branche quand elle sera portée. À retirer alors.
-#[allow(dead_code)]
+mod options_creation;
 mod partie;
+mod reglages_jeu;
 
 use std::sync::Arc;
 
@@ -59,12 +59,14 @@ fn main() {
                 commandes_partie::arreter_partie,
                 commandes_partie::carte_partie,
                 commandes_partie::combat_partie,
+                commandes_demarrage::nouveau_personnage,
                 commandes_gestion::etat_mj,
                 commandes_gestion::lister_campagnes,
                 commandes_gestion::jeter_campagne,
                 commandes_gestion::lister_corbeille,
                 commandes_gestion::restaurer_campagne,
                 commandes_gestion::vider_corbeille,
+                commandes_gestion::options_creation,
                 commandes_reglages::lire_reglages_jeu,
                 commandes_reglages::enregistrer_reglages_jeu,
             ],

@@ -239,6 +239,10 @@ impl Partie {
     }
 
     /// Vrai si une partie tourne (on ne met pas à jour l'appli pendant une partie ou un banc).
+    #[expect(
+        dead_code,
+        reason = "branché sur Appli::empecher_mise_a_jour quand le socle 2.4.0 sera publié"
+    )]
     pub fn active(&self) -> bool {
         self.verrou().actif
     }
@@ -278,6 +282,10 @@ impl Partie {
     }
 
     /// Attend que la partie se termine, `delai` au plus ; vrai si elle est terminée.
+    #[cfg_attr(
+        not(test),
+        expect(dead_code, reason = "pour quitter proprement, quand le socle le permettra")
+    )]
     pub fn attendre_la_fin(&self, delai: Duration) -> bool {
         let e = self.verrou();
         let (e, _) = self

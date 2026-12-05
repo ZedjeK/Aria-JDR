@@ -17,6 +17,8 @@
     "allow-lister-corbeille",
     "allow-restaurer-campagne",
     "allow-vider-corbeille",
+    "allow-options-creation",
+    "allow-nouveau-personnage",
     "allow-lire-reglages-jeu",
     "allow-enregistrer-reglages-jeu"
   ]

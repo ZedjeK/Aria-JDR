@@ -11,9 +11,14 @@
     etatPartie,
     evenementsPartie,
     lireReglagesJeu,
+    listerCampagnes,
     repondrePartie,
+    reprendreCampagne,
+    type DescriptionCampagne,
   } from '../api';
   import CarteCombat from '../composants/CarteCombat.svelte';
+  import NouveauPersonnage from '../dialogues/NouveauPersonnage.svelte';
+  import NouvelleCampagne from '../dialogues/NouvelleCampagne.svelte';
   import { lireVue as lireCombat, type VueCombat } from '../lib/combat';
   import {
     ajouter,
@@ -45,6 +50,9 @@
   let zone = $state<HTMLDivElement | undefined>();
   let combat = $state.raw<VueCombat | null>(null);
   let habillage = $state('genre');
+  let dialogue = $state<'campagne' | 'personnage' | null>(null);
+  let campagnes = $state.raw<DescriptionCampagne[]>([]);
+  let occupe = $state(false);
 
   const menu = $derived(attend !== null ? journal.menu : null);
   const libre = $derived(attend !== null && menu === null);
@@ -88,7 +96,8 @@
             // Pas de partie : on regarde de temps en temps si une autre a démarré.
             await new Promise((r) => setTimeout(r, 2000));
             const e2 = await etatPartie();
-            if (e2.actif && e2.titre !== titre) {
+            // Une autre partie a démarré : ses événements repartent de zéro.
+            if (e2.actif && (e2.titre !== titre || e2.dernier < dernier)) {
               journal = { lignes: [], menu: null };
               dernier = 0;
             }
@@ -150,6 +159,46 @@
     }
   }
 
+  // Les campagnes à reprendre, quand aucune partie ne tourne.
+  $effect(() => {
+    if (actif) return;
+    void (async () => {
+      try {
+        campagnes = (await listerCampagnes()).filter((c) => c.lisible && c.etat !== 'terminee' && c.etat !== 'mort');
+      } catch (e) {
+        signaler(messageErreur(e), true);
+      }
+    })();
+  });
+
+  /** Une partie vient de démarrer depuis cette page : on repart d'un journal vide. */
+  async function demarree() {
+    dialogue = null;
+    journal = { lignes: [], menu: null };
+    dernier = 0;
+    depuis = Date.now();
+    try {
+      const e = await etatPartie();
+      titre = e.titre;
+      nature = e.nature;
+      actif = e.actif;
+    } catch (e) {
+      signaler(messageErreur(e), true);
+    }
+  }
+
+  async function reprendre(nom: string) {
+    occupe = true;
+    try {
+      await reprendreCampagne(nom);
+      await demarree();
+    } catch (e) {
+      signaler(messageErreur(e), true);
+    } finally {
+      occupe = false;
+    }
+  }
+
   async function interrompre() {
     try {
       await arreterPartie();
@@ -178,6 +227,23 @@
         <p class="vide">Aucune partie n'est ouverte : commence ou reprends une campagne.</p>
       {/each}
     </div>
+
+    {#if !actif}
+      <div class="depart">
+        <Bouton genre="principal" desactive={occupe} onclick={() => (dialogue = 'campagne')}>Nouvelle campagne</Bouton>
+        <Bouton desactive={occupe} onclick={() => (dialogue = 'personnage')}>Nouveau personnage</Bouton>
+      </div>
+      {#if campagnes.length}
+        <ul class="reprendre">
+          {#each campagnes as c (c.nom)}
+            <li>
+              <span><strong>{c.nom}</strong> <span class="vide">{c.univers} · {c.etape}</span></span>
+              <Bouton petit desactive={occupe} onclick={() => void reprendre(c.nom)}>Reprendre</Bouton>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+    {/if}
 
     {#if menu}
       <div class="choix" role="group" aria-label={menu.titre}>
@@ -213,6 +279,12 @@
     {/if}
   </Panneau>
 </div>
+
+{#if dialogue === 'campagne'}
+  <NouvelleCampagne fermer={() => (dialogue = null)} demarree={() => void demarree()} />
+{:else if dialogue === 'personnage'}
+  <NouveauPersonnage fermer={() => (dialogue = null)} demarree={() => void demarree()} />
+{/if}
 
 <style>
   .partie {
@@ -276,6 +348,24 @@
     border: 1px solid var(--ligne);
     padding: 0.5rem;
     font: inherit;
+  }
+  .depart {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .reprendre {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .reprendre li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
   }
   .commandes {
     display: flex;

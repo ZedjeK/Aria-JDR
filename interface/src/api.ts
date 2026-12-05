@@ -95,3 +95,48 @@ export interface ReglagesJeu {
 export const lireReglagesJeu = (): Promise<ReglagesJeu> => invoke<ReglagesJeu>('lire_reglages_jeu');
 export const enregistrerReglagesJeu = (reglages: ReglagesJeu): Promise<ReglagesJeu> =>
   invoke<ReglagesJeu>('enregistrer_reglages_jeu', { reglages });
+
+// --- La création et le démarrage des parties ---
+
+export interface PersonnagePret {
+  id: string;
+  titre: string;
+}
+
+export interface GenreOffert {
+  nom: string;
+  complet: boolean;
+  magieAuChoix: boolean;
+  ton: string;
+  personnages: PersonnagePret[];
+}
+
+export interface OptionsCreation {
+  genres: GenreOffert[];
+  tons: string[];
+  types: { nom: string; description: string; cran: string }[];
+  typeStandard: string;
+  crans: string[];
+}
+
+/** Ce que le joueur choisit pour une nouvelle campagne (comme le formulaire de la 0.3). */
+export interface DemandeNouvelle {
+  nom: string;
+  genre: string;
+  univers: string;
+  cadre: string;
+  annee: number | null;
+  surprendsMoi: boolean;
+  ton: string;
+  magie: boolean;
+  type: string;
+  personnage: string;
+  cran: string;
+}
+
+export const optionsCreation = (): Promise<OptionsCreation> => invoke<OptionsCreation>('options_creation');
+export const nouvelleCampagne = (demande: DemandeNouvelle): Promise<void> =>
+  invoke<void>('nouvelle_campagne', { demande });
+export const reprendreCampagne = (nom: string): Promise<void> => invoke<void>('reprendre_campagne', { nom });
+export const nouveauPersonnage = (genre: string, cran: string): Promise<void> =>
+  invoke<void>('nouveau_personnage', { genre, cran });

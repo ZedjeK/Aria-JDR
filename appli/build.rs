@@ -20,6 +20,8 @@ const COMMANDES_APPLI: &[&str] = &[
     "lister_corbeille",
     "restaurer_campagne",
     "vider_corbeille",
+    "options_creation",
+    "nouveau_personnage",
     "lire_reglages_jeu",
     "enregistrer_reglages_jeu",
 ];
