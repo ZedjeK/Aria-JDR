@@ -12,6 +12,8 @@ pub mod carte_combat;
 pub mod choix;
 pub mod combat;
 pub mod combat_auto;
+pub mod combat_joueur;
+pub mod combat_plan;
 pub mod commerce;
 pub mod compte_rendu;
 pub mod console;
