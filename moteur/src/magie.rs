@@ -4,14 +4,17 @@
 //! Il ne peut donc jamais faire plus que ce que le moteur sait arbitrer. Le MJ choisit un sort parmi ceux que le
 //! lanceur connaît ; le moteur lance le jet de Magie, fait payer les PM et applique l'effet.
 //!
-//! Ce fichier porte d'abord les fiches de sort et de domaine et leur vérification ; le lancer d'un sort, qui passe
-//! par le combat, vient avec lui.
 
 use std::collections::BTreeSet;
 
 use serde::{Deserialize, Serialize};
 
-use crate::resolution::Difficulte;
+use crate::combat::{ActionImpossible, Combat, Combattant, Couvert, EffetEnCours, Fiche, RapportAttaque};
+use crate::des::{Des, Formule};
+use crate::personnage::{Etat, MAGIE};
+use crate::resolution::{Degre, Difficulte, Resultat, tester};
+use crate::sante_mentale::payer_sante_mentale;
+use crate::temps::Moment;
 
 /// La puissance fixe le coût et la difficulté (REGLES.md 10.2).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -370,6 +373,438 @@ pub fn verifier_domaines(domaines: &[Domaine]) -> Vec<String> {
     erreurs
 }
 
+// --- Le lancer --------------------------------------------------------------------------------
+
+/// Le sort demandé n'est pas permis par les règles à ce moment-là.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("{0}")]
+pub struct SortImpossible(pub String);
+
+impl From<ActionImpossible> for SortImpossible {
+    fn from(erreur: ActionImpossible) -> Self {
+        SortImpossible(erreur.0)
+    }
+}
+
+fn impossible(message: impl Into<String>) -> SortImpossible {
+    SortImpossible(message.into())
+}
+
+/// Ce qu'un sort a fait à une cible.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RapportCible {
+    pub qui: String,
+    /// Une attaque.
+    pub attaque: Option<RapportAttaque>,
+    /// Un soin.
+    pub gain: i32,
+    /// Un renfort, une entrave, une protection.
+    pub effet: String,
+}
+
+/// Ce qu'a donné un sort.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RapportSort {
+    pub lanceur: String,
+    pub sort: Sort,
+    pub test: Resultat,
+    pub pm_depenses: i32,
+    pub pm_restants: i32,
+    /// À court de PM, la vie paie le reste.
+    pub pv_puises: i32,
+    /// En Horreur, chaque sort coûte aussi de la Santé mentale.
+    pub sm_perdue: i32,
+    pub cibles: Vec<RapportCible>,
+    /// La maladresse : le sort se retourne contre son lanceur.
+    pub retour: String,
+}
+
+/// Une réussite coûte le prix du sort, un échec la moitié (arrondie au-dessus), une maladresse tout.
+pub fn cout_paye(sort: &Sort, test: &Resultat) -> i32 {
+    if test.degre == Degre::Echec {
+        return (sort.cout() + 1).div_euclid(2);
+    }
+    sort.cout()
+}
+
+/// Où se lance le sort : dans un combat (qui possède les dés et les combattants), ou hors combat.
+pub enum Scene<'a> {
+    Combat(&'a mut Combat),
+    Hors {
+        des: &'a mut Des,
+        combattants: &'a mut [Combattant],
+    },
+}
+
+impl Scene<'_> {
+    fn en_combat(&self) -> bool {
+        matches!(self, Scene::Combat(_))
+    }
+
+    fn des(&mut self) -> &mut Des {
+        match self {
+            Scene::Combat(c) => &mut c.des,
+            Scene::Hors { des, .. } => des,
+        }
+    }
+
+    fn combattant(&self, i: usize) -> Result<&Combattant, SortImpossible> {
+        let trouve = match self {
+            Scene::Combat(c) => c.combattant(i),
+            Scene::Hors { combattants, .. } => combattants.get(i),
+        };
+        trouve.ok_or_else(|| impossible("Ce combattant n'est pas dans la scène."))
+    }
+
+    fn combattant_mut(&mut self, i: usize) -> Result<&mut Combattant, SortImpossible> {
+        let trouve = match self {
+            Scene::Combat(c) => c.combattant_mut(i),
+            Scene::Hors { combattants, .. } => combattants.get_mut(i),
+        };
+        trouve.ok_or_else(|| impossible("Ce combattant n'est pas dans la scène."))
+    }
+
+    fn valeur(&self, qui: usize, competence: &str) -> Result<i32, SortImpossible> {
+        match self {
+            Scene::Combat(c) => Ok(c.valeur(qui, competence)?),
+            Scene::Hors { .. } => self
+                .combattant(qui)?
+                .valeur(competence)
+                .map_err(|e| impossible(e.to_string())),
+        }
+    }
+}
+
+/// Les PM et le suivi des soins magiques d'une fiche, personnage ou PNJ.
+struct Suivi<'a> {
+    pm: &'a mut i32,
+    dernier_soin_magique: &'a mut Option<Moment>,
+    lanceurs_en_echec: &'a mut Vec<String>,
+    moment_echecs_magie: &'a mut Option<Moment>,
+}
+
+fn avec_suivi<R>(fiche: &mut Fiche, f: impl FnOnce(Suivi<'_>) -> R) -> R {
+    match fiche {
+        Fiche::Personnage(p) => {
+            let mut p = p.borrow_mut();
+            let p = &mut *p;
+            f(Suivi {
+                pm: &mut p.pm,
+                dernier_soin_magique: &mut p.dernier_soin_magique,
+                lanceurs_en_echec: &mut p.lanceurs_en_echec,
+                moment_echecs_magie: &mut p.moment_echecs_magie,
+            })
+        }
+        Fiche::Pnj(p) => f(Suivi {
+            pm: &mut p.pm,
+            dernier_soin_magique: &mut p.dernier_soin_magique,
+            lanceurs_en_echec: &mut p.lanceurs_en_echec,
+            moment_echecs_magie: &mut p.moment_echecs_magie,
+        }),
+    }
+}
+
+fn perdre_pv(fiche: &mut Fiche, perte: i32) {
+    fiche.set_pv((fiche.pv() - perte).max(0));
+    if fiche.pv() == 0 && fiche.etat() == Etat::Actif {
+        fiche.set_etat(Etat::Mourant);
+    }
+}
+
+fn modifier_pv(fiche: &mut Fiche, gain: i32) {
+    fiche.set_pv(fiche.pv_max().min(fiche.pv() + gain).max(0));
+    if fiche.pv() > 0 && matches!(fiche.etat(), Etat::Inconscient | Etat::Stable | Etat::Mourant) {
+        fiche.set_etat(Etat::Actif); // soigné, il reprend connaissance
+    }
+}
+
+/// Les mêmes limites que la Médecine, mais séparées (REGLES.md 10.7).
+fn verifier_soin(
+    lanceur: &str,
+    patient: &mut Combattant,
+    moment: Option<Moment>,
+) -> Result<(), SortImpossible> {
+    let Some(moment) = moment else {
+        return Ok(());
+    };
+    if !moment.periode.demi_journee() {
+        return Err(impossible(
+            "Pas de soin magique la nuit : la nuit est au repos long.",
+        ));
+    }
+    let nom = patient.nom().to_string();
+    avec_suivi(&mut patient.fiche, |s| {
+        if *s.dernier_soin_magique == Some(moment) {
+            return Err(impossible(format!(
+                "{nom} a déjà reçu un soin magique cette demi-journée."
+            )));
+        }
+        if *s.moment_echecs_magie == Some(moment) && s.lanceurs_en_echec.iter().any(|l| l == lanceur) {
+            return Err(impossible(format!(
+                "{lanceur} a déjà raté un soin sur {nom} cette demi-journée : un autre lanceur peut tenter."
+            )));
+        }
+        Ok(())
+    })
+}
+
+fn noter_soin(lanceur: &str, patient: &mut Combattant, moment: Option<Moment>, reussi: bool) {
+    let Some(moment) = moment else {
+        return;
+    };
+    avec_suivi(&mut patient.fiche, |s| {
+        if reussi {
+            *s.dernier_soin_magique = Some(moment);
+            return;
+        }
+        if *s.moment_echecs_magie != Some(moment) {
+            s.lanceurs_en_echec.clear();
+            *s.moment_echecs_magie = Some(moment);
+        }
+        s.lanceurs_en_echec.push(lanceur.to_string());
+    });
+}
+
+/// Critique : effet maximum. Réussite majeure : un dé de plus (REGLES.md 10.4).
+fn jet_d_effet(des: &mut Des, formule: &str, degre: Degre) -> i32 {
+    let (nombre, faces) = formule
+        .split_once('d')
+        .and_then(|(n, f)| Some((n.parse::<i32>().ok()?, f.parse::<u32>().ok()?)))
+        .unwrap_or((1, 6));
+    if degre == Degre::Critique {
+        return nombre * i32::try_from(faces).unwrap_or(0);
+    }
+    let base = Formule::lire(formule).map(|f| des.jet(&f)).unwrap_or(0);
+    let bonus = if degre == Degre::Majeure {
+        i64::from(des.lancer(faces))
+    } else {
+        0
+    };
+    i32::try_from(base + bonus).unwrap_or(i32::MAX)
+}
+
+/// Lance un sort que le lanceur connaît : jet de Magie, coût, puis l'effet sur chaque cible.
+///
+/// `moment` : pour la limite des soins magiques ; `coute_sm` : vrai en Horreur.
+pub fn lancer(
+    mut scene: Scene<'_>,
+    lanceur: usize,
+    sort: &Sort,
+    cibles: &[usize],
+    couvert: Couvert,
+    moment: Option<Moment>,
+    coute_sm: bool,
+) -> Result<RapportSort, SortImpossible> {
+    let zone = sort.a(ProprieteSort::Zone);
+    let maximum = if zone { 2 } else { 1 };
+    if sort.effet != Effet::Utilitaire && !(1..=maximum).contains(&cibles.len()) {
+        let vise = if zone { "une ou deux cibles" } else { "une cible" };
+        return Err(impossible(format!("{} vise {vise}.", sort.nom)));
+    }
+    let distinctes: BTreeSet<usize> = cibles.iter().copied().collect();
+    if distinctes.len() != cibles.len() {
+        return Err(impossible("La même cible deux fois."));
+    }
+    let nom_lanceur = scene.combattant(lanceur)?.nom().to_string();
+    if !scene.combattant(lanceur)?.conscient() {
+        let etat = scene.combattant(lanceur)?.fiche.etat().valeur();
+        return Err(impossible(format!(
+            "{nom_lanceur} ne peut pas lancer de sort : il est {etat}."
+        )));
+    }
+    if sort.effet == Effet::Attaque {
+        if !scene.en_combat() {
+            return Err(impossible(
+                "Un sort d'attaque se lance en combat : commence d'abord le combat.",
+            ));
+        }
+        for &cible in cibles {
+            let c = scene.combattant(cible)?;
+            if c.fiche.etat() == Etat::Mort {
+                return Err(impossible(format!("{} est déjà mort.", c.nom())));
+            }
+        }
+    }
+    if sort.effet == Effet::Soin {
+        for &cible in cibles {
+            verifier_soin(&nom_lanceur, scene.combattant_mut(cible)?, moment)?;
+        }
+    }
+    if let Scene::Combat(c) = &mut scene {
+        c.action_simple(lanceur)?;
+    }
+
+    let modificateur = if sort.effet == Effet::Attaque {
+        couvert.valeur()
+    } else {
+        0
+    };
+    let valeur = scene.valeur(lanceur, MAGIE)?;
+    let en_combat = scene.en_combat();
+    let test = tester(scene.des(), valeur, sort.difficulte(), en_combat, modificateur);
+    scene.combattant(lanceur)?.cocher(MAGIE, &test);
+
+    // Le prix : les PM d'abord, puis la vie ; en Horreur, la Santé mentale aussi.
+    let cout = cout_paye(sort, &test);
+    let (depenses, restants) = avec_suivi(&mut scene.combattant_mut(lanceur)?.fiche, |s| {
+        let depenses = (*s.pm).min(cout);
+        *s.pm -= depenses;
+        (depenses, *s.pm)
+    });
+    let mut rapport = RapportSort {
+        lanceur: nom_lanceur.clone(),
+        sort: sort.clone(),
+        test,
+        pm_depenses: depenses,
+        pm_restants: restants,
+        pv_puises: cout - depenses,
+        sm_perdue: 0,
+        cibles: Vec::new(),
+        retour: String::new(),
+    };
+    if rapport.pv_puises != 0 {
+        perdre_pv(&mut scene.combattant_mut(lanceur)?.fiche, rapport.pv_puises);
+    }
+    if coute_sm && let Some(p) = scene.combattant(lanceur)?.fiche.personnage().cloned() {
+        rapport.sm_perdue = payer_sante_mentale(&mut p.borrow_mut(), cout, moment);
+    }
+
+    if test.degre == Degre::Maladresse {
+        rapport.retour = retourner(&mut scene, lanceur, sort)?;
+    } else if test.reussi() {
+        for &cible in cibles {
+            let r = appliquer(&mut scene, lanceur, sort, cible, &test)?;
+            rapport.cibles.push(r);
+        }
+    }
+    if sort.effet == Effet::Soin {
+        for &cible in cibles {
+            noter_soin(&nom_lanceur, scene.combattant_mut(cible)?, moment, test.reussi());
+        }
+    }
+    Ok(rapport)
+}
+
+fn effet_en_cours(sort: &Sort, valeur: i32, persistant: bool) -> EffetEnCours {
+    // L'armure tient tout le combat.
+    let mut duree = if sort.effet == Effet::Protection {
+        None
+    } else {
+        sort.puissance.duree()
+    };
+    if sort.a(ProprieteSort::Persistant) && !persistant {
+        // Un renfort persistant dure un round de plus, sans jet.
+        duree = duree.map(|d| d + 1);
+    }
+    EffetEnCours {
+        persistant,
+        ..EffetEnCours::nouveau(
+            &sort.nom,
+            sort.effet.valeur(),
+            valeur,
+            if persistant { None } else { duree },
+        )
+    }
+}
+
+fn appliquer(
+    scene: &mut Scene<'_>,
+    lanceur: usize,
+    sort: &Sort,
+    cible: usize,
+    test: &Resultat,
+) -> Result<RapportCible, SortImpossible> {
+    let mut rapport = RapportCible {
+        qui: scene.combattant(cible)?.nom().to_string(),
+        ..RapportCible::default()
+    };
+    let p = sort.puissance;
+    match sort.effet {
+        Effet::Attaque => {
+            if let Scene::Combat(c) = scene {
+                rapport.attaque =
+                    Some(c.toucher_par_sort(lanceur, cible, &sort.nom, p.des_attaque(), *test)?);
+            }
+            let victime = scene.combattant_mut(cible)?;
+            if sort.a(ProprieteSort::Persistant) && victime.fiche.etat() != Etat::Mort {
+                victime.effets.push(EffetEnCours {
+                    persistant: true,
+                    ..EffetEnCours::nouveau(&sort.nom, sort.effet.valeur(), 0, None)
+                });
+                rapport.effet =
+                    "persistant : jet de Constitution au début de chacun de ses tours".to_string();
+            }
+        }
+        Effet::Soin => {
+            let gain = jet_d_effet(scene.des(), p.des_soin(), test.degre);
+            let victime = scene.combattant_mut(cible)?;
+            let avant = victime.fiche.pv();
+            modifier_pv(&mut victime.fiche, gain);
+            rapport.gain = victime.fiche.pv() - avant;
+        }
+        Effet::Protection => {
+            scene
+                .combattant_mut(cible)?
+                .effets
+                .push(effet_en_cours(sort, p.protection(), false));
+            rapport.effet = format!("armure +{} jusqu'à la fin du combat", p.protection());
+        }
+        Effet::Renfort | Effet::Entrave => {
+            let valeur = if sort.effet == Effet::Renfort {
+                p.modificateur()
+            } else {
+                -p.modificateur()
+            };
+            let persistant = sort.effet == Effet::Entrave && sort.a(ProprieteSort::Persistant);
+            let effet = effet_en_cours(sort, valeur, persistant);
+            let duree = if persistant {
+                "jusqu'à ce qu'il réussisse un jet de Volonté".to_string()
+            } else {
+                match effet.rounds {
+                    None => "tout le combat".to_string(),
+                    Some(r) => format!("{r} round{}", if r > 1 { "s" } else { "" }),
+                }
+            };
+            scene.combattant_mut(cible)?.effets.push(effet);
+            rapport.effet = format!("{valeur:+} à ses jets, {duree}");
+        }
+        Effet::Utilitaire => {}
+    }
+    Ok(rapport)
+}
+
+/// La maladresse : le lanceur subit l'effet en mineur s'il était nocif, 1d6 dégâts sinon (REGLES.md 10.4).
+fn retourner(scene: &mut Scene<'_>, lanceur: usize, sort: &Sort) -> Result<String, SortImpossible> {
+    let malus = -Puissance::Mineur.modificateur();
+    if sort.effet == Effet::Entrave {
+        let c = scene.combattant_mut(lanceur)?;
+        c.effets.push(EffetEnCours::nouveau(
+            &sort.nom,
+            Effet::Entrave.valeur(),
+            malus,
+            Some(1),
+        ));
+        return Ok(format!(
+            "{} subit son propre sort : {malus} à ses jets pendant 1 round.",
+            c.nom()
+        ));
+    }
+    let formule = if sort.effet == Effet::Attaque {
+        Puissance::Mineur.des_attaque()
+    } else {
+        DEGATS_RETOURNES
+    };
+    let degats = Formule::lire(formule).map(|f| scene.des().jet(&f)).unwrap_or(0);
+    let degats = i32::try_from(degats).unwrap_or(0);
+    let c = scene.combattant_mut(lanceur)?;
+    perdre_pv(&mut c.fiche, degats);
+    Ok(format!(
+        "Le sort se retourne contre {} : {degats} dégâts ({} PV).",
+        c.nom(),
+        c.fiche.pv()
+    ))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -550,5 +985,313 @@ mod tests {
         let erreurs = verifier_domaines(&trois);
         assert!(erreurs.iter().any(|e| e.contains("existe deux fois")));
         assert!(erreurs.iter().any(|e| e.contains("même nom")));
+    }
+
+    // --- Le lancer (tests de la 0.3, avec Elara : Magie 50, 14 PM, 23 PV ; Pyromancie et Guérison) ---
+
+    use crate::combat::{Combat, Combattant, Decor, FichePnj, OptionsCombat, partager};
+    use crate::des::Des;
+    use crate::personnage::{Caracteristique, Personnage};
+    use crate::reglages::Curseur;
+    use crate::resolution::Degre;
+    use crate::temps::{Moment, Periode};
+
+    const MATIN: Moment = Moment {
+        jour: 1,
+        periode: Periode::Matin,
+    };
+    const APRES_MIDI: Moment = Moment {
+        jour: 1,
+        periode: Periode::ApresMidi,
+    };
+    const NUIT: Moment = Moment {
+        jour: 1,
+        periode: Periode::Nuit,
+    };
+
+    fn fiche_elara() -> Personnage {
+        use Caracteristique::*;
+        let caracs = [
+            (Force, 35),
+            (Constitution, 45),
+            (Dexterite, 50),
+            (Intelligence, 60),
+            (Volonte, 70),
+            (Presence, 40),
+        ];
+        let competences = [
+            ("Magie", 50),
+            ("Esquive", 55),
+            ("Survie", 30),
+            ("Médecine", 50),
+            ("Perception", 55),
+        ];
+        let mut p = Personnage::nouveau(
+            "Elara",
+            "Mage",
+            caracs.into_iter().collect(),
+            competences.iter().map(|(n, v)| (n.to_string(), *v)).collect(),
+            "m",
+            "l",
+            "d",
+        );
+        p.bonus_pv = 15;
+        p.domaines = vec!["Pyromancie".into(), "Guérison".into()];
+        p.pv = p.pv_max();
+        p.pm = p.pm_max();
+        p
+    }
+
+    fn elara() -> Combattant {
+        Combattant::nouveau(partager(fiche_elara()), "joueur", None, None)
+    }
+
+    fn brigand(pv: i32) -> Combattant {
+        let mut f = FichePnj::nouvelle("Brigand", 45, pv);
+        f.dexterite = 40;
+        Combattant::nouveau(f, "ennemis", None, None)
+    }
+
+    fn combat(combattants: Vec<Combattant>, des: &[u32]) -> Combat {
+        let options = OptionsCombat {
+            curseur: Curseur::Standard,
+            surpris: Vec::new(),
+            tour_par_tour: true,
+            decor: Decor::default(),
+            carte: None,
+        };
+        Combat::nouveau(Des::truques(des), combattants, options)
+    }
+
+    fn sort(nom: &str, effet: Effet, puissance: Puissance, propriete: Option<ProprieteSort>) -> Sort {
+        Sort {
+            propriete,
+            ..Sort::new(nom, effet, puissance)
+        }
+    }
+
+    fn trait_de_feu() -> Sort {
+        sort("Trait de feu", Effet::Attaque, Puissance::Modere, None)
+    }
+
+    fn apaiser() -> Sort {
+        sort("Apaiser", Effet::Soin, Puissance::Mineur, None)
+    }
+
+    fn en_combat(
+        c: &mut Combat,
+        s: &Sort,
+        cibles: &[usize],
+        couvert: Couvert,
+    ) -> Result<RapportSort, SortImpossible> {
+        lancer(Scene::Combat(c), 0, s, cibles, couvert, None, false)
+    }
+
+    fn hors(
+        des: &[u32],
+        cs: &mut [Combattant],
+        lanceur: usize,
+        s: &Sort,
+        cibles: &[usize],
+        moment: Option<Moment>,
+    ) -> Result<RapportSort, SortImpossible> {
+        let mut des = Des::truques(des);
+        lancer(
+            Scene::Hors {
+                des: &mut des,
+                combattants: cs,
+            },
+            lanceur,
+            s,
+            cibles,
+            Couvert::Aucun,
+            moment,
+            false,
+        )
+    }
+
+    #[test]
+    fn trait_de_feu_en_combat() {
+        let mut c = combat(vec![elara(), brigand(20)], &[30, 3, 4]);
+        let r = en_combat(&mut c, &trait_de_feu(), &[1], Couvert::Aucun).unwrap();
+        assert_eq!((r.test.degre, r.pm_depenses), (Degre::Reussite, 3));
+        assert_eq!(c.combattants[0].fiche.personnage().unwrap().borrow().pm, 11);
+        let blessure = r.cibles[0].attaque.as_ref().unwrap().blessure.as_ref().unwrap();
+        assert_eq!(blessure.degats, 7);
+        assert_eq!(c.combattants[1].fiche.pv(), 13);
+    }
+
+    #[test]
+    fn le_couvert_gene_et_l_echec_coute_la_moitie() {
+        let mut c = combat(vec![elara(), brigand(20)], &[45]);
+        let r = en_combat(&mut c, &trait_de_feu(), &[1], Couvert::Partiel).unwrap();
+        assert_eq!(r.test.valeur, 30);
+        assert!(!r.test.reussi());
+        let mut c = combat(vec![elara(), brigand(20)], &[80]);
+        let r = en_combat(&mut c, &trait_de_feu(), &[1], Couvert::Aucun).unwrap();
+        assert!(!r.test.reussi() && r.pm_depenses == 2 && c.combattants[1].fiche.pv() == 20);
+    }
+
+    #[test]
+    fn la_maladresse_se_retourne() {
+        let mut c = combat(vec![elara(), brigand(20)], &[100, 4]);
+        let r = en_combat(&mut c, &trait_de_feu(), &[1], Couvert::Aucun).unwrap();
+        assert_eq!((r.test.degre, r.pm_depenses), (Degre::Maladresse, 3));
+        assert_eq!(c.combattants[0].fiche.pv(), 19);
+        assert!(r.retour.contains("se retourne") && c.combattants[1].fiche.pv() == 20);
+    }
+
+    #[test]
+    fn a_court_de_pm_on_puise_dans_sa_vie() {
+        let e = elara();
+        if let Some(p) = e.fiche.personnage() {
+            p.borrow_mut().pm = 1;
+        }
+        let mut c = combat(vec![e, brigand(20)], &[30, 1, 1]);
+        let r = en_combat(&mut c, &trait_de_feu(), &[1], Couvert::Aucun).unwrap();
+        let pm = c.combattants[0].fiche.personnage().unwrap().borrow().pm;
+        assert_eq!(
+            (r.pm_depenses, r.pv_puises, pm, c.combattants[0].fiche.pv()),
+            (1, 2, 0, 21)
+        );
+    }
+
+    #[test]
+    fn un_sort_d_attaque_se_lance_en_combat_et_vise_ses_cibles() {
+        let mut cs = [elara(), brigand(20)];
+        let e = hors(&[30], &mut cs, 0, &trait_de_feu(), &[1], None).unwrap_err();
+        assert!(e.0.contains("en combat"));
+        let gerbe = sort(
+            "Gerbe de flammes",
+            Effet::Attaque,
+            Puissance::Modere,
+            Some(ProprieteSort::Zone),
+        );
+        let mut c = combat(vec![elara(), brigand(20), brigand(20)], &[30, 1, 2, 3, 4]);
+        let r = en_combat(&mut c, &gerbe, &[1, 2], Couvert::Aucun).unwrap();
+        let degats: Vec<i32> = r
+            .cibles
+            .iter()
+            .map(|x| x.attaque.as_ref().unwrap().blessure.as_ref().unwrap().degats)
+            .collect();
+        assert_eq!((degats, r.pm_depenses), (vec![3, 7], 4));
+        let e = en_combat(&mut c, &trait_de_feu(), &[1, 2], Couvert::Aucun).unwrap_err();
+        assert!(e.0.contains("une cible"));
+    }
+
+    #[test]
+    fn protection_et_renfort() {
+        let mut c = combat(vec![elara(), brigand(20)], &[30, 30]);
+        let peau = sort("Peau de braise", Effet::Protection, Puissance::Modere, None);
+        en_combat(&mut c, &peau, &[0], Couvert::Aucun).unwrap();
+        assert_eq!(c.combattants[0].protection(), 2);
+        c.fin_de_tour();
+        c.fin_de_tour();
+        assert_eq!(c.combattants[0].protection(), 2);
+        let benediction = sort("Bénédiction", Effet::Renfort, Puissance::Modere, None);
+        en_combat(&mut c, &benediction, &[0], Couvert::Aucun).unwrap();
+        assert_eq!(c.combattants[0].valeur("Esquive").unwrap(), 75);
+        c.fin_de_tour();
+        c.fin_de_tour();
+        assert_eq!(c.combattants[0].valeur("Esquive").unwrap(), 55);
+    }
+
+    #[test]
+    fn hors_combat_un_renfort_vaut_pour_le_prochain_jet() {
+        let mut cs = [elara()];
+        let rechauffer = Sort {
+            improvisation: true,
+            ..sort(
+                "Réchauffer un allié transi",
+                Effet::Renfort,
+                Puissance::Mineur,
+                None,
+            )
+        };
+        hors(&[30], &mut cs, 0, &rechauffer, &[0], None).unwrap();
+        assert_eq!(cs[0].valeur("Survie").unwrap(), 40);
+        cs[0].consommer_effets_du_jet();
+        assert_eq!(cs[0].valeur("Survie").unwrap(), 30);
+    }
+
+    #[test]
+    fn brasier_persistant_et_ses_sauvegardes() {
+        let brasier = sort(
+            "Brasier",
+            Effet::Attaque,
+            Puissance::Majeur,
+            Some(ProprieteSort::Persistant),
+        );
+        let mut c = combat(vec![elara(), brigand(20)], &[20, 2, 2, 2, 80, 2, 10]);
+        en_combat(&mut c, &brasier, &[1], Couvert::Aucun).unwrap();
+        assert_eq!(c.combattants[1].fiche.pv(), 14);
+        assert!(c.combattants[1].effets[0].persistant);
+        c.fin_de_tour();
+        assert_eq!(c.combattants[1].fiche.pv(), 12);
+        let derniere = c.sauvegardes.last().unwrap();
+        assert!(derniere.degats == 2 && !derniere.fini);
+        c.fin_de_tour();
+        c.fin_de_tour();
+        assert!(c.sauvegardes.last().unwrap().fini);
+        assert!(c.combattants[1].effets.is_empty() && c.combattants[1].fiche.pv() == 12);
+    }
+
+    #[test]
+    fn le_soin_magique_a_sa_propre_limite() {
+        let mut cs = [elara()];
+        cs[0].fiche.set_pv(10);
+        let plaies = sort("Refermer les plaies", Effet::Soin, Puissance::Modere, None);
+        hors(&[30, 4], &mut cs, 0, &plaies, &[0], Some(MATIN)).unwrap();
+        assert_eq!(cs[0].fiche.pv(), 14);
+        let e = hors(&[30], &mut cs, 0, &apaiser(), &[0], Some(MATIN)).unwrap_err();
+        assert!(e.0.contains("déjà reçu un soin magique"));
+        let e = hors(&[30], &mut cs, 0, &apaiser(), &[0], Some(NUIT)).unwrap_err();
+        assert!(e.0.contains("la nuit"));
+    }
+
+    #[test]
+    fn apres_un_soin_rate_un_autre_lanceur_peut_tenter() {
+        let mut soeur = FichePnj::nouvelle("Sœur Agnès", 20, 10);
+        soeur.competences.insert("Magie".into(), 60);
+        soeur.pm = 10;
+        let mut cs = [elara(), Combattant::nouveau(soeur, "allies", None, None)];
+        cs[0].fiche.set_pv(10);
+        hors(&[80], &mut cs, 0, &apaiser(), &[0], Some(MATIN)).unwrap();
+        let e = hors(&[30], &mut cs, 0, &apaiser(), &[0], Some(MATIN)).unwrap_err();
+        assert!(e.0.contains("un autre lanceur"));
+        let r = hors(&[50, 2], &mut cs, 1, &apaiser(), &[0], Some(MATIN)).unwrap();
+        assert_eq!(r.cibles[0].gain, 2);
+        assert_eq!(cs[1].fiche.pnj().unwrap().pm, 9);
+    }
+
+    #[test]
+    fn un_soin_critique_rend_le_maximum() {
+        let mut cs = [elara()];
+        cs[0].fiche.set_pv(5);
+        let grace = sort("Grâce de vie", Effet::Soin, Puissance::Majeur, None);
+        let r = hors(&[5], &mut cs, 0, &grace, &[0], Some(APRES_MIDI)).unwrap();
+        assert_eq!((r.test.degre, r.cibles[0].gain), (Degre::Critique, 12));
+    }
+
+    #[test]
+    fn en_horreur_un_sort_coute_aussi_de_la_sante_mentale() {
+        let mut cs = [elara()];
+        let flamme = Sort {
+            improvisation: true,
+            ..sort(
+                "Allumer ou souffler une flamme",
+                Effet::Utilitaire,
+                Puissance::Mineur,
+                None,
+            )
+        };
+        let mut des = Des::truques(&[30]);
+        let scene = Scene::Hors {
+            des: &mut des,
+            combattants: &mut cs,
+        };
+        let r = lancer(scene, 0, &flamme, &[], Couvert::Aucun, Some(MATIN), true).unwrap();
+        assert_eq!(r.sm_perdue, 1);
+        assert_eq!(cs[0].fiche.personnage().unwrap().borrow().sm, 69);
     }
 }
