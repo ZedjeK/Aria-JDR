@@ -75,3 +75,23 @@ export const jeterCampagne = (nom: string): Promise<void> => invoke<void>('jeter
 export const listerCorbeille = (): Promise<Jetee[]> => invoke<Jetee[]>('lister_corbeille');
 export const restaurerCampagne = (id: string): Promise<string> => invoke<string>('restaurer_campagne', { id });
 export const viderCorbeille = (confirme: boolean): Promise<number> => invoke<number>('vider_corbeille', { confirme });
+
+// --- Les réglages du jeu (appli\src\commandes_reglages.rs) ---
+
+/** Les réglages du combat à pied. `recit` : « round », « fin » ou « aucun ». */
+export interface ReglagesCombat {
+  recit: string;
+  pvExacts: boolean;
+  choisirSaDefense: boolean;
+  pnjParLeLlm: boolean;
+}
+
+/** Les réglages du jeu : combat et habillage des cartes (« genre » ou un habillage). */
+export interface ReglagesJeu {
+  combat: ReglagesCombat;
+  cartes: { habillage: string };
+}
+
+export const lireReglagesJeu = (): Promise<ReglagesJeu> => invoke<ReglagesJeu>('lire_reglages_jeu');
+export const enregistrerReglagesJeu = (reglages: ReglagesJeu): Promise<ReglagesJeu> =>
+  invoke<ReglagesJeu>('enregistrer_reglages_jeu', { reglages });

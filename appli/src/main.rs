@@ -8,8 +8,10 @@
 mod commandes;
 mod commandes_gestion;
 mod commandes_partie;
+mod commandes_reglages;
 mod disque;
 mod gestion;
+mod reglages_jeu;
 // Rien ne démarre encore de partie : la boucle de jeu se branche quand elle sera portée. À retirer alors.
 #[allow(dead_code)]
 mod partie;
@@ -63,6 +65,8 @@ fn main() {
                 commandes_gestion::lister_corbeille,
                 commandes_gestion::restaurer_campagne,
                 commandes_gestion::vider_corbeille,
+                commandes_reglages::lire_reglages_jeu,
+                commandes_reglages::enregistrer_reglages_jeu,
             ],
         )
         .preparer(|constructeur| constructeur.manage(partie::Partie::new(Arc::new(noter)))),

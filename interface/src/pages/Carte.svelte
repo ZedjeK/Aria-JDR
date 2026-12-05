@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { ASavoir, Bouton, Panneau, messageErreur } from 'aria-interface';
-  import { cartePartie, etatPartie, repondrePartie } from '../api';
+  import { cartePartie, etatPartie, lireReglagesJeu, repondrePartie } from '../api';
   import {
     SANS_COULEUR,
     couleurs,
@@ -38,7 +38,9 @@
     return () => document.removeEventListener('visibilitychange', surVisibilite);
   });
 
-  const habillage = $derived(habillageDe(vue));
+  /** L'habillage choisi dans les réglages du jeu (« genre » : celui du genre de la campagne). */
+  let reglage = $state('genre');
+  const habillage = $derived(habillageDe(vue, reglage));
   const teinte = $derived(vue ? couleurs(vue, habillage) : {});
   const lesHalos = $derived(vue ? halos(vue, teinte) : []);
   const lesLiens = $derived(vue ? liens(vue) : []);
@@ -66,6 +68,11 @@
         // La carte attend la prochaine lecture.
       }
     };
+    void lireReglagesJeu()
+      .then((r) => {
+        if (vivant) reglage = r.cartes.habillage;
+      })
+      .catch(() => {});
     void lire();
     const minuteur = setInterval(() => {
       if (!document.hidden) void lire();

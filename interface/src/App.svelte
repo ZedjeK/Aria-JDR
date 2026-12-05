@@ -11,6 +11,7 @@
   import Carte from './pages/Carte.svelte';
   import Mj from './pages/Mj.svelte';
   import Partie from './pages/Partie.svelte';
+  import ReglagesJeu from './pages/ReglagesJeu.svelte';
 
   // Les familles des pages du travail de l'appli. À adapter.
   const familles: Famille[] = [
@@ -22,7 +23,14 @@
         { id: 'carte', titre: 'Carte' },
       ],
     },
-    { titre: 'Le MJ', pages: [{ id: 'mj', titre: 'MJ de ce PC' }, { id: 'accueil', titre: 'Accueil' }] },
+    {
+      titre: 'Le MJ',
+      pages: [
+        { id: 'mj', titre: 'MJ de ce PC' },
+        { id: 'reglages-jeu', titre: 'Réglages du jeu' },
+        { id: 'accueil', titre: 'Accueil' },
+      ],
+    },
   ];
 
   /** Part libre du disque, mesurée par la page d'accueil ; null tant que rien n'est mesuré. */
@@ -48,6 +56,8 @@
       <Carte signaler={outils.signaler} />
     {:else if page === 'mj'}
       <Mj signaler={outils.signaler} />
+    {:else if page === 'reglages-jeu'}
+      <ReglagesJeu signaler={outils.signaler} />
     {:else if page === 'accueil'}
       <Accueil identite={outils.identite} bind:fraction bind:mesure signaler={outils.signaler} />
     {/if}

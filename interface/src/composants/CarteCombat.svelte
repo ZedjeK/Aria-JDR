@@ -24,11 +24,13 @@
     menuOuvert: string | null;
     /** Répond au menu par le numéro d'une destination. */
     choisir: (numero: number) => void;
+    /** L'habillage choisi dans les réglages du jeu (« genre » : celui du genre de la campagne). */
+    reglage?: string;
   }
 
-  let { vue, menuOuvert, choisir }: Props = $props();
+  let { vue, menuOuvert, choisir, reglage = 'genre' }: Props = $props();
 
-  const habillage = $derived(habillageDe(null, vue.habillage ?? 'neon'));
+  const habillage = $derived(habillageDe(null, reglage === 'genre' ? (vue.habillage ?? 'neon') : reglage));
   const toutes = $derived(cases(vue));
   const cliquables = $derived(menuOuvert !== null && menuOuvert === vue.menu);
 

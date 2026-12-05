@@ -5,7 +5,14 @@
 -->
 <script lang="ts">
   import { ASavoir, Bouton, Panneau, messageErreur } from 'aria-interface';
-  import { arreterPartie, combatPartie, etatPartie, evenementsPartie, repondrePartie } from '../api';
+  import {
+    arreterPartie,
+    combatPartie,
+    etatPartie,
+    evenementsPartie,
+    lireReglagesJeu,
+    repondrePartie,
+  } from '../api';
   import CarteCombat from '../composants/CarteCombat.svelte';
   import { lireVue as lireCombat, type VueCombat } from '../lib/combat';
   import {
@@ -37,6 +44,7 @@
   let saisie = $state('');
   let zone = $state<HTMLDivElement | undefined>();
   let combat = $state.raw<VueCombat | null>(null);
+  let habillage = $state('genre');
 
   const menu = $derived(attend !== null ? journal.menu : null);
   const libre = $derived(attend !== null && menu === null);
@@ -57,6 +65,7 @@
     let vivant = true;
     void (async () => {
       try {
+        habillage = (await lireReglagesJeu()).cartes.habillage;
         const e = await etatPartie();
         titre = e.titre;
         nature = e.nature;
@@ -160,7 +169,7 @@
 
   <Panneau titre={titre || 'Partie'} accentue={actif}>
     {#if combat}
-      <CarteCombat vue={combat} menuOuvert={menu?.titre ?? null} choisir={choisirSurLaCarte} />
+      <CarteCombat vue={combat} menuOuvert={menu?.titre ?? null} choisir={choisirSurLaCarte} reglage={habillage} />
     {/if}
     <div class="journal" class:en-combat={combat !== null} bind:this={zone} aria-live="polite">
       {#each journal.lignes as ligne (ligne.n)}
