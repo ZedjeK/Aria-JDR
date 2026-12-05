@@ -5,7 +5,9 @@
 -->
 <script lang="ts">
   import { ASavoir, Bouton, Panneau, messageErreur } from 'aria-interface';
-  import { arreterPartie, etatPartie, evenementsPartie, repondrePartie } from '../api';
+  import { arreterPartie, combatPartie, etatPartie, evenementsPartie, repondrePartie } from '../api';
+  import CarteCombat from '../composants/CarteCombat.svelte';
+  import { lireVue as lireCombat, type VueCombat } from '../lib/combat';
   import {
     ajouter,
     attendUneAction,
@@ -34,6 +36,7 @@
   let maintenant = $state(Date.now());
   let saisie = $state('');
   let zone = $state<HTMLDivElement | undefined>();
+  let combat = $state.raw<VueCombat | null>(null);
 
   const menu = $derived(attend !== null ? journal.menu : null);
   const libre = $derived(attend !== null && menu === null);
@@ -69,6 +72,8 @@
           dernier = lot.dernier;
           actif = lot.actif;
           attend = lot.attend;
+          // La carte du combat suit la partie, tant qu'un combat à pied se joue.
+          combat = lot.actif ? lireCombat(await combatPartie()) : null;
           defiler(enBas);
           if (!lot.actif) {
             // Pas de partie : on regarde de temps en temps si une autre a démarré.
@@ -120,6 +125,12 @@
     void envoyer(String(i + 1));
   }
 
+  /** Une destination cliquée sur la carte du combat : l'option du même numéro dans le menu. */
+  function choisirSurLaCarte(numero: number) {
+    const option = menu?.options[numero - 1];
+    if (option) choisir(numero - 1, option);
+  }
+
   function touche(evenement: KeyboardEvent) {
     if (!menu || evenement.altKey || evenement.ctrlKey || evenement.metaKey) return;
     const n = Number.parseInt(evenement.key, 10);
@@ -148,7 +159,10 @@
   </ASavoir>
 
   <Panneau titre={titre || 'Partie'} accentue={actif}>
-    <div class="journal" bind:this={zone} aria-live="polite">
+    {#if combat}
+      <CarteCombat vue={combat} menuOuvert={menu?.titre ?? null} choisir={choisirSurLaCarte} />
+    {/if}
+    <div class="journal" class:en-combat={combat !== null} bind:this={zone} aria-live="polite">
       {#each journal.lignes as ligne (ligne.n)}
         <p class={ligne.genre}>{ligne.texte}</p>
       {:else}
@@ -204,6 +218,9 @@
     line-height: 1.5;
     white-space: pre-wrap;
     padding-right: 0.5rem;
+  }
+  .journal.en-combat {
+    max-height: 30vh;
   }
   .journal p {
     margin: 0 0 0.4rem;
