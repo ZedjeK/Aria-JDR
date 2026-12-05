@@ -4,6 +4,7 @@
 //! Il est porté module par module depuis le moteur Python de la version 0.3 (`python\aria`), qui reste la
 //! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.
 
+pub mod bibliotheque;
 pub mod campagne;
 pub mod carte;
 pub mod choix;
@@ -18,6 +19,7 @@ pub mod familles;
 pub mod gains;
 pub mod gguf;
 pub mod grille;
+pub mod habillages;
 pub mod hasard;
 pub mod implants;
 pub mod inventaire;
