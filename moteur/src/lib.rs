@@ -14,6 +14,7 @@ pub mod gguf;
 pub mod grille;
 pub mod hasard;
 pub mod implants;
+pub mod inventaire;
 pub mod lieux;
 pub mod llm;
 pub mod materiel;
