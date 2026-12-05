@@ -7,6 +7,7 @@
 pub mod campagne;
 pub mod carte;
 pub mod choix;
+pub mod combat;
 pub mod commerce;
 pub mod compte_rendu;
 pub mod console;

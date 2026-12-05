@@ -1,0 +1,639 @@
+=== melee 1
+attaque Kaito>Ganger 18/25:réussite def=73/45:échec attaquant touche=Ganger brut=0 prot=0 Ganger:0:10>10:actif:0:-:0 []
+attaque Mira>Ganger 33/55:réussite def=16/25:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Ganger>Kaito 64/45:échec def=98/50:échec personne touche=- brut=0 prot=0 - []
+attaque Batteur>Kaito 58/40:échec def=61/30:échec personne touche=- brut=0 prot=0 - []
+attaque Brute>Kaito 84/65:échec def=49/10:échec personne touche=- brut=0 prot=0 - []
+attaque Kaito>Ganger 27/25:échec def=13/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Mira>Ganger 63/55:échec def=4/25:critique défenseur touche=- brut=0 prot=0 - []
+attaque Ganger>Kaito 50/45:échec def=56/50:échec personne touche=- brut=0 prot=0 - []
+attaque Batteur>Kaito 78/40:échec def=98/30:maladresse personne touche=- brut=0 prot=0 - []
+attaque Brute>Kaito 99/65:échec def=1/10:critique défenseur touche=- brut=0 prot=0 - []
+attaque Kaito>Ganger 90/25:échec def=58/45:échec personne touche=- brut=0 prot=0 - []
+attaque Mira>Ganger 35/55:réussite def=93/25:échec attaquant touche=Ganger brut=2 prot=0 Ganger:2:10>8:actif:0:-:0 []
+attaque Ganger>Kaito 76/45:échec def=14/50:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Batteur>Kaito 41/40:échec def=4/30:critique défenseur touche=- brut=0 prot=0 - []
+attaque Brute>Kaito 3/65:critique def=4/10:réussite majeure attaquant touche=Kaito brut=14 prot=0 Kaito:14:8>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+attaque Mira>Ganger 84/55:échec def=70/45:échec personne touche=- brut=0 prot=0 - []
+attaque Ganger>Mira 2/45:critique def=49/55:réussite attaquant touche=Mira brut=4 prot=0 Mira:4:12>8:actif:0:-:0 [Critique : dégâts maximum, armure à moitié.]
+attaque Batteur>Mira 88/40:échec def=28/35:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Brute>Mira 55/65:réussite def=93/15:échec attaquant touche=Mira brut=8 prot=0 Mira:8:8>0:mourant:1:-:0 []
+mourant Kaito 29/45:réussite
+fin Kaito pv=0 mourant moral=normal arme=Couteau mun=- effets=0
+fin Mira pv=0 mourant moral=normal arme=Machette mun=- effets=0
+fin Ganger pv=8 actif moral=normal arme=Couteau mun=- effets=0
+fin Batteur pv=9 actif moral=normal arme=Batte fêlée mun=- effets=0
+fin Brute pv=14 actif moral=normal arme=Masse lourde mun=- effets=0
+round 5
+=== melee 7
+attaque Kaito>Ganger 42/25:échec def=20/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Mira>Ganger 51/55:réussite def=84/25:échec attaquant touche=Ganger brut=1 prot=0 Ganger:1:10>9:actif:0:-:0 []
+choix Ganger>Kaito +1 dé de dégâts,désarmer,repousser
+attaque Ganger>Kaito 10/45:réussite majeure def=69/50:échec attaquant touche=Kaito brut=1 prot=0 Kaito:1:8>7:actif:0:-:0 [Réussite majeure : repousser.]
+attaque Batteur>Kaito 47/40:échec def=75/30:échec personne touche=- brut=0 prot=0 - []
+attaque Brute>Kaito 8/65:critique def=65/10:échec attaquant touche=Kaito brut=14 prot=0 Kaito:14:7>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+attaque Mira>Ganger 28/55:réussite def=5/45:critique défenseur touche=- brut=0 prot=0 - []
+choix Ganger>Mira +1 dé de dégâts,désarmer,repousser
+attaque Ganger>Mira 12/45:réussite majeure def=56/55:échec attaquant touche=Mira brut=4 prot=0 Mira:4:12>8:actif:0:-:0 [Réussite majeure : repousser.]
+choix Batteur>Mira +1 dé de dégâts,désarmer,repousser
+attaque Batteur>Mira 9/40:réussite majeure def=31/35:réussite attaquant touche=Mira brut=1 prot=0 Mira:1:8>7:actif:0:-:0 [Réussite majeure : repousser.]
+attaque Brute>Mira 71/65:échec def=55/15:échec personne touche=- brut=0 prot=0 - []
+mourant Kaito 8/45:critique
+attaque Mira>Ganger 73/55:échec def=16/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Ganger>Mira 29/45:réussite def=81/55:échec attaquant touche=Mira brut=1 prot=0 Mira:1:7>6:actif:0:-:0 []
+attaque Batteur>Mira 74/40:échec def=75/35:échec personne touche=- brut=0 prot=0 - []
+attaque Brute>Mira 51/65:réussite def=7/15:réussite majeure défenseur touche=- brut=0 prot=0 - []
+mourant Kaito 29/45:réussite
+attaque Mira>Ganger 6/55:critique def=72/45:échec attaquant touche=Ganger brut=6 prot=0 Ganger:6:9>3:actif:1:18/50:réussite majeure:0 [Critique : dégâts maximum, armure à moitié.]
+moral Ganger [la moitié de ses PV, une blessure grave] 38/25:échec rendu
+attaque Batteur>Mira 54/40:échec def=19/55:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Brute>Mira 70/65:échec def=16/35:réussite majeure défenseur touche=- brut=0 prot=0 - []
+mourant Kaito 74/45:échec
+attaque Mira>Batteur 40/55:réussite def=72/40:échec attaquant touche=Batteur brut=6 prot=0 Batteur:6:9>3:actif:1:24/50:réussite majeure:0 []
+moral Batteur [la moitié de ses PV, une blessure grave] 14/20:réussite avec complication normal
+attaque Batteur>Mira 75/20:échec def=74/55:échec personne touche=- brut=0 prot=0 - []
+attaque Brute>Mira 82/65:échec def=25/35:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Mira>Batteur 48/55:réussite def=13/20:réussite défenseur touche=- brut=0 prot=0 - []
+moral Batteur [la moitié de ses PV, une blessure grave] 71/20:échec rendu
+moral Brute [la moitié de son camp hors de combat] 92/85:échec en fuite
+attaque Mira>Brute 9/55:critique def=73/65:échec attaquant touche=Brute brut=6 prot=0 Brute:6:14>8:actif:0:-:0 [Critique : dégâts maximum, armure à moitié.]
+fin Kaito pv=0 mort moral=normal arme=Couteau mun=- effets=0
+fin Mira pv=6 actif moral=normal arme=Machette mun=- effets=0
+fin Ganger pv=3 actif moral=rendu arme=Couteau mun=- effets=0
+fin Batteur pv=3 actif moral=rendu arme=Batte fêlée mun=- effets=0
+fin Brute pv=8 actif moral=parti arme=Masse lourde mun=- effets=0
+round 8
+=== melee 42
+attaque Kaito>Ganger 82/25:échec def=15/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Mira>Ganger 4/55:critique def=95/25:échec attaquant touche=Ganger brut=6 prot=0 Ganger:6:10>4:actif:1:36/50:réussite:0 [Critique : dégâts maximum, armure à moitié.]
+moral Ganger [la moitié de ses PV, une blessure grave] 32/25:échec rendu
+attaque Batteur>Kaito 29/40:réussite def=18/50:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Brute>Kaito 95/65:échec def=14/30:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Kaito>Batteur 87/25:échec def=95/40:échec personne touche=- brut=0 prot=0 - []
+attaque Mira>Batteur 70/55:échec def=12/20:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Batteur>Kaito 76/40:échec def=55/50:échec personne touche=- brut=0 prot=0 - []
+attaque Brute>Kaito 5/65:critique def=4/30:critique défenseur touche=- brut=0 prot=0 - []
+choix Kaito>Batteur +1 dé de dégâts,désarmer,repousser
+attaque Kaito>Batteur 12/25:réussite majeure def=28/40:réussite attaquant touche=Batteur brut=1 prot=0 Batteur:1:9>8:actif:0:-:0 [Réussite majeure : repousser.]
+attaque Mira>Batteur 65/55:échec def=78/20:échec personne touche=- brut=0 prot=0 - []
+attaque Batteur>Kaito 4/40:critique def=72/50:échec attaquant touche=Kaito brut=6 prot=0 Kaito:6:8>2:actif:1:26/45:réussite:0 [Critique : dégâts maximum, armure à moitié.]
+attaque Brute>Kaito 92/65:échec def=84/10:échec personne touche=- brut=0 prot=0 - []
+attaque Kaito>Batteur 90/5:échec def=70/40:échec personne touche=- brut=0 prot=0 - []
+attaque Mira>Batteur 54/55:réussite def=29/20:échec attaquant touche=Batteur brut=4 prot=0 Batteur:4:8>4:actif:0:-:0 []
+moral Batteur [la moitié de ses PV] 76/40:échec en fuite
+moral Brute [la moitié de son camp hors de combat] 36/85:réussite majeure normal
+attaque Brute>Kaito 1/65:critique def=98/30:maladresse attaquant touche=Kaito brut=14 prot=0 Kaito:14:2>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+choix Mira>Batteur +1 dé de dégâts,désarmer,repousser
+attaque Mira>Batteur 21/55:réussite majeure def=90/40:échec attaquant touche=Batteur brut=4 prot=0 Batteur:4:4>0:mourant:0:-:0 [Réussite majeure : repousser.]
+moral Brute [la moitié de son camp hors de combat] 44/85:réussite normal
+attaque Brute>Mira 36/65:réussite def=20/55:réussite majeure défenseur touche=- brut=0 prot=0 - []
+mourant Kaito 28/45:réussite
+attaque Mira>Brute 98/55:échec def=44/65:réussite défenseur touche=- brut=0 prot=0 - []
+moral Brute [la moitié de son camp hors de combat] 14/85:critique normal
+attaque Brute>Mira 12/65:critique def=49/55:réussite attaquant touche=Mira brut=14 prot=0 Mira:14:12>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+mourant Kaito 13/45:réussite majeure
+mourant Batteur 46/50:réussite avec complication
+fin Kaito pv=0 mourant moral=normal arme=Couteau mun=- effets=0
+fin Mira pv=0 mourant moral=normal arme=Machette mun=- effets=0
+fin Ganger pv=4 actif moral=rendu arme=Couteau mun=- effets=0
+fin Batteur pv=0 mourant moral=en fuite arme=Batte fêlée mun=- effets=0
+fin Brute pv=14 actif moral=normal arme=Masse lourde mun=- effets=0
+round 7
+=== melee 2026
+attaque Kaito>Ganger 16/25:réussite def=41/45:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Mira>Ganger 65/55:échec def=66/25:échec personne touche=- brut=0 prot=0 - []
+attaque Ganger>Kaito 83/45:échec def=14/50:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Batteur>Kaito 29/40:réussite def=77/30:échec attaquant touche=Kaito brut=5 prot=0 Kaito:5:8>3:inconscient:1:72/45:échec:0 []
+attaque Brute>Mira 54/65:réussite def=74/55:échec attaquant touche=Mira brut=13 prot=0 Mira:13:12>0:mourant:1:-:0 []
+fin Kaito pv=3 inconscient moral=normal arme=Couteau mun=- effets=0
+fin Mira pv=0 mourant moral=normal arme=Machette mun=- effets=0
+fin Ganger pv=10 actif moral=normal arme=Couteau mun=- effets=0
+fin Batteur pv=9 actif moral=normal arme=Batte fêlée mun=- effets=0
+fin Brute pv=14 actif moral=normal arme=Masse lourde mun=- effets=0
+round 2
+=== carte 1
+deplace Kaito (7, 7) 6
+raison Kaito : Cogneur est à 9 cases, hors de portée (Pistolet : 8 cases).
+deplace Mira (8, 7) 6
+raison Mira : Un obstacle plein coupe la ligne de tir vers Cogneur.
+deplace Cogneur (11, 6) 6
+raison Cogneur : Mira est à 3 cases : il faut être au contact.
+chance Tireur>Mira 25 couvert=0
+attaque Tireur>Mira 18/25:réussite def=- attaquant touche=Mira brut=8 prot=0 Mira:8:10>2:actif:1:33/50:réussite:0 []
+vise Kaito
+chance Kaito>Cogneur 40 couvert=-20
+attaque Kaito>Cogneur 16/40:réussite majeure def=- attaquant touche=Cogneur brut=16 prot=3 Cogneur:13:10>0:mourant:1:-:0 [Réussite majeure : +1 dé de dégâts.]
+deplace Mira (13, 5) 6
+chance Mira>Tireur 20 couvert=0
+attaque Mira>Tireur 61/20:échec def=- personne touche=- brut=0 prot=0 - []
+vise Tireur
+chance Tireur>Mira 45 couvert=0
+attaque Tireur>Mira 84/45:échec def=- personne touche=- brut=0 prot=0 - []
+deplace Kaito (12, 5) 6
+chance Kaito>Tireur 40 couvert=0
+attaque Kaito>Tireur 49/40:échec def=- personne touche=- brut=0 prot=0 - []
+chance Mira>Tireur 20 couvert=0
+attaque Mira>Tireur 27/20:échec def=- personne touche=- brut=0 prot=0 - []
+chance Tireur>Mira 25 couvert=0
+attaque Tireur>Mira 13/25:réussite def=- attaquant touche=Mira brut=7 prot=0 Mira:7:2>0:mourant:1:-:0 []
+mourant Cogneur 50/50:réussite avec complication
+vise Kaito
+chance Kaito>Tireur 60 couvert=0
+attaque Kaito>Tireur 56/60:réussite def=- attaquant touche=Tireur brut=10 prot=0 Tireur:10:10>0:mourant:1:-:0 []
+mourant Mira 98/50:échec
+mourant Cogneur 99/50:échec
+fin Kaito pv=8 actif moral=normal arme=Pistolet mun=5 effets=0
+fin Mira pv=0 mort moral=normal arme=Pistolet mun=6 effets=0
+fin Cogneur pv=0 mort moral=normal arme=Couteau mun=- effets=0
+fin Tireur pv=0 mourant moral=normal arme=Fusil mun=27 effets=0
+round 5
+position Kaito (12, 5)
+position Mira (13, 5)
+position Cogneur (11, 6)
+position Tireur (20, 5)
+=== carte 7
+deplace Kaito (7, 7) 6
+raison Kaito : Cogneur est à 9 cases, hors de portée (Pistolet : 8 cases).
+deplace Mira (8, 7) 6
+raison Mira : Un obstacle plein coupe la ligne de tir vers Cogneur.
+deplace Cogneur (11, 6) 6
+raison Cogneur : Mira est à 3 cases : il faut être au contact.
+chance Tireur>Mira 25 couvert=0
+attaque Tireur>Mira 42/25:échec def=- personne touche=- brut=0 prot=0 - []
+vise Kaito
+chance Kaito>Cogneur 40 couvert=-20
+attaque Kaito>Cogneur 20/40:réussite majeure def=- attaquant touche=Cogneur brut=8 prot=3 Cogneur:5:10>5:actif:1:10/50:critique:0 [Réussite majeure : +1 dé de dégâts.]
+vise Mira
+chance Mira>Cogneur 60 couvert=0
+attaque Mira>Cogneur 69/60:échec def=- personne touche=- brut=0 prot=0 - []
+deplace Cogneur (9, 7) 2
+chance Cogneur>Mira 25 couvert=0
+attaque Cogneur>Mira 13/25:réussite def=47/50:réussite défenseur touche=- brut=0 prot=0 - []
+vise Tireur
+chance Tireur>Mira 45 couvert=0
+attaque Tireur>Mira 75/45:échec def=- personne touche=- brut=0 prot=0 - []
+chance Kaito>Cogneur 40 couvert=0
+attaque Kaito>Cogneur 8/40:critique def=- attaquant touche=Cogneur brut=10 prot=1 Cogneur:9:5>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+deplace Mira (13, 5) 6
+chance Mira>Tireur 40 couvert=0
+attaque Mira>Tireur 65/40:échec def=- personne touche=- brut=0 prot=0 - []
+chance Tireur>Mira 25 couvert=0
+attaque Tireur>Mira 28/25:échec def=- personne touche=- brut=0 prot=0 - []
+deplace Kaito (12, 5) 6
+chance Kaito>Tireur 40 couvert=0
+attaque Kaito>Tireur 5/40:critique def=- attaquant touche=Tireur brut=10 prot=0 Tireur:10:10>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+fin Kaito pv=8 actif moral=normal arme=Pistolet mun=5 effets=0
+fin Mira pv=10 actif moral=normal arme=Pistolet mun=6 effets=0
+fin Cogneur pv=0 mourant moral=normal arme=Couteau mun=- effets=0
+fin Tireur pv=0 mourant moral=normal arme=Fusil mun=27 effets=0
+round 4
+position Kaito (12, 5)
+position Mira (13, 5)
+position Cogneur (9, 7)
+position Tireur (20, 5)
+=== carte 42
+deplace Kaito (7, 7) 6
+raison Kaito : Cogneur est à 9 cases, hors de portée (Pistolet : 8 cases).
+deplace Mira (8, 7) 6
+raison Mira : Un obstacle plein coupe la ligne de tir vers Cogneur.
+deplace Cogneur (11, 6) 6
+raison Cogneur : Mira est à 3 cases : il faut être au contact.
+chance Tireur>Mira 25 couvert=0
+attaque Tireur>Mira 82/25:échec def=- personne touche=- brut=0 prot=0 - []
+vise Kaito
+chance Kaito>Cogneur 40 couvert=-20
+attaque Kaito>Cogneur 15/40:réussite majeure def=- attaquant touche=Cogneur brut=6 prot=3 Cogneur:3:10>7:actif:0:-:0 [Réussite majeure : +1 dé de dégâts.]
+vise Mira
+chance Mira>Cogneur 60 couvert=0
+attaque Mira>Cogneur 32/60:réussite def=- attaquant touche=Cogneur brut=4 prot=3 Cogneur:1:7>6:actif:0:-:0 []
+deplace Cogneur (9, 7) 2
+chance Cogneur>Mira 45 couvert=0
+attaque Cogneur>Mira 18/45:réussite majeure def=95/50:échec attaquant touche=Mira brut=2 prot=0 Mira:2:10>8:actif:0:-:0 [Réussite majeure : +1 dé de dégâts.]
+vise Tireur
+chance Tireur>Mira 45 couvert=0
+attaque Tireur>Mira 76/45:échec def=- personne touche=- brut=0 prot=0 - []
+chance Kaito>Cogneur 40 couvert=0
+attaque Kaito>Cogneur 55/40:échec def=- personne touche=- brut=0 prot=0 - []
+chance Mira>Cogneur 40 couvert=0
+attaque Mira>Cogneur 5/40:critique def=- attaquant touche=Cogneur brut=10 prot=1 Cogneur:9:6>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+chance Tireur>Mira 25 couvert=0
+attaque Tireur>Mira 4/25:critique def=- attaquant touche=Mira brut=14 prot=0 Mira:14:8>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+deplace Kaito (12, 5) 6
+chance Kaito>Tireur 40 couvert=0
+attaque Kaito>Tireur 12/40:réussite majeure def=- attaquant touche=Tireur brut=8 prot=0 Tireur:8:10>2:inconscient:1:65/50:échec:0 [Réussite majeure : +1 dé de dégâts.]
+mourant Mira 78/50:échec
+mourant Cogneur 4/50:critique
+fin Kaito pv=8 actif moral=normal arme=Pistolet mun=5 effets=0
+fin Mira pv=0 mort moral=normal arme=Pistolet mun=6 effets=0
+fin Cogneur pv=0 mourant moral=normal arme=Couteau mun=- effets=0
+fin Tireur pv=2 inconscient moral=normal arme=Fusil mun=27 effets=0
+round 5
+position Kaito (12, 5)
+position Mira (8, 7)
+position Cogneur (9, 7)
+position Tireur (20, 5)
+=== carte 2026
+deplace Kaito (7, 7) 6
+raison Kaito : Cogneur est à 9 cases, hors de portée (Pistolet : 8 cases).
+deplace Mira (8, 7) 6
+raison Mira : Un obstacle plein coupe la ligne de tir vers Cogneur.
+deplace Cogneur (11, 6) 6
+raison Cogneur : Mira est à 3 cases : il faut être au contact.
+chance Tireur>Mira 25 couvert=0
+attaque Tireur>Mira 16/25:réussite def=- attaquant touche=Mira brut=10 prot=0 Mira:10:10>0:mourant:1:-:0 []
+vise Kaito
+chance Kaito>Cogneur 40 couvert=-20
+attaque Kaito>Cogneur 66/40:échec def=- personne touche=- brut=0 prot=0 - []
+deplace Cogneur (8, 6) 4
+chance Cogneur>Kaito 45 couvert=0
+attaque Cogneur>Kaito 83/45:échec def=14/50:réussite majeure défenseur touche=- brut=0 prot=0 - []
+vise Tireur
+chance Tireur>Kaito 45 couvert=0
+attaque Tireur>Kaito 29/45:réussite def=- attaquant touche=Kaito brut=12 prot=0 Kaito:12:8>0:mourant:1:-:0 []
+mourant Mira 72/50:échec
+fin Kaito pv=0 mourant moral=normal arme=Pistolet mun=7 effets=0
+fin Mira pv=0 mort moral=normal arme=Pistolet mun=8 effets=0
+fin Cogneur pv=10 actif moral=normal arme=Couteau mun=- effets=0
+fin Tireur pv=10 actif moral=normal arme=Fusil mun=28 effets=0
+round 3
+position Kaito (7, 7)
+position Mira (8, 7)
+position Cogneur (8, 6)
+position Tireur (20, 5)
+=== zone 1
+zone Kaito Grenade à fragmentation Athlétisme 18/35:réussite réussite jet=9 [Grenade à fragmentation est utilisée : elle ne sert qu'une fois.]
+  cible Pyro esq=16/45:réussite majeure cl=0 brut=0 prot=0 - tc=- []
+  cible Tech esq=64/45:échec cl=0 brut=9 prot=0 Tech:9:10>1:inconscient:1:98/50:échec:0 tc=- []
+zone Mira Grenade flash Armes à distance 58/50:échec déviation jet=0 [Grenade flash est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Pyro esq=- cl=0 brut=0 prot=0 - tc=61/50:échec [aveuglé : -20 à tout pendant 1 round]
+  cible Garde esq=- cl=0 brut=0 prot=0 - tc=84/50:échec [aveuglé : -20 à tout pendant 1 round]
+zone Pyro Grenade incendiaire Armes à distance 49/25:échec déviation jet=3 [Grenade incendiaire est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Kaito esq=63/75:réussite cl=0 brut=0 prot=2 - tc=- []
+  cible Mira esq=4/70:critique cl=0 brut=0 prot=0 - tc=- []
+attaque Garde>Kaito 50/30:échec def=- personne touche=- brut=0 prot=0 - []
+degaine Kaito
+attaque Kaito>Pyro 56/55:échec def=- personne touche=- brut=0 prot=0 - []
+attaque Mira>Pyro 78/50:échec def=98/45:maladresse personne touche=- brut=0 prot=0 - []
+attaque Pyro>Kaito 99/45:maladresse def=90/55:échec personne touche=- brut=0 prot=0 - []
+attaque Garde>Kaito 58/50:échec def=- personne touche=- brut=0 prot=0 - []
+attaque Kaito>Pyro 35/55:réussite def=- attaquant touche=Pyro brut=4 prot=0 Pyro:4:10>6:actif:0:-:0 []
+attaque Mira>Pyro 76/50:échec def=14/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Pyro>Kaito 41/45:réussite def=4/55:critique défenseur touche=- brut=0 prot=0 - []
+attaque Garde>Kaito 3/50:critique def=- attaquant touche=Kaito brut=14 prot=1 Kaito:13:8>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+attaque Mira>Pyro 4/50:critique def=84/45:échec attaquant touche=Pyro brut=3 prot=0 Pyro:3:6>3:actif:0:-:0 [Critique : dégâts maximum, armure à moitié.]
+moral Pyro [la moitié de ses PV] 70/45:échec en fuite
+moral Garde [la moitié de son camp hors de combat] 2/50:critique normal
+attaque Garde>Mira 49/50:réussite def=- attaquant touche=Mira brut=10 prot=0 Mira:10:12>2:inconscient:1:55/50:échec:0 []
+mourant Kaito 93/45:échec
+fin Kaito pv=0 mort moral=normal arme=Pistolet mun=8 effets=0
+fin Mira pv=2 inconscient moral=normal arme=- mun=- effets=0
+fin Pyro pv=3 actif moral=en fuite arme=- mun=- effets=0
+fin Tech pv=1 inconscient moral=normal arme=Grenade IEM mun=- effets=0
+fin Garde pv=12 actif moral=normal arme=Fusil mun=26 effets=0
+round 5
+=== zone 7
+zone Kaito Grenade à fragmentation Athlétisme 42/35:échec déviation jet=12 [Grenade à fragmentation est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Pyro esq=7/65:critique cl=0 brut=0 prot=0 - tc=- []
+  cible Tech esq=10/65:critique cl=0 brut=0 prot=0 - tc=- []
+zone Mira Grenade flash Armes à distance 69/50:échec déviation jet=0 [Grenade flash est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Pyro esq=- cl=0 brut=0 prot=0 - tc=13/50:réussite majeure [résiste à l'éclat]
+  cible Tech esq=- cl=0 brut=0 prot=0 - tc=47/50:réussite avec complication [résiste à l'éclat]
+zone Pyro Grenade incendiaire Armes à distance 75/45:échec déviation jet=6 [Grenade incendiaire est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Kaito esq=28/75:réussite majeure cl=0 brut=0 prot=2 - tc=- []
+  cible Mira esq=5/70:critique cl=0 brut=0 prot=0 - tc=- []
+zone Tech Grenade IEM Armes à distance 12/45:réussite majeure réussite jet=0 [Grenade IEM est utilisée : elle ne sert qu'une fois.]
+  cible Kaito esq=- cl=0 brut=0 prot=0 - tc=- [électronique coupée 1 round : implants sans effet, viseurs et armes intelligentes sans bonus | yeux cybernétiques coupés : aveuglé, -20 à tout pendant 1 round]
+  cible Mira esq=- cl=0 brut=0 prot=0 - tc=- [électronique coupée 1 round : implants sans effet, viseurs et armes intelligentes sans bonus]
+attaque Garde>Kaito 56/50:échec def=- personne touche=- brut=0 prot=0 - []
+degaine Kaito
+attaque Kaito>Pyro 54/55:réussite def=- attaquant touche=Pyro brut=2 prot=0 Pyro:2:10>8:actif:0:-:0 []
+attaque Mira>Pyro 31/50:réussite def=12/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Pyro>Kaito 71/45:échec def=55/55:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Tech>Kaito 8/45:critique def=73/35:échec attaquant touche=Kaito brut=3 prot=1 Kaito:2:8>6:actif:0:-:0 [Critique : dégâts maximum, armure à moitié.]
+attaque Garde>Kaito 16/50:réussite majeure def=- attaquant touche=Kaito brut=16 prot=2 Kaito:14:6>0:mourant:1:-:0 [Réussite majeure : +1 dé de dégâts.]
+attaque Mira>Pyro 75/50:échec def=8/45:critique défenseur touche=- brut=0 prot=0 - []
+attaque Pyro>Mira 74/45:échec def=75/50:échec personne touche=- brut=0 prot=0 - []
+attaque Tech>Mira 51/45:échec def=7/30:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Garde>Mira 29/50:réussite def=- attaquant touche=Mira brut=8 prot=0 Mira:8:12>4:actif:1:18/50:réussite majeure:0 []
+mourant Kaito 38/45:réussite avec complication
+attaque Mira>Pyro 54/30:échec def=19/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Pyro>Mira 70/45:échec def=16/30:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Tech>Mira 74/45:échec def=40/10:échec personne touche=- brut=0 prot=0 - []
+attaque Garde>Mira 72/50:échec def=- personne touche=- brut=0 prot=0 - []
+mourant Kaito 88/45:échec
+attaque Mira>Pyro 24/30:réussite def=14/45:réussite majeure défenseur touche=- brut=0 prot=0 - []
+attaque Pyro>Mira 75/45:échec def=74/30:échec personne touche=- brut=0 prot=0 - []
+attaque Tech>Mira 82/45:échec def=25/10:échec personne touche=- brut=0 prot=0 - []
+attaque Garde>Mira 48/50:réussite def=- attaquant touche=Mira brut=8 prot=0 Mira:8:4>0:mourant:1:-:0 []
+fin Kaito pv=0 mort moral=normal arme=Pistolet mun=9 effets=0
+fin Mira pv=0 mourant moral=normal arme=- mun=- effets=0
+fin Pyro pv=8 actif moral=normal arme=- mun=- effets=0
+fin Tech pv=10 actif moral=normal arme=- mun=- effets=0
+fin Garde pv=12 actif moral=normal arme=Fusil mun=25 effets=0
+round 6
+=== zone 42
+zone Kaito Grenade à fragmentation Athlétisme 82/35:échec déviation jet=8 [Grenade à fragmentation est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Pyro esq=36/65:réussite cl=0 brut=2 prot=0 Pyro:2:10>8:actif:0:-:0 tc=- []
+  cible Tech esq=32/65:réussite majeure cl=0 brut=0 prot=0 - tc=- []
+zone Mira Grenade flash Armes à distance 29/50:réussite réussite jet=0 [Grenade flash est utilisée : elle ne sert qu'une fois.]
+  cible Pyro esq=- cl=0 brut=0 prot=0 - tc=18/50:réussite majeure [résiste à l'éclat]
+  cible Tech esq=- cl=0 brut=0 prot=0 - tc=95/50:échec [aveuglé : -20 à tout pendant 1 round]
+zone Pyro Grenade incendiaire Armes à distance 14/45:réussite majeure réussite jet=12 [Grenade incendiaire est utilisée : elle ne sert qu'une fois.]
+  cible Kaito esq=70/55:échec cl=0 brut=12 prot=2 Kaito:10:8>0:mourant:1:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+  cible Mira esq=12/50:réussite majeure cl=0 brut=0 prot=0 - tc=- []
+zone Tech Grenade IEM Armes à distance 76/25:échec déviation jet=0 [Grenade IEM est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Mira esq=- cl=0 brut=0 prot=0 - tc=- [électronique coupée 1 round : implants sans effet, viseurs et armes intelligentes sans bonus]
+attaque Garde>Mira 55/50:échec def=- personne touche=- brut=0 prot=0 - []
+attaque Mira>Pyro 5/50:critique def=4/45:critique défenseur touche=- brut=0 prot=0 - []
+attaque Pyro>Mira 12/45:réussite majeure def=28/50:réussite attaquant touche=Mira brut=4 prot=0 Mira:4:12>8:actif:0:-:0 [Réussite majeure : +1 dé de dégâts.]
+attaque Tech>Mira 78/45:échec def=4/30:critique défenseur touche=- brut=0 prot=0 - []
+attaque Garde>Mira 72/50:échec def=- personne touche=- brut=0 prot=0 - []
+mourant Kaito 26/45:réussite
+attaque Mira>Pyro 92/50:échec def=84/45:échec personne touche=- brut=0 prot=0 - []
+attaque Pyro>Mira 90/45:échec def=70/50:échec personne touche=- brut=0 prot=0 - []
+attaque Tech>Mira 54/45:échec def=29/30:réussite défenseur touche=- brut=0 prot=0 - []
+attaque Garde>Mira 58/50:échec def=- personne touche=- brut=0 prot=0 - []
+mourant Kaito 76/45:échec
+attaque Mira>Pyro 36/50:réussite def=1/45:critique défenseur touche=- brut=0 prot=0 - []
+attaque Pyro>Mira 98/45:maladresse def=90/50:échec personne touche=- brut=0 prot=0 - []
+attaque Tech>Mira 55/45:échec def=44/30:échec personne touche=- brut=0 prot=0 - []
+attaque Garde>Mira 36/50:réussite def=- attaquant touche=Mira brut=6 prot=0 Mira:6:8>2:inconscient:1:98/50:échec:0 []
+fin Kaito pv=0 mort moral=normal arme=- mun=- effets=1
+fin Mira pv=2 inconscient moral=normal arme=- mun=- effets=0
+fin Pyro pv=8 actif moral=normal arme=- mun=- effets=0
+fin Tech pv=10 actif moral=normal arme=- mun=- effets=0
+fin Garde pv=12 actif moral=normal arme=Fusil mun=26 effets=0
+round 5
+=== zone 2026
+zone Kaito Grenade à fragmentation Athlétisme 16/35:réussite majeure réussite jet=13 [Grenade à fragmentation est utilisée : elle ne sert qu'une fois.]
+  cible Pyro esq=83/45:échec cl=0 brut=13 prot=0 Pyro:13:10>0:mourant:1:-:0 tc=- []
+  cible Tech esq=14/45:réussite majeure cl=0 brut=0 prot=0 - tc=- []
+zone Mira Grenade flash Armes à distance 29/50:réussite réussite jet=0 [Grenade flash est utilisée : elle ne sert qu'une fois.]
+  cible Tech esq=- cl=0 brut=0 prot=0 - tc=77/50:échec [aveuglé : -20 à tout pendant 1 round]
+  cible Garde esq=- cl=0 brut=0 prot=0 - tc=80/50:échec [aveuglé : -20 à tout pendant 1 round]
+zone Tech Grenade IEM Armes à distance 72/25:échec déviation jet=0 [Grenade IEM est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Kaito esq=- cl=0 brut=0 prot=0 - tc=- [électronique coupée 1 round : implants sans effet, viseurs et armes intelligentes sans bonus | yeux cybernétiques coupés : aveuglé, -20 à tout pendant 1 round]
+  cible Mira esq=- cl=0 brut=0 prot=0 - tc=- [électronique coupée 1 round : implants sans effet, viseurs et armes intelligentes sans bonus]
+attaque Garde>Kaito 54/30:échec def=- personne touche=- brut=0 prot=0 - []
+degaine Kaito
+attaque Kaito>Tech 74/55:échec def=- personne touche=- brut=0 prot=0 - []
+attaque Mira>Tech 71/50:échec def=94/45:échec personne touche=- brut=0 prot=0 - []
+attaque Tech>Kaito 100/45:maladresse def=97/55:échec personne touche=- brut=0 prot=0 - [Déséquilibre : Tech a -20 à sa prochaine défense.]
+attaque Garde>Kaito 99/50:échec def=- personne touche=- brut=0 prot=0 - []
+mourant Pyro 76/50:échec
+attaque Kaito>Tech 57/55:échec def=- personne touche=- brut=0 prot=0 - []
+attaque Mira>Tech 31/50:réussite def=1/25:critique défenseur touche=- brut=0 prot=0 - []
+attaque Tech>Kaito 79/45:échec def=11/55:critique défenseur touche=- brut=0 prot=0 - []
+attaque Garde>Kaito 15/50:réussite majeure def=- attaquant touche=Kaito brut=10 prot=2 Kaito:8:8>0:mourant:1:-:0 [Réussite majeure : +1 dé de dégâts.]
+attaque Mira>Tech 2/50:critique def=88/45:échec attaquant touche=Tech brut=3 prot=0 Tech:3:10>7:actif:0:-:0 [Critique : dégâts maximum, armure à moitié.]
+attaque Tech>Mira 63/45:échec def=87/50:échec personne touche=- brut=0 prot=0 - []
+attaque Garde>Mira 41/50:réussite def=- attaquant touche=Mira brut=8 prot=0 Mira:8:12>4:actif:1:33/50:réussite:0 []
+mourant Kaito 45/45:réussite avec complication
+attaque Mira>Tech 46/30:échec def=49/45:échec personne touche=- brut=0 prot=0 - []
+attaque Tech>Mira 96/45:maladresse def=82/30:échec personne touche=- brut=0 prot=0 - []
+attaque Garde>Mira 10/50:critique def=- attaquant touche=Mira brut=14 prot=0 Mira:14:4>0:mourant:1:-:0 [Critique : dégâts maximum, armure à moitié.]
+mourant Kaito 93/45:échec
+fin Kaito pv=0 mort moral=normal arme=Pistolet mun=8 effets=0
+fin Mira pv=0 mourant moral=normal arme=- mun=- effets=0
+fin Pyro pv=0 mort moral=normal arme=Grenade incendiaire mun=- effets=0
+fin Tech pv=7 actif moral=normal arme=- mun=- effets=0
+fin Garde pv=12 actif moral=normal arme=Fusil mun=25 effets=0
+round 6
+=== vehicules 1
+tirv Kaito>Voiture carrosserie 18/50:réussite majeure touche=1 brut=10 bl=2 perdue=8 intact []
+tirv Roq>AV carrosserie - touche=0 brut=0 bl=0 perdue=0 intact [Les leurres détournent le projectile : il rate d'office.]
+attaque Drone de combat>Kaito 98/40:maladresse def=- personne touche=- brut=0 prot=0 - [Drone de combat lâche Pistolet : la reprendre coûte une action mineure.]
+eperon Motard>Kaito 33/35:réussite 16/50:réussite majeure touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+tirv Kaito>Voiture pneus 64/30:échec touche=0 brut=0 bl=0 perdue=0 intact []
+attaque Drone de combat>Kaito 98/40:maladresse def=- personne touche=- brut=0 prot=0 - [Déséquilibre : Drone de combat a -20 à sa prochaine défense.]
+eperon Motard>Voiture 61/35:échec 84/40:échec touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+attaque Kaito>Drone de combat 49/50:réussite def=- attaquant touche=Drone de combat brut=4 prot=1 Drone de combat:3:10>7:actif:0:-:0 []
+zone Roq Lance-roquettes Armes à distance 13/50:réussite majeure réussite jet=13 []
+  cible Drone de combat esq=78/40:échec cl=0 brut=13 prot=0 Drone de combat:13:7>0:mort:0:-:0 tc=- []
+  cible Motard esq=98/45:maladresse cl=0 brut=13 prot=0 Motard:13:10>0:mourant:1:-:0 tc=- []
+  vehicule Voiture 12 endommagé []
+refus : Drone de combat ne peut pas agir.
+refus : Motard ne peut pas agir.
+zone Kaito Grenade à fragmentation Athlétisme 99/35:maladresse maladresse jet=11 [Grenade à fragmentation est utilisée : elle ne sert qu'une fois. | Maladresse : Grenade à fragmentation tombe aux pieds de Kaito.]
+  cible Kaito esq=35/50:réussite cl=0 brut=5 prot=0 Kaito:5:8>3:inconscient:1:93/45:échec:0 tc=- []
+zone Roq Grenade IEM Armes à distance 30/50:réussite réussite jet=0 [Grenade IEM est utilisée : elle ne sert qu'une fois.]
+  vehicule AV 0 intact [AV : électronique coupée 1 round, un cran de vitesse en moins, pilote automatique coupé | AV : véhicule aérien, test de Pilotage difficile pour le pilote, sinon l'accident]
+  vehicule Voiture 0 endommagé [Voiture : mécanique, rien ne se passe]
+refus : Motard ne peut pas agir.
+mourant Motard 76/50:échec
+fin Kaito pv=3 inconscient moral=normal arme=- mun=- effets=0
+fin Roq pv=12 actif moral=normal arme=- mun=- effets=0
+fin Drone de combat pv=0 mort moral=normal arme=- mun=- effets=0
+fin Motard pv=0 mort moral=normal arme=Couteau mun=- effets=0
+engin Voiture 10 endommagé vp=0 coupe=0
+engin Moto 15 intact vp=0 coupe=0
+engin AV 50 intact vp=0 coupe=1
+round 5
+=== vehicules 7
+tirv Kaito>Voiture carrosserie 42/50:réussite touche=1 brut=3 bl=2 perdue=1 intact []
+tirv Roq>AV carrosserie - touche=0 brut=0 bl=0 perdue=0 intact [Les leurres détournent le projectile : il rate d'office.]
+attaque Drone de combat>Kaito 51/40:échec def=- personne touche=- brut=0 prot=0 - []
+eperon Motard>Kaito 84/35:échec 7/50:critique touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+tirv Kaito>Voiture pneus 10/30:réussite majeure touche=1 brut=0 bl=0 perdue=0 intact [Voiture perd un cran de vitesse (moyenne).]
+attaque Drone de combat>Kaito 69/40:échec def=- personne touche=- brut=0 prot=0 - []
+eperon Motard>Voiture 13/35:réussite majeure 47/40:échec touche=1 degats=6 sc=25 - recul=2 []
+attaque Kaito>Drone de combat 65/50:échec def=- personne touche=- brut=0 prot=0 - []
+zone Roq Lance-roquettes Armes à distance 28/50:réussite réussite jet=10 []
+  cible Drone de combat esq=9/40:réussite majeure cl=0 brut=0 prot=0 - tc=- []
+  cible Motard esq=31/45:réussite cl=0 brut=5 prot=0 Motard:5:10>5:actif:1:12/50:réussite majeure:0 tc=- []
+  vehicule Voiture 9 intact []
+attaque Drone de combat>Kaito 71/40:échec def=- personne touche=- brut=0 prot=0 - []
+eperon Motard>Kaito 55/15:échec 8/50:critique touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+zone Kaito Grenade à fragmentation Athlétisme 73/35:échec déviation jet=9 [Grenade à fragmentation est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Motard esq=81/45:échec cl=0 brut=4 prot=0 Motard:4:5>1:actif:0:-:0 tc=- []
+  vehicule Moto 3 intact []
+zone Roq Grenade IEM Armes à distance 75/50:échec déviation jet=0 [Grenade IEM est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Drone de combat esq=- cl=0 brut=0 prot=0 - tc=- [drone grillé : une épave, à réparer en atelier]
+  vehicule AV 0 intact [AV : électronique coupée 1 round, un cran de vitesse en moins, pilote automatique coupé | AV : véhicule aérien, test de Pilotage difficile pour le pilote, sinon l'accident]
+  vehicule Voiture 0 intact [Voiture : mécanique, rien ne se passe]
+tirv Motard>Moto carrosserie 8/5:échec touche=0 brut=0 bl=0 perdue=0 intact []
+fin Kaito pv=8 actif moral=normal arme=- mun=- effets=0
+fin Roq pv=12 actif moral=normal arme=- mun=- effets=0
+fin Drone de combat pv=0 mort moral=normal arme=Pistolet mun=5 effets=0
+fin Motard pv=1 actif moral=normal arme=Couteau mun=- effets=0
+engin Voiture 16 intact vp=1 coupe=0
+engin Moto 10 intact vp=0 coupe=0
+engin AV 50 intact vp=0 coupe=1
+round 5
+=== vehicules 42
+tirv Kaito>Voiture carrosserie 82/50:échec touche=0 brut=0 bl=0 perdue=0 intact []
+tirv Roq>AV carrosserie - touche=0 brut=0 bl=0 perdue=0 intact [Les leurres détournent le projectile : il rate d'office.]
+attaque Drone de combat>Kaito 15/40:réussite majeure def=- attaquant touche=Kaito brut=6 prot=0 Kaito:6:8>2:actif:1:32/45:réussite:0 [Réussite majeure : +1 dé de dégâts.]
+eperon Motard>Kaito 29/35:réussite 18/30:réussite touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+tirv Kaito>Voiture pneus 95/10:échec touche=0 brut=0 bl=0 perdue=0 intact []
+attaque Drone de combat>Kaito 14/40:réussite majeure def=- attaquant touche=Kaito brut=11 prot=0 Kaito:11:2>0:mourant:1:-:0 [Réussite majeure : +1 dé de dégâts.]
+eperon Motard>Voiture 76/35:échec 55/20:échec touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+refus : Kaito ne peut pas agir.
+zone Roq Lance-roquettes Armes à distance 5/50:critique réussite jet=6 []
+  cible Drone de combat esq=65/40:échec cl=0 brut=6 prot=0 Drone de combat:6:10>4:actif:0:-:0 tc=- []
+  cible Motard esq=78/45:échec cl=0 brut=6 prot=0 Motard:6:10>4:actif:1:4/50:critique:0 tc=- []
+  vehicule Voiture 5 intact []
+attaque Drone de combat>Kaito 72/60:échec def=- personne touche=- brut=0 prot=0 - []
+eperon Motard>Kaito 26/15:échec 92/30:échec touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+mourant Kaito 84/45:échec
+refus : Kaito ne peut pas agir.
+refus : Kaito n'a pas d'arme de zone en main.
+zone Roq Grenade IEM Armes à distance 90/50:échec déviation jet=0 [Grenade IEM est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Drone de combat esq=- cl=0 brut=0 prot=0 - tc=- [drone grillé : une épave, à réparer en atelier]
+  vehicule AV 0 intact [AV : électronique coupée 1 round, un cran de vitesse en moins, pilote automatique coupé | AV : véhicule aérien, test de Pilotage difficile pour le pilote, sinon l'accident]
+  vehicule Voiture 0 intact [Voiture : mécanique, rien ne se passe]
+tirv Motard>Moto carrosserie 70/5:échec touche=0 brut=0 bl=0 perdue=0 intact []
+fin Kaito pv=0 mort moral=normal arme=Pistolet mun=6 effets=0
+fin Roq pv=12 actif moral=normal arme=- mun=- effets=0
+fin Drone de combat pv=0 mort moral=normal arme=Pistolet mun=5 effets=0
+fin Motard pv=4 actif moral=normal arme=Couteau mun=- effets=0
+engin Voiture 25 intact vp=0 coupe=0
+engin Moto 15 intact vp=0 coupe=0
+engin AV 50 intact vp=0 coupe=1
+round 5
+=== vehicules 2026
+tirv Kaito>Voiture carrosserie 16/50:réussite majeure touche=1 brut=6 bl=2 perdue=4 intact []
+tirv Roq>AV carrosserie - touche=0 brut=0 bl=0 perdue=0 intact [Les leurres détournent le projectile : il rate d'office.]
+attaque Drone de combat>Kaito 65/40:échec def=- personne touche=- brut=0 prot=0 - []
+eperon Motard>Kaito 66/35:échec 83/50:échec touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+tirv Kaito>Voiture pneus 14/30:réussite majeure touche=1 brut=0 bl=0 perdue=0 intact [Voiture perd un cran de vitesse (moyenne).]
+attaque Drone de combat>Kaito 29/40:réussite def=- attaquant touche=Kaito brut=10 prot=0 Kaito:10:8>0:mourant:1:-:0 []
+eperon Motard>Voiture 80/35:échec 72/20:échec touche=0 degats=0 sc=- - recul=0 [La cible esquive le choc.]
+refus : Kaito ne peut pas agir.
+zone Roq Lance-roquettes Armes à distance 54/50:échec déviation jet=20 [Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Drone de combat esq=97/60:échec cl=0 brut=10 prot=0 Drone de combat:10:10>0:mort:0:-:0 tc=- []
+  cible Motard esq=99/65:échec cl=0 brut=10 prot=0 Motard:10:10>0:mourant:1:-:0 tc=- []
+  vehicule Voiture 9 intact []
+refus : Drone de combat ne peut pas agir.
+refus : Motard ne peut pas agir.
+mourant Kaito 76/45:échec
+refus : Kaito ne peut pas agir.
+refus : Kaito n'a pas d'arme de zone en main.
+zone Roq Grenade IEM Armes à distance 57/50:échec déviation jet=0 [Grenade IEM est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  vehicule AV 0 intact [AV : électronique coupée 1 round, un cran de vitesse en moins, pilote automatique coupé | AV : véhicule aérien, test de Pilotage difficile pour le pilote, sinon l'accident]
+  vehicule Voiture 0 intact [Voiture : mécanique, rien ne se passe]
+refus : Motard ne peut pas agir.
+mourant Motard 31/50:réussite
+fin Kaito pv=0 mort moral=normal arme=Pistolet mun=6 effets=0
+fin Roq pv=12 actif moral=normal arme=- mun=- effets=0
+fin Drone de combat pv=0 mort moral=normal arme=Pistolet mun=6 effets=0
+fin Motard pv=0 mourant moral=normal arme=Couteau mun=- effets=0
+engin Voiture 17 intact vp=1 coupe=0
+engin Moto 15 intact vp=0 coupe=0
+engin AV 50 intact vp=0 coupe=1
+round 5
+=== persistants 1
+tour 1 Pyro
+zone Pyro Grenade incendiaire Armes à distance 18/60:réussite majeure réussite jet=6 [Grenade incendiaire est utilisée : elle ne sert qu'une fois.]
+  cible Tank esq=33/20:échec cl=0 brut=6 prot=0 Tank:6:30>24:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+  cible Roc esq=16/10:échec cl=0 brut=6 prot=0 Roc:6:30>24:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+sauvegarde Tank Grenade incendiaire 64/50:échec degats=2 fini=0
+tour 1 Tank
+sauvegarde Roc Malédiction 61/50:échec degats=0 fini=0
+sauvegarde Roc Grenade incendiaire 84/50:échec degats=2 fini=0
+tour 1 Roc
+tour 2 Pyro
+sauvegarde Tank Grenade incendiaire 27/50:réussite degats=0 fini=1
+tour 2 Tank
+sauvegarde Roc Malédiction 13/50:réussite majeure degats=0 fini=1
+sauvegarde Roc Grenade incendiaire 63/50:échec degats=1 fini=0
+tour 2 Roc
+rejoint ['Renfort', 'Pyro', 'Tank', 'Roc']
+tour 3 Renfort
+tour 3 Pyro
+tour 3 Tank
+sauvegarde Roc Grenade incendiaire 50/50:réussite avec complication degats=0 fini=1
+tour 3 Roc
+tour 4 Renfort
+tour 4 Pyro
+tour 4 Tank
+tour 4 Roc
+fin Renfort pv=10 actif moral=normal arme=- mun=- effets=0
+fin Pyro pv=10 actif moral=normal arme=- mun=- effets=0
+fin Tank pv=22 actif moral=normal arme=- mun=- effets=0
+fin Roc pv=21 actif moral=normal arme=- mun=- effets=0
+round 5
+=== persistants 7
+tour 1 Pyro
+zone Pyro Grenade incendiaire Armes à distance 42/60:réussite réussite jet=6 [Grenade incendiaire est utilisée : elle ne sert qu'une fois.]
+  cible Tank esq=84/20:échec cl=0 brut=6 prot=0 Tank:6:30>24:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+  cible Roc esq=7/10:réussite cl=0 brut=3 prot=0 Roc:3:30>27:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+sauvegarde Tank Grenade incendiaire 10/50:critique degats=0 fini=1
+tour 1 Tank
+sauvegarde Roc Malédiction 69/50:échec degats=0 fini=0
+sauvegarde Roc Grenade incendiaire 13/50:réussite majeure degats=0 fini=1
+tour 1 Roc
+tour 2 Pyro
+tour 2 Tank
+sauvegarde Roc Malédiction 47/50:réussite avec complication degats=0 fini=1
+tour 2 Roc
+rejoint ['Renfort', 'Pyro', 'Tank', 'Roc']
+tour 3 Renfort
+tour 3 Pyro
+tour 3 Tank
+tour 3 Roc
+tour 4 Renfort
+tour 4 Pyro
+tour 4 Tank
+tour 4 Roc
+fin Renfort pv=10 actif moral=normal arme=- mun=- effets=0
+fin Pyro pv=10 actif moral=normal arme=- mun=- effets=0
+fin Tank pv=24 actif moral=normal arme=- mun=- effets=0
+fin Roc pv=27 actif moral=normal arme=- mun=- effets=0
+round 5
+=== persistants 42
+tour 1 Pyro
+zone Pyro Grenade incendiaire Armes à distance 82/60:échec déviation jet=2 [Grenade incendiaire est utilisée : elle ne sert qu'une fois. | Le projectile dévie : la moitié des dégâts, et +20 pour esquiver.]
+  cible Tank esq=95/40:échec cl=0 brut=1 prot=0 Tank:1:30>29:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+  cible Roc esq=36/30:échec cl=0 brut=1 prot=0 Roc:1:30>29:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+sauvegarde Tank Grenade incendiaire 32/50:réussite degats=0 fini=1
+tour 1 Tank
+sauvegarde Roc Malédiction 29/50:réussite degats=0 fini=1
+sauvegarde Roc Grenade incendiaire 18/50:réussite majeure degats=0 fini=1
+tour 1 Roc
+tour 2 Pyro
+tour 2 Tank
+tour 2 Roc
+rejoint ['Renfort', 'Pyro', 'Tank', 'Roc']
+tour 3 Renfort
+tour 3 Pyro
+tour 3 Tank
+tour 3 Roc
+tour 4 Renfort
+tour 4 Pyro
+tour 4 Tank
+tour 4 Roc
+fin Renfort pv=10 actif moral=normal arme=- mun=- effets=0
+fin Pyro pv=10 actif moral=normal arme=- mun=- effets=0
+fin Tank pv=29 actif moral=normal arme=- mun=- effets=0
+fin Roc pv=29 actif moral=normal arme=- mun=- effets=0
+round 5
+=== persistants 2026
+tour 1 Pyro
+zone Pyro Grenade incendiaire Armes à distance 16/60:réussite majeure réussite jet=8 [Grenade incendiaire est utilisée : elle ne sert qu'une fois.]
+  cible Tank esq=66/20:échec cl=0 brut=8 prot=0 Tank:8:30>22:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+  cible Roc esq=83/10:échec cl=0 brut=8 prot=0 Roc:8:30>22:actif:0:-:0 tc=- [brûlure : jet de Constitution au début de chacun de ses tours, 1d3 s'il est raté]
+sauvegarde Tank Grenade incendiaire 14/50:réussite majeure degats=0 fini=1
+tour 1 Tank
+sauvegarde Roc Malédiction 29/50:réussite degats=0 fini=1
+sauvegarde Roc Grenade incendiaire 77/50:échec degats=3 fini=0
+tour 1 Roc
+tour 2 Pyro
+tour 2 Tank
+sauvegarde Roc Grenade incendiaire 72/50:échec degats=2 fini=0
+tour 2 Roc
+rejoint ['Renfort', 'Pyro', 'Tank', 'Roc']
+tour 3 Renfort
+tour 3 Pyro
+tour 3 Tank
+sauvegarde Roc Grenade incendiaire 74/50:échec degats=3 fini=1
+tour 3 Roc
+tour 4 Renfort
+tour 4 Pyro
+tour 4 Tank
+tour 4 Roc
+fin Renfort pv=10 actif moral=normal arme=- mun=- effets=0
+fin Pyro pv=10 actif moral=normal arme=- mun=- effets=0
+fin Tank pv=22 actif moral=normal arme=- mun=- effets=0
+fin Roc pv=14 actif moral=normal arme=- mun=- effets=0
+round 5

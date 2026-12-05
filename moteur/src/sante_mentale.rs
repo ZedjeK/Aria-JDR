@@ -780,7 +780,21 @@ mod tests {
     }
 
     #[test]
-    fn therapie_par_un_soignant_blesse() {
+    fn therapie_par_un_pnj_et_malus_du_soignant_blesse() {
+        let mut psy = crate::combat::FichePnj {
+            competences: [("Perspicacité".to_string(), 60)].into_iter().collect(),
+            ..crate::combat::FichePnj::nouvelle("Psy", 20, 10)
+        };
+        let r = therapie(
+            &mut Des::truques(&[80]),
+            &mut psy,
+            &mut kaito(Some(30)),
+            NUIT_1,
+            "Perspicacité",
+            0,
+        )
+        .unwrap();
+        assert_eq!(r.test.unwrap().valeur, 60);
         let mut blesse = kaito(None);
         blesse.blessure_grave = true;
         let r = therapie(
