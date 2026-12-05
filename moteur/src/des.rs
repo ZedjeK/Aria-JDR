@@ -35,7 +35,11 @@ impl Terme {
         }
         // Un terme soustrait atteint son minimum quand ses dés font leur maximum, et inversement.
         let petit = if self.signe > 0 { minimum } else { !minimum };
-        let valeur = if petit { nombre } else { nombre * i64::from(self.faces) };
+        let valeur = if petit {
+            nombre
+        } else {
+            nombre * i64::from(self.faces)
+        };
         i64::from(self.signe) * valeur
     }
 }
@@ -50,7 +54,11 @@ pub struct Formule {
 impl Formule {
     /// Lit un texte comme « 2d6+2 ». Les espaces et la casse sont ignorés.
     pub fn lire(texte: &str) -> Result<Self, FormuleInvalide> {
-        let propre: String = texte.chars().filter(|c| *c != ' ').flat_map(char::to_lowercase).collect();
+        let propre: String = texte
+            .chars()
+            .filter(|c| *c != ' ')
+            .flat_map(char::to_lowercase)
+            .collect();
         let invalide = || FormuleInvalide(texte.to_string());
         let mut termes = Vec::new();
         let mut reste = propre.as_str();
@@ -74,7 +82,10 @@ impl Formule {
                 break;
             }
         }
-        Ok(Self { termes, texte: propre })
+        Ok(Self {
+            termes,
+            texte: propre,
+        })
     }
 
     /// Le plus petit résultat possible.
@@ -209,7 +220,9 @@ impl Des {
             if terme.faces == 0 {
                 total += i64::from(terme.signe) * i64::from(terme.nombre);
             } else {
-                let somme: i64 = (0..terme.nombre).map(|_| i64::from(self.lancer(terme.faces))).sum();
+                let somme: i64 = (0..terme.nombre)
+                    .map(|_| i64::from(self.lancer(terme.faces)))
+                    .sum();
                 total += i64::from(terme.signe) * somme;
             }
         }
@@ -264,13 +277,28 @@ mod tests {
             ("1d6-1d4", -3, 5),
         ] {
             let formule = Formule::lire(texte).unwrap();
-            assert_eq!((formule.minimum(), formule.maximum()), (minimum, maximum), "{texte}");
+            assert_eq!(
+                (formule.minimum(), formule.maximum()),
+                (minimum, maximum),
+                "{texte}"
+            );
         }
     }
 
     #[test]
     fn les_formules_mal_ecrites_sont_refusees() {
-        for texte in ["", "d", "2d", "1d1", "0d6", "2d6+", "deux d six", "1d6*2", "+", "1d6++2"] {
+        for texte in [
+            "",
+            "d",
+            "2d",
+            "1d1",
+            "0d6",
+            "2d6+",
+            "deux d six",
+            "1d6*2",
+            "+",
+            "1d6++2",
+        ] {
             assert!(Formule::lire(texte).is_err(), "{texte}");
         }
     }

@@ -122,7 +122,9 @@ fn degre_du_d100(jet: u32, valeur: i32, combat: bool) -> Degre {
 
 /// Le pourcentage de chances de réussir un jet contre cette valeur finale, d'après les 100 jets possibles.
 pub fn chance_de_reussite(valeur: i32, combat: bool) -> u32 {
-    (1..=100u32).filter(|jet| degre_du_d100(*jet, valeur, combat).est_reussite()).count() as u32
+    (1..=100u32)
+        .filter(|jet| degre_du_d100(*jet, valeur, combat).est_reussite())
+        .count() as u32
 }
 
 /// Le résultat complet d'un test.
@@ -160,7 +162,13 @@ impl Resultat {
 ///
 /// `modificateur` regroupe les autres bonus et malus imposés par les règles (couvert, blessure grave, armure,
 /// défenses multiples…), jamais choisis par le MJ.
-pub fn tester(des: &mut Des, valeur: i32, difficulte: Difficulte, combat: bool, modificateur: i32) -> Resultat {
+pub fn tester(
+    des: &mut Des,
+    valeur: i32,
+    difficulte: Difficulte,
+    combat: bool,
+    modificateur: i32,
+) -> Resultat {
     let valeur_finale = valeur + difficulte.modificateur() + modificateur;
     let jet = des.d100();
     Resultat::nouveau(jet, valeur_finale, degre_du_d100(jet, valeur_finale, combat))
@@ -334,13 +342,29 @@ mod tests {
     fn forcer_un_jet_rate() {
         let premier = normal(80);
         assert!(!premier.reussi());
-        let second = forcer(&mut Des::truques(&[30]), 50, &premier, Difficulte::Normale, false, 0).unwrap();
+        let second = forcer(
+            &mut Des::truques(&[30]),
+            50,
+            &premier,
+            Difficulte::Normale,
+            false,
+            0,
+        )
+        .unwrap();
         assert!(second.force && second.reussi() && !second.consequence_grave());
     }
 
     #[test]
     fn forcer_et_rater_donne_une_consequence_grave() {
-        let second = forcer(&mut Des::truques(&[90]), 50, &normal(80), Difficulte::Normale, false, 0).unwrap();
+        let second = forcer(
+            &mut Des::truques(&[90]),
+            50,
+            &normal(80),
+            Difficulte::Normale,
+            false,
+            0,
+        )
+        .unwrap();
         assert!(!second.reussi() && second.consequence_grave());
     }
 
@@ -348,12 +372,34 @@ mod tests {
     fn on_ne_force_ni_un_jet_reussi_ni_deux_fois() {
         let reussi = normal(20);
         assert_eq!(
-            forcer(&mut Des::truques(&[30]), 50, &reussi, Difficulte::Normale, false, 0),
+            forcer(
+                &mut Des::truques(&[30]),
+                50,
+                &reussi,
+                Difficulte::Normale,
+                false,
+                0
+            ),
             Err(ForcerImpossible::DejaReussi)
         );
-        let second = forcer(&mut Des::truques(&[90]), 50, &normal(80), Difficulte::Normale, false, 0).unwrap();
+        let second = forcer(
+            &mut Des::truques(&[90]),
+            50,
+            &normal(80),
+            Difficulte::Normale,
+            false,
+            0,
+        )
+        .unwrap();
         assert_eq!(
-            forcer(&mut Des::truques(&[10]), 50, &second, Difficulte::Normale, false, 0),
+            forcer(
+                &mut Des::truques(&[10]),
+                50,
+                &second,
+                Difficulte::Normale,
+                false,
+                0
+            ),
             Err(ForcerImpossible::DejaForce)
         );
     }

@@ -184,7 +184,11 @@ impl DefCompetence {
         match self.base {
             Some(base) => base,
             // Esquive = Dextérité / 2.
-            None => caracteristiques.get(&Caracteristique::Dexterite).copied().unwrap_or(0).div_euclid(2),
+            None => caracteristiques
+                .get(&Caracteristique::Dexterite)
+                .copied()
+                .unwrap_or(0)
+                .div_euclid(2),
         }
     }
 }
@@ -219,7 +223,10 @@ const SOCLE_BRUT: [(&str, &str, Option<i32>); 24] = [
 
 /// Les 24 compétences du socle, dans l'ordre de REGLES.md 4.1.
 pub fn socle() -> Vec<DefCompetence> {
-    SOCLE_BRUT.iter().map(|(nom, domaine, base)| DefCompetence::new(nom, domaine, *base)).collect()
+    SOCLE_BRUT
+        .iter()
+        .map(|(nom, domaine, base)| DefCompetence::new(nom, domaine, *base))
+        .collect()
 }
 
 /// La compétence du socle qui porte ce nom.
@@ -484,15 +491,22 @@ impl Personnage {
     }
 
     pub fn competence(&self, nom: &str) -> Result<i32, CompetenceInconnue> {
-        self.competences.get(nom).copied().ok_or_else(|| CompetenceInconnue {
-            personnage: self.nom.clone(),
-            competence: nom.to_string(),
-        })
+        self.competences
+            .get(nom)
+            .copied()
+            .ok_or_else(|| CompetenceInconnue {
+                personnage: self.nom.clone(),
+                competence: nom.to_string(),
+            })
     }
 
     /// La compétence avec le malus de blessure grave (−20 à toutes les actions) et le bonus des implants.
     pub fn valeur(&self, nom: &str) -> Result<i32, CompetenceInconnue> {
-        let malus = if self.blessure_grave { MALUS_BLESSURE_GRAVE } else { 0 };
+        let malus = if self.blessure_grave {
+            MALUS_BLESSURE_GRAVE
+        } else {
+            0
+        };
         Ok(self.competence(nom)? + self.bonus_implants(nom) + malus)
     }
 
@@ -541,7 +555,10 @@ impl Personnage {
 
 /// Un entier lu dans un objet JSON (0 s'il manque ou n'est pas un entier).
 pub fn entier(valeur: Option<&Value>) -> i32 {
-    valeur.and_then(Value::as_i64).and_then(|v| i32::try_from(v).ok()).unwrap_or(0)
+    valeur
+        .and_then(Value::as_i64)
+        .and_then(|v| i32::try_from(v).ok())
+        .unwrap_or(0)
 }
 
 /// La création ne respecte pas les règles. `erreurs` liste tous les problèmes trouvés.
@@ -618,7 +635,12 @@ pub fn creer_personnage(c: &Creation) -> Result<Personnage, CreationInvalide> {
         }
     }
 
-    erreurs.extend(verifier_points(&c.points_parcours, POINTS_PARCOURS, "de parcours", &disponibles));
+    erreurs.extend(verifier_points(
+        &c.points_parcours,
+        POINTS_PARCOURS,
+        "de parcours",
+        &disponibles,
+    ));
     for nom in c.points_parcours.keys() {
         if !c.competences_parcours.contains(nom) {
             erreurs.push(format!(
@@ -643,7 +665,11 @@ pub fn creer_personnage(c: &Creation) -> Result<Personnage, CreationInvalide> {
         let valeur = definition.valeur_de_base(&c.caracteristiques)
             + c.points_parcours.get(nom).copied().unwrap_or(0)
             + c.points_personnels.get(nom).copied().unwrap_or(0);
-        let plafond = if nom == MAGIE { depart.plafond_magie } else { depart.plafond };
+        let plafond = if nom == MAGIE {
+            depart.plafond_magie
+        } else {
+            depart.plafond
+        };
         if valeur > plafond {
             erreurs.push(format!(
                 "« {nom} » atteint {valeur}, au-dessus du plafond de création ({plafond})."
@@ -680,7 +706,10 @@ fn verifier_caracteristiques(caracteristiques: &IndexMap<Caracteristique, i32>) 
         .map(|c| c.libelle())
         .collect();
     if !manquantes.is_empty() {
-        return vec![format!("Caractéristiques manquantes : {}.", manquantes.join(", "))];
+        return vec![format!(
+            "Caractéristiques manquantes : {}.",
+            manquantes.join(", ")
+        )];
     }
     let mut erreurs = Vec::new();
     for (carac, valeur) in caracteristiques {
@@ -720,7 +749,9 @@ fn verifier_points(
     }
     let total: i32 = points.values().sum();
     if total != attendu {
-        erreurs.push(format!("Les points {libelle} totalisent {total} au lieu de {attendu}."));
+        erreurs.push(format!(
+            "Les points {libelle} totalisent {total} au lieu de {attendu}."
+        ));
     }
     erreurs
 }
@@ -946,7 +977,10 @@ mod tests {
         let mut c = netrunner();
         c.points_parcours.insert("Esquive".into(), 5);
         c.points_parcours.insert("Médecine".into(), 10);
-        assert!(contient(&erreurs_de(&c), "« Médecine » n'est pas une compétence du parcours"));
+        assert!(contient(
+            &erreurs_de(&c),
+            "« Médecine » n'est pas une compétence du parcours"
+        ));
     }
 
     #[test]
@@ -955,7 +989,11 @@ mod tests {
             points_personnels: points(&[("Esquive", 90)]),
             ..netrunner()
         };
-        assert!(erreurs_de(&c).iter().any(|e| e.contains("personnels") && e.contains("totalisent 90 au lieu de 100")));
+        assert!(
+            erreurs_de(&c)
+                .iter()
+                .any(|e| e.contains("personnels") && e.contains("totalisent 90 au lieu de 100"))
+        );
         let c = Creation {
             points_personnels: points(&[("Esquive", 120), ("Pilotage", -20)]),
             ..netrunner()
@@ -981,7 +1019,11 @@ mod tests {
             points_personnels: points(&[(MAGIE, 51), ("Esquive", 49)]),
             ..netrunner()
         };
-        assert!(erreurs_de(&c).iter().any(|e| e.contains("« Magie » atteint 51") && e.contains("(50)")));
+        assert!(
+            erreurs_de(&c)
+                .iter()
+                .any(|e| e.contains("« Magie » atteint 51") && e.contains("(50)"))
+        );
     }
 
     #[test]
@@ -1068,10 +1110,19 @@ mod tests {
         assert_eq!(p.sm, 46);
         assert_eq!(p.etat, Etat::Mourant);
         assert_eq!(p.valeur("Esquive").unwrap(), 60);
-        assert_eq!(p.troubles[0].type_trouble, crate::sante_mentale::TypeTrouble::Paranoia);
+        assert_eq!(
+            p.troubles[0].type_trouble,
+            crate::sante_mentale::TypeTrouble::Paranoia
+        );
         let ecrit = p.vers_json();
-        assert_eq!(ecrit["competences_cochees"], serde_json::json!(["Esquive", "Technologie"]));
-        assert_eq!(ecrit["dernier_repos"], serde_json::json!({"jour": 2, "periode": "nuit"}));
+        assert_eq!(
+            ecrit["competences_cochees"],
+            serde_json::json!(["Esquive", "Technologie"])
+        );
+        assert_eq!(
+            ecrit["dernier_repos"],
+            serde_json::json!({"jour": 2, "periode": "nuit"})
+        );
         assert_eq!(ecrit["caracteristiques"]["dexterite"], 60);
         assert_eq!(Personnage::depuis_json(&ecrit).unwrap(), p);
     }

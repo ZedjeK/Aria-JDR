@@ -9,5 +9,6 @@ pub mod hasard;
 pub mod personnage;
 pub mod reglages;
 pub mod resolution;
+pub mod ressources;
 pub mod sante_mentale;
 pub mod temps;

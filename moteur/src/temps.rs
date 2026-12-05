@@ -74,7 +74,10 @@ mod tests {
         let matin = Moment::new(1, Periode::Matin);
         assert_eq!(matin.suivant(), Moment::new(1, Periode::ApresMidi));
         assert_eq!(matin.suivant().suivant(), Moment::new(1, Periode::Nuit));
-        assert_eq!(matin.suivant().suivant().suivant(), Moment::new(2, Periode::Matin));
+        assert_eq!(
+            matin.suivant().suivant().suivant(),
+            Moment::new(2, Periode::Matin)
+        );
         assert_eq!(matin.to_string(), "jour 1, matin");
         assert!(Periode::ApresMidi.demi_journee() && !Periode::Nuit.demi_journee());
     }
