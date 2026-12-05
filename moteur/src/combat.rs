@@ -1677,8 +1677,9 @@ impl Combat {
     }
 
     /// Dépense une action de ce type sans autre effet sur le combat (`_agir` de la 0.3) : ce que le MJ joue pour le
-    /// joueur, parler ou une action libre. Refusée si ce n'est pas son tour ou si son budget du round ne le permet
-    /// plus.
+    /// joueur (parler, une action libre), et ce que la session des outils fait coûter (sortir un objet du sac,
+    /// ramasser une arme, déclencher des fumigènes). Refusée si ce n'est pas son tour ou si son budget du round ne
+    /// le permet plus.
     pub fn agir(&mut self, qui: usize, action: TypeAction) -> Result<(), ActionImpossible> {
         self.agir_par(qui, action, 0)
     }

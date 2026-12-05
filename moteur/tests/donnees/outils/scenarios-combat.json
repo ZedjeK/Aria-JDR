@@ -1,0 +1,4348 @@
+[
+ {
+  "session": "kaito",
+  "graine": 2,
+  "appels": [
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "stabiliser",
+    {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   ],
+   [
+    "fin_scene",
+    {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": " "
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Encore."
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Deuxième combat."
+    }
+   ]
+  ],
+  "resultats": [
+   {
+    "pnj": "ganger",
+    "nom": "Ganger",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Couteau",
+    "armure": null
+   },
+   {
+    "pnj": "tireur",
+    "nom": "Tireur",
+    "pv": 12,
+    "pv_max": 12,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Pistolet lourd",
+    "armure": "Veste renforcée",
+    "munitions": 8
+   },
+   {
+    "pnj": "hana",
+    "nom": "Hana",
+    "pv": 9,
+    "pv_max": 9,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": null,
+    "armure": null
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Kaito",
+     "Ganger"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\n- Ganger : 10/10 PV, actif, Couteau\n"
+   },
+   {
+    "erreur": "Un combat est déjà en cours."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 1,
+     "ordre": [
+      "Kaito",
+      "Ganger"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "erreur": "Le joueur n'a encore rien fait ce tour : rends-lui la main (raconte, puis demande-lui ce qu'il fait). S'il a dit qu'il ne fait rien, mets passe à vrai."
+   },
+   {
+    "erreur": "Tireur (tireur) ne fait pas partie du combat : fais-le entrer avec rejoindre_combat."
+   },
+   {
+    "qui": "joueur",
+    "action": "viser",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 8,
+     "valeur": 70,
+     "degre": "critique",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "touche": {
+     "qui": "Ganger",
+     "degats_bruts": 11,
+     "armure": 0,
+     "degats": 11,
+     "pv": 0,
+     "blessure_grave": true,
+     "etat": "mourant"
+    },
+    "effets": [
+     "Critique : dégâts maximum, armure à moitié."
+    ]
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action simple."
+   },
+   {
+    "erreur": "Ganger ne peut pas agir."
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, mourant, blessure grave, Couteau\n\n## Round 1\n\n- ⚔️ Kaito vise\n- ⚔️ Kaito attaque Ganger : 08 / 70 → critique\n  - → Ganger est touché : 11 dégâts, il reste 0 PV\n  - → BLESSURE GRAVE !\n  - → Ganger est mourant\n  - → Critique : dégâts maximum, armure à moitié.\n",
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Ganger ne peut pas agir."
+   },
+   {
+    "erreur": "Le joueur n'a encore rien fait ce tour : rends-lui la main (raconte, puis demande-lui ce qu'il fait). S'il a dit qu'il ne fait rien, mets passe à vrai."
+   },
+   {
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito",
+     "Ganger",
+     "Hana"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Tireur est déjà dans le combat."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 7,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 0,
+      "pv_max": 5,
+      "etat": "mourant",
+      "blessure_grave": true,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 2,
+     "ordre": [
+      "Tireur",
+      "Kaito",
+      "Ganger",
+      "Hana"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "qui": "joueur",
+    "action": "recharger",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action mineure."
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 12,
+     "valeur": 50,
+     "degre": "réussite majeure",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "touche": {
+     "qui": "Ganger",
+     "degats_bruts": 3,
+     "armure": 0,
+     "degats": 3,
+     "pv": 0,
+     "blessure_grave": false,
+     "etat": "mourant"
+    },
+    "effets": [
+     "Ganger est désarmé (Couteau).",
+     "Réussite majeure : désarmer."
+    ]
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Tireur : c'est au tour de Hana."
+   },
+   {
+    "round": 3,
+    "nouveau_round": true,
+    "tests_des_mourants": [
+     {
+      "qui": "Ganger",
+      "jet": 47,
+      "valeur": 50,
+      "degre": "réussite avec complication",
+      "reussi": true
+     }
+    ],
+    "fiche": "# Combat — round 3\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, mourant, blessure grave, sans arme\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 2\n\n- ⚔️ Kaito recharge (8 dans l'arme)\n- ⚔️ Kaito attaque Ganger : 12 / 50 → réussite majeure\n  - → Ganger est touché : 3 dégâts, il reste 0 PV\n  - → Ganger est mourant\n  - → Ganger est désarmé (Couteau).\n  - → Réussite majeure : désarmer.\n- 💀 Ganger agonise : Constitution 47 / 50 → réussite avec complication\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "jet": 22,
+    "valeur": 60,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "etat": "stable"
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Kaito : c'est au tour de Hana."
+   },
+   {
+    "round": 4,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 4\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, stable, blessure grave, sans arme\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 3\n\n- 🩹 Stabiliser : 22 / 60 → réussite majeure → stable\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 4,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "round": 4,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 5,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 5\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, stable, blessure grave, sans arme\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 4\n\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "competence": "Athlétisme",
+    "jet": 95,
+    "valeur": 35,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "erreur": "Un combat est en cours : termine-le avec fin_combat."
+   },
+   {
+    "erreur": "Raconte les moments forts du combat, en trois phrases au plus."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "stable",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur, Ganger, Hana (5 rounds)\n\nKaito tient la ruelle face au ganger et au tireur.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Tireur : actif, 12/12 PV\n- Ganger : stable, 0/5 PV\n- Hana : actif, 9/9 PV\n"
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 7,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 0,
+      "pv_max": 5,
+      "etat": "stable",
+      "blessure_grave": true,
+      "arme": null,
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    }
+   },
+   {
+    "erreur": "Aucun combat en cours : appelle d'abord debut_combat."
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n"
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Tireur",
+    "attaque": {
+     "jet": 86,
+     "valeur": 50,
+     "degre": "échec",
+     "reussi": false
+    },
+    "issue": "personne"
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n\n## Round 1\n\n- ⚔️ Kaito attaque Tireur : 86 / 50 → échec\n  - → Raté.\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "stable",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur (2 rounds)\n\nDeuxième combat.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n- Tireur : actif, 12/12 PV\n"
+   }
+  ],
+  "journal": [
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "stabiliser",
+    "arguments": {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   },
+   {
+    "outil": "fin_scene",
+    "arguments": {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": " "
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Encore."
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Deuxième combat."
+    }
+   }
+  ]
+ },
+ {
+  "session": "kaito",
+  "graine": 5,
+  "appels": [
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "stabiliser",
+    {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   ],
+   [
+    "fin_scene",
+    {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": " "
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Encore."
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Deuxième combat."
+    }
+   ]
+  ],
+  "resultats": [
+   {
+    "pnj": "ganger",
+    "nom": "Ganger",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Couteau",
+    "armure": null
+   },
+   {
+    "pnj": "tireur",
+    "nom": "Tireur",
+    "pv": 12,
+    "pv_max": 12,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Pistolet lourd",
+    "armure": "Veste renforcée",
+    "munitions": 8
+   },
+   {
+    "pnj": "hana",
+    "nom": "Hana",
+    "pv": 9,
+    "pv_max": 9,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": null,
+    "armure": null
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Kaito",
+     "Ganger"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\n- Ganger : 10/10 PV, actif, Couteau\n"
+   },
+   {
+    "erreur": "Un combat est déjà en cours."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 1,
+     "ordre": [
+      "Kaito",
+      "Ganger"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "erreur": "Le joueur n'a encore rien fait ce tour : rends-lui la main (raconte, puis demande-lui ce qu'il fait). S'il a dit qu'il ne fait rien, mets passe à vrai."
+   },
+   {
+    "erreur": "Tireur (tireur) ne fait pas partie du combat : fais-le entrer avec rejoindre_combat."
+   },
+   {
+    "qui": "joueur",
+    "action": "viser",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 80,
+     "valeur": 70,
+     "degre": "échec",
+     "reussi": false
+    },
+    "issue": "personne"
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action simple."
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Ganger : c'est au tour de Kaito."
+   },
+   {
+    "round": 1,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "ganger",
+    "consigne": "C'est au tour de Ganger (ganger) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "attaquant": "Ganger",
+    "cible": "Kaito",
+    "attaque": {
+     "jet": 33,
+     "valeur": 45,
+     "degre": "réussite",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "defense": {
+     "jet": 95,
+     "valeur": 50,
+     "degre": "échec",
+     "reussi": false
+    },
+    "touche": {
+     "qui": "Kaito",
+     "degats_bruts": 3,
+     "armure": 1,
+     "degats": 2,
+     "pv": 21,
+     "blessure_grave": false,
+     "etat": "actif"
+    }
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 21/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 10/10 PV, actif, Couteau\n\n## Round 1\n\n- ⚔️ Kaito vise\n- ⚔️ Kaito attaque Ganger : 80 / 70 → échec\n  - → Raté.\n- ⚔️ Ganger attaque Kaito : 33 / 45 → réussite\n  - Défense : 95 / 50 → échec\n  - → Kaito est touché : 2 dégâts (l'armure en arrête 1), il reste 21 PV\n",
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito",
+     "Ganger",
+     "Hana"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Tireur est déjà dans le combat."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 21,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 7,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 2,
+     "ordre": [
+      "Tireur",
+      "Kaito",
+      "Ganger",
+      "Hana"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "qui": "joueur",
+    "action": "recharger",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action mineure."
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 89,
+     "valeur": 50,
+     "degre": "échec",
+     "reussi": false
+    },
+    "issue": "personne"
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "ganger",
+    "consigne": "C'est au tour de Ganger (ganger) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Tireur : c'est au tour de Ganger."
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 3,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 3\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 21/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 10/10 PV, actif, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 2\n\n- ⚔️ Kaito recharge (8 dans l'arme)\n- ⚔️ Kaito attaque Ganger : 89 / 50 → échec\n  - → Raté.\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Ganger n'est pas mourant."
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Tireur",
+    "attaque": {
+     "jet": 95,
+     "valeur": 70,
+     "degre": "échec",
+     "reussi": false
+    },
+    "issue": "personne"
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "ganger",
+    "consigne": "C'est au tour de Ganger (ganger) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 4,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 4\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 21/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n- Ganger : 10/10 PV, actif, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 3\n\n- ⚔️ Kaito attaque Tireur : 95 / 70 → échec\n  - → Raté.\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 4,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "competence": "Athlétisme",
+    "jet": 84,
+    "valeur": 35,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "erreur": "Un combat est en cours : termine-le avec fin_combat."
+   },
+   {
+    "erreur": "Raconte les moments forts du combat, en trois phrases au plus."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "actif",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur, Ganger, Hana (4 rounds)\n\nKaito tient la ruelle face au ganger et au tireur.\n\n- Kaito : 21/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n- Tireur : actif, 12/12 PV\n- Ganger : actif, 10/10 PV\n- Hana : actif, 9/9 PV\n"
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 21,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 6,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    }
+   },
+   {
+    "erreur": "Aucun combat en cours : appelle d'abord debut_combat."
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- → Kaito : 21/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n"
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Tireur",
+    "attaque": {
+     "jet": 68,
+     "valeur": 50,
+     "degre": "échec",
+     "reussi": false
+    },
+    "issue": "personne"
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 21/23 PV, actif, Pistolet lourd Arasaka (5 balles)\n\n## Round 1\n\n- ⚔️ Kaito attaque Tireur : 68 / 50 → échec\n  - → Raté.\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "actif",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur (2 rounds)\n\nDeuxième combat.\n\n- Kaito : 21/23 PV, actif, Pistolet lourd Arasaka (5 balles)\n- Tireur : actif, 12/12 PV\n"
+   }
+  ],
+  "journal": [
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "stabiliser",
+    "arguments": {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   },
+   {
+    "outil": "fin_scene",
+    "arguments": {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": " "
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Encore."
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Deuxième combat."
+    }
+   }
+  ]
+ },
+ {
+  "session": "kaito",
+  "graine": 9,
+  "appels": [
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "stabiliser",
+    {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   ],
+   [
+    "fin_scene",
+    {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": " "
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Encore."
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Deuxième combat."
+    }
+   ]
+  ],
+  "resultats": [
+   {
+    "pnj": "ganger",
+    "nom": "Ganger",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Couteau",
+    "armure": null
+   },
+   {
+    "pnj": "tireur",
+    "nom": "Tireur",
+    "pv": 12,
+    "pv_max": 12,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Pistolet lourd",
+    "armure": "Veste renforcée",
+    "munitions": 8
+   },
+   {
+    "pnj": "hana",
+    "nom": "Hana",
+    "pv": 9,
+    "pv_max": 9,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": null,
+    "armure": null
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Kaito",
+     "Ganger"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\n- Ganger : 10/10 PV, actif, Couteau\n"
+   },
+   {
+    "erreur": "Un combat est déjà en cours."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 1,
+     "ordre": [
+      "Kaito",
+      "Ganger"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "erreur": "Le joueur n'a encore rien fait ce tour : rends-lui la main (raconte, puis demande-lui ce qu'il fait). S'il a dit qu'il ne fait rien, mets passe à vrai."
+   },
+   {
+    "erreur": "Tireur (tireur) ne fait pas partie du combat : fais-le entrer avec rejoindre_combat."
+   },
+   {
+    "qui": "joueur",
+    "action": "viser",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 60,
+     "valeur": 70,
+     "degre": "réussite",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "touche": {
+     "qui": "Ganger",
+     "degats_bruts": 11,
+     "armure": 0,
+     "degats": 11,
+     "pv": 0,
+     "blessure_grave": true,
+     "etat": "mourant"
+    }
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action simple."
+   },
+   {
+    "erreur": "Ganger ne peut pas agir."
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, mourant, blessure grave, Couteau\n\n## Round 1\n\n- ⚔️ Kaito vise\n- ⚔️ Kaito attaque Ganger : 60 / 70 → réussite\n  - → Ganger est touché : 11 dégâts, il reste 0 PV\n  - → BLESSURE GRAVE !\n  - → Ganger est mourant\n",
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Ganger ne peut pas agir."
+   },
+   {
+    "erreur": "Le joueur n'a encore rien fait ce tour : rends-lui la main (raconte, puis demande-lui ce qu'il fait). S'il a dit qu'il ne fait rien, mets passe à vrai."
+   },
+   {
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito",
+     "Ganger",
+     "Hana"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Tireur est déjà dans le combat."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 7,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 0,
+      "pv_max": 5,
+      "etat": "mourant",
+      "blessure_grave": true,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 2,
+     "ordre": [
+      "Tireur",
+      "Kaito",
+      "Ganger",
+      "Hana"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "qui": "joueur",
+    "action": "recharger",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action mineure."
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 48,
+     "valeur": 50,
+     "degre": "réussite",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "touche": {
+     "qui": "Ganger",
+     "degats_bruts": 6,
+     "armure": 0,
+     "degats": 6,
+     "pv": 0,
+     "blessure_grave": true,
+     "etat": "mourant"
+    }
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Tireur : c'est au tour de Hana."
+   },
+   {
+    "round": 3,
+    "nouveau_round": true,
+    "tests_des_mourants": [
+     {
+      "qui": "Ganger",
+      "jet": 18,
+      "valeur": 50,
+      "degre": "réussite majeure",
+      "reussi": true
+     }
+    ],
+    "fiche": "# Combat — round 3\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, mourant, blessure grave, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 2\n\n- ⚔️ Kaito recharge (8 dans l'arme)\n- ⚔️ Kaito attaque Ganger : 48 / 50 → réussite\n  - → Ganger est touché : 6 dégâts, il reste 0 PV\n  - → BLESSURE GRAVE !\n  - → Ganger est mourant\n- 💀 Ganger agonise : Constitution 18 / 50 → réussite majeure\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "jet": 24,
+    "valeur": 60,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "etat": "stable"
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Kaito : c'est au tour de Hana."
+   },
+   {
+    "round": 4,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 4\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, stable, blessure grave, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 3\n\n- 🩹 Stabiliser : 24 / 60 → réussite majeure → stable\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 4,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "round": 4,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 5,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 5\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, stable, blessure grave, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 4\n\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "competence": "Athlétisme",
+    "jet": 87,
+    "valeur": 35,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "erreur": "Un combat est en cours : termine-le avec fin_combat."
+   },
+   {
+    "erreur": "Raconte les moments forts du combat, en trois phrases au plus."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "stable",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur, Ganger, Hana (5 rounds)\n\nKaito tient la ruelle face au ganger et au tireur.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Tireur : actif, 12/12 PV\n- Ganger : stable, 0/5 PV\n- Hana : actif, 9/9 PV\n"
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 7,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 0,
+      "pv_max": 5,
+      "etat": "stable",
+      "blessure_grave": true,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    }
+   },
+   {
+    "erreur": "Aucun combat en cours : appelle d'abord debut_combat."
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n"
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Tireur",
+    "attaque": {
+     "jet": 1,
+     "valeur": 50,
+     "degre": "critique",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "touche": {
+     "qui": "Tireur",
+     "degats_bruts": 11,
+     "armure": 0,
+     "degats": 11,
+     "pv": 1,
+     "blessure_grave": true,
+     "etat": "actif",
+     "test_constitution": {
+      "jet": 44,
+      "valeur": 50,
+      "degre": "réussite avec complication",
+      "reussi": true
+     }
+    },
+    "effets": [
+     "Critique : dégâts maximum, armure à moitié."
+    ]
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 1/6 PV, actif, blessure grave, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n\n## Round 1\n\n- ⚔️ Kaito attaque Tireur : 01 / 50 → critique\n  - → Tireur est touché : 11 dégâts, il reste 1 PV\n  - → BLESSURE GRAVE !\n  - → Constitution : 44 / 50 → réussite avec complication\n  - → Critique : dégâts maximum, armure à moitié.\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "stable",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur (2 rounds)\n\nDeuxième combat.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n- Tireur : actif, 1/6 PV\n"
+   }
+  ],
+  "journal": [
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "stabiliser",
+    "arguments": {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   },
+   {
+    "outil": "fin_scene",
+    "arguments": {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": " "
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Encore."
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Deuxième combat."
+    }
+   }
+  ]
+ },
+ {
+  "session": "kaito",
+  "graine": 13,
+  "appels": [
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   ],
+   [
+    "rejoindre_combat",
+    {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   ],
+   [
+    "action_combat",
+    {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "stabiliser",
+    {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   ],
+   [
+    "fin_scene",
+    {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": " "
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Encore."
+    }
+   ],
+   [
+    "debut_combat",
+    {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   ],
+   [
+    "attaquer",
+    {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ],
+   [
+    "fin_de_tour",
+    {
+     "passe": true
+    }
+   ],
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Deuxième combat."
+    }
+   ]
+  ],
+  "resultats": [
+   {
+    "pnj": "ganger",
+    "nom": "Ganger",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Couteau",
+    "armure": null
+   },
+   {
+    "pnj": "tireur",
+    "nom": "Tireur",
+    "pv": 12,
+    "pv_max": 12,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Pistolet lourd",
+    "armure": "Veste renforcée",
+    "munitions": 8
+   },
+   {
+    "pnj": "hana",
+    "nom": "Hana",
+    "pv": 9,
+    "pv_max": 9,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": null,
+    "armure": null
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Kaito",
+     "Ganger"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\n- Ganger : 10/10 PV, actif, Couteau\n"
+   },
+   {
+    "erreur": "Un combat est déjà en cours."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 1,
+     "ordre": [
+      "Kaito",
+      "Ganger"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "erreur": "Le joueur n'a encore rien fait ce tour : rends-lui la main (raconte, puis demande-lui ce qu'il fait). S'il a dit qu'il ne fait rien, mets passe à vrai."
+   },
+   {
+    "erreur": "Tireur (tireur) ne fait pas partie du combat : fais-le entrer avec rejoindre_combat."
+   },
+   {
+    "qui": "joueur",
+    "action": "viser",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 34,
+     "valeur": 70,
+     "degre": "réussite majeure",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "touche": {
+     "qui": "Ganger",
+     "degats_bruts": 9,
+     "armure": 0,
+     "degats": 9,
+     "pv": 1,
+     "blessure_grave": true,
+     "etat": "inconscient",
+     "test_constitution": {
+      "jet": 84,
+      "valeur": 50,
+      "degre": "échec",
+      "reussi": false
+     }
+    },
+    "effets": [
+     "Réussite majeure : +1 dé de dégâts."
+    ]
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action simple."
+   },
+   {
+    "erreur": "Ganger ne peut pas agir."
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 1/5 PV, inconscient, blessure grave, Couteau\n\n## Round 1\n\n- ⚔️ Kaito vise\n- ⚔️ Kaito attaque Ganger : 34 / 70 → réussite majeure\n  - → Ganger est touché : 9 dégâts, il reste 1 PV\n  - → BLESSURE GRAVE !\n  - → Constitution : 84 / 50 → échec\n  - → Ganger est inconscient\n  - → Réussite majeure : +1 dé de dégâts.\n",
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Ganger ne peut pas agir."
+   },
+   {
+    "erreur": "Le joueur n'a encore rien fait ce tour : rends-lui la main (raconte, puis demande-lui ce qu'il fait). S'il a dit qu'il ne fait rien, mets passe à vrai."
+   },
+   {
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito",
+     "Ganger",
+     "Hana"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "erreur": "Tireur est déjà dans le combat."
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 7,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 1,
+      "pv_max": 5,
+      "etat": "inconscient",
+      "blessure_grave": true,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    },
+    "combat": {
+     "round": 2,
+     "ordre": [
+      "Tireur",
+      "Kaito",
+      "Ganger",
+      "Hana"
+     ],
+     "au_tour_de": "Kaito",
+     "budget_joueur": {
+      "déplacement": 2,
+      "action simple": 1,
+      "action mineure": 1
+     }
+    }
+   },
+   {
+    "qui": "joueur",
+    "action": "recharger",
+    "budget_restant": {
+     "déplacement": 2,
+     "action simple": 1,
+     "action mineure": 0
+    },
+    "munitions": 8
+   },
+   {
+    "erreur": "Le budget du round ne permet plus : action mineure."
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Ganger",
+    "attaque": {
+     "jet": 30,
+     "valeur": 50,
+     "degre": "réussite",
+     "reussi": true
+    },
+    "issue": "attaquant",
+    "touche": {
+     "qui": "Ganger",
+     "degats_bruts": 4,
+     "armure": 0,
+     "degats": 4,
+     "pv": 0,
+     "blessure_grave": false,
+     "etat": "mourant"
+    }
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Tireur : c'est au tour de Hana."
+   },
+   {
+    "round": 3,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 3\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, mourant, blessure grave, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 2\n\n- ⚔️ Kaito recharge (8 dans l'arme)\n- ⚔️ Kaito attaque Ganger : 30 / 50 → réussite\n  - → Ganger est touché : 4 dégâts, il reste 0 PV\n  - → Ganger est mourant\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "round": 3,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "jet": 29,
+    "valeur": 60,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "etat": "stable"
+   },
+   {
+    "erreur": "Ce n'est pas le tour de Kaito : c'est au tour de Hana."
+   },
+   {
+    "round": 4,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 4\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, stable, blessure grave, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 3\n\n- 🩹 Stabiliser : 29 / 60 → réussite majeure → stable\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 4,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "round": 4,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "hana",
+    "consigne": "C'est au tour de Hana (hana) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 5,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 5\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Ganger : 0/5 PV, stable, blessure grave, Couteau\n- Hana : 9/9 PV, actif, sans arme\n\n## Round 4\n\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "competence": "Athlétisme",
+    "jet": 83,
+    "valeur": 35,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "erreur": "Un combat est en cours : termine-le avec fin_combat."
+   },
+   {
+    "erreur": "Raconte les moments forts du combat, en trois phrases au plus."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "stable",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur, Ganger, Hana (5 rounds)\n\nKaito tient la ruelle face au ganger et au tireur.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n- Tireur : actif, 12/12 PV\n- Ganger : stable, 0/5 PV\n- Hana : actif, 9/9 PV\n"
+   },
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 7,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 0,
+      "pv_max": 5,
+      "etat": "stable",
+      "blessure_grave": true,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "tireur": {
+      "nom": "Tireur",
+      "pv": 12,
+      "pv_max": 12,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Pistolet lourd",
+      "armure": "Veste renforcée",
+      "munitions": 8
+     },
+     "hana": {
+      "nom": "Hana",
+      "pv": 9,
+      "pv_max": 9,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    }
+   },
+   {
+    "erreur": "Aucun combat en cours : appelle d'abord debut_combat."
+   },
+   {
+    "round": 1,
+    "ordre_initiative": [
+     "Tireur",
+     "Kaito"
+    ],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place.",
+    "fiche": "# Combat — round 1\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- → Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (7 balles)\n"
+   },
+   {
+    "attaquant": "Kaito",
+    "cible": "Tireur",
+    "attaque": {
+     "jet": 94,
+     "valeur": 50,
+     "degre": "échec",
+     "reussi": false
+    },
+    "issue": "personne"
+   },
+   {
+    "round": 2,
+    "nouveau_round": true,
+    "tests_des_mourants": [],
+    "fiche": "# Combat — round 2\n\nOrdre d'initiative, la flèche montre qui joue :\n\n- → Tireur : 12/12 PV, actif, Pistolet lourd (8 balles)\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n\n## Round 1\n\n- ⚔️ Kaito attaque Tireur : 94 / 50 → échec\n  - → Raté.\n",
+    "au_tour_de": "tireur",
+    "consigne": "C'est au tour de Tireur (tireur) : joue son action, puis appelle fin_de_tour."
+   },
+   {
+    "round": 2,
+    "nouveau_round": false,
+    "tests_des_mourants": [],
+    "au_tour_de": "joueur",
+    "consigne": "C'est au tour du joueur : raconte ce qui vient de se passer, puis demande-lui ce qu'il fait. Ne joue pas son tour à sa place."
+   },
+   {
+    "etats": {
+     "joueur": "actif",
+     "ganger": "stable",
+     "hana": "actif",
+     "tireur": "actif"
+    },
+    "souvenir": "## Jour 1, matin — Combat contre Tireur (2 rounds)\n\nDeuxième combat.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (6 balles)\n- Tireur : actif, 12/12 PV\n"
+   }
+  ],
+  "journal": [
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "tireur",
+     "nom": "Tireur",
+     "camp": "ennemis",
+     "combat": 50,
+     "pv": 12,
+     "arme": "Pistolet lourd",
+     "armure": "Veste renforcée",
+     "dexterite": 70
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "hana",
+     "nom": "Hana",
+     "camp": "allies",
+     "combat": 40,
+     "pv": 9,
+     "competences": {
+      "Médecine": 60
+     }
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "ganger"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "viser"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "ganger",
+     "cible": "joueur",
+     "defense": "esquive"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur",
+      "hana"
+     ]
+    }
+   },
+   {
+    "outil": "rejoindre_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ]
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "recharger"
+    }
+   },
+   {
+    "outil": "action_combat",
+    "arguments": {
+     "qui": "joueur",
+     "action": "degainer",
+     "arme": "Couteau"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "ganger",
+     "bonus_majeure": "désarmer"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "tireur",
+     "cible": "joueur",
+     "couvert": "partiel"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "stabiliser",
+    "arguments": {
+     "soigneur": "hana",
+     "mourant": "ganger"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur",
+     "difficulte": "facile"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Athlétisme",
+     "difficulte": "normale"
+    }
+   },
+   {
+    "outil": "fin_scene",
+    "arguments": {
+     "titre": "La ruelle",
+     "moments_forts": "Ça tire."
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": " "
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Kaito tient la ruelle face au ganger et au tireur."
+    }
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Encore."
+    }
+   },
+   {
+    "outil": "debut_combat",
+    "arguments": {
+     "pnj": [
+      "tireur"
+     ],
+     "surpris": "ennemis"
+    }
+   },
+   {
+    "outil": "attaquer",
+    "arguments": {
+     "attaquant": "joueur",
+     "cible": "tireur"
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {
+     "passe": true
+    }
+   },
+   {
+    "outil": "fin_combat",
+    "arguments": {
+     "moments_forts": "Deuxième combat."
+    }
+   }
+  ]
+ }
+]

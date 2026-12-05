@@ -42,6 +42,7 @@ pub mod missions;
 pub mod monde;
 pub mod noms;
 pub mod optimiseur;
+pub mod outils;
 pub mod personnage;
 pub mod personnages;
 pub mod pnj;
