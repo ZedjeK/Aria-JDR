@@ -32,8 +32,14 @@ pub async fn evenements_partie(
         .map_err(|e| format!("lecture de la partie interrompue : {e}"))
 }
 
+/// La plus longue saisie acceptée du joueur, comme la 0.3.
+pub const SAISIE_MAX: usize = 2000;
+
 #[tauri::command]
 pub fn repondre_partie(partie: State<'_, Arc<Partie>>, texte: String) -> Result<(), String> {
+    if texte.chars().count() > SAISIE_MAX {
+        return Err("Le texte est trop long (2 000 caractères au plus).".to_string());
+    }
     partie.repondre(&texte)
 }
 
