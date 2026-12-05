@@ -34,3 +34,44 @@ export const cartePartie = (): Promise<unknown> => invoke<unknown>('carte_partie
 
 /** La carte du combat à pied en cours ; `null` hors combat. */
 export const combatPartie = (): Promise<unknown> => invoke<unknown>('combat_partie');
+
+// --- La gestion : campagnes, corbeille, MJ de ce PC (appli\src\commandes_gestion.rs) ---
+
+/** Le MJ de ce PC : qualifié ou non, et le serveur llama présent ou non. */
+export interface EtatMj {
+  moteurPresent: boolean;
+  moteur: string;
+  qualifie: boolean;
+  modele: string;
+  fichier: string;
+  budgetReflexion: number;
+  budgetGenerateur: number;
+}
+
+/** Une campagne en quelques champs. `etat` : « en-cours », « terminee », « mort » ou « a-finir ». */
+export interface DescriptionCampagne {
+  nom: string;
+  lisible: boolean;
+  erreur: string | null;
+  univers: string;
+  genre: string;
+  ton: string;
+  magie: boolean;
+  personnage: { nom: string; parcours: string } | null;
+  etat: string;
+  etape: string;
+}
+
+/** Une campagne de la corbeille. */
+export interface Jetee {
+  id: string;
+  nom: string;
+  date: string;
+}
+
+export const etatMj = (): Promise<EtatMj> => invoke<EtatMj>('etat_mj');
+export const listerCampagnes = (): Promise<DescriptionCampagne[]> => invoke<DescriptionCampagne[]>('lister_campagnes');
+export const jeterCampagne = (nom: string): Promise<void> => invoke<void>('jeter_campagne', { nom });
+export const listerCorbeille = (): Promise<Jetee[]> => invoke<Jetee[]>('lister_corbeille');
+export const restaurerCampagne = (id: string): Promise<string> => invoke<string>('restaurer_campagne', { id });
+export const viderCorbeille = (confirme: boolean): Promise<number> => invoke<number>('vider_corbeille', { confirme });

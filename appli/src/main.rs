@@ -6,8 +6,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod commandes;
+mod commandes_gestion;
 mod commandes_partie;
 mod disque;
+mod gestion;
 // Rien ne démarre encore de partie : la boucle de jeu se branche quand elle sera portée. À retirer alors.
 #[allow(dead_code)]
 mod partie;
@@ -55,6 +57,12 @@ fn main() {
                 commandes_partie::arreter_partie,
                 commandes_partie::carte_partie,
                 commandes_partie::combat_partie,
+                commandes_gestion::etat_mj,
+                commandes_gestion::lister_campagnes,
+                commandes_gestion::jeter_campagne,
+                commandes_gestion::lister_corbeille,
+                commandes_gestion::restaurer_campagne,
+                commandes_gestion::vider_corbeille,
             ],
         )
         .preparer(|constructeur| constructeur.manage(partie::Partie::new(Arc::new(noter)))),

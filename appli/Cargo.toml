@@ -23,6 +23,8 @@ aria-moteur = { path = "../moteur" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 thiserror = "2.0.21"
+# L'heure locale de Windows, pour dater la corbeille comme la 0.3.
+time = { version = "0.3.55", features = ["local-offset"] }
 tauri = { version = "2.12.7", features = ["tray-icon"] }
 
 [target.'cfg(windows)'.dependencies]

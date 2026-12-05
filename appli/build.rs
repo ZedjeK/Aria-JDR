@@ -14,6 +14,12 @@ const COMMANDES_APPLI: &[&str] = &[
     "arreter_partie",
     "carte_partie",
     "combat_partie",
+    "etat_mj",
+    "lister_campagnes",
+    "jeter_campagne",
+    "lister_corbeille",
+    "restaurer_campagne",
+    "vider_corbeille",
 ];
 
 fn main() {

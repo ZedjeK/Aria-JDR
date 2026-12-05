@@ -1,0 +1,362 @@
+//! La gestion de ce qu'Aria JDR range dans le dossier de données : les campagnes, la corbeille et le MJ retenu sur
+//! ce PC. Rien ici ne démarre une partie.
+//!
+//! Ce que le joueur ou le MJ ont écrit (noms d'univers, de personnages…) ne passe jamais par un chemin : un nom reçu
+//! de l'interface n'est utilisé que s'il est dans la liste que le moteur donne, et l'interface l'affiche en texte.
+
+use std::path::{Path, PathBuf};
+
+use aria_moteur::campagne::{self, Campagne, Horodatage};
+use aria_moteur::materiel;
+use aria_moteur::monde::Monde;
+use aria_moteur::personnage::Etat;
+use aria_moteur::sauvegarde;
+use aria_moteur::trame;
+use aria_moteur::univers::charger_univers;
+use serde::Serialize;
+use serde_json::Value;
+
+/// Le serveur llama et les modèles : d'abord le dossier commun des applis Aria (décision 0009), sinon `Aria-LLM`
+/// dans le dossier de l'utilisateur, comme la 0.3.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Emplacements {
+    pub moteur: PathBuf,
+    pub modeles: PathBuf,
+}
+
+fn profil_utilisateur() -> PathBuf {
+    std::env::var_os("USERPROFILE")
+        .map(PathBuf::from)
+        .unwrap_or_default()
+}
+
+/// La version la plus récente d'un moteur rangé dans `moteurs\<moteur>\<version>\` du dossier commun.
+fn moteur_commun(commun: &Path) -> Option<PathBuf> {
+    let dossier = commun.join("moteurs").join("llama-prism");
+    let mut versions: Vec<PathBuf> = std::fs::read_dir(dossier)
+        .ok()?
+        .filter_map(Result::ok)
+        .map(|e| e.path().join("llama-server.exe"))
+        .filter(|p| p.is_file())
+        .collect();
+    versions.sort();
+    versions.pop()
+}
+
+/// Où sont le serveur llama et les modèles sur ce PC.
+pub fn emplacements() -> Emplacements {
+    let profil = profil_utilisateur();
+    let commun = profil.join(".Aria");
+    let ancien = profil.join("Aria-LLM");
+    let moteur =
+        moteur_commun(&commun).unwrap_or_else(|| ancien.join("llama-prism").join("llama-server.exe"));
+    let modeles_communs = commun.join("modeles");
+    let modeles = if modeles_communs.is_dir() {
+        modeles_communs
+    } else {
+        ancien.join("modeles")
+    };
+    Emplacements { moteur, modeles }
+}
+
+/// Ce que l'interface sait du MJ de ce PC.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EtatMj {
+    pub moteur_present: bool,
+    pub moteur: String,
+    pub qualifie: bool,
+    pub modele: String,
+    pub fichier: String,
+    pub budget_reflexion: i64,
+    pub budget_generateur: i64,
+}
+
+/// Le profil enregistré par le banc, s'il vaut encore pour ce PC (même carte graphique, modèle toujours là).
+pub fn profil_valide(donnees: &Path, modeles: &Path) -> Option<Value> {
+    let texte = std::fs::read_to_string(donnees.join("profil_mj.json")).ok()?;
+    let profil: Value = serde_json::from_str(&texte).ok()?;
+    let empreinte = profil.get("empreinte").and_then(Value::as_str)?;
+    let fichier = profil.get("fichier").and_then(Value::as_str).unwrap_or_default();
+    if empreinte != materiel::scanner().empreinte() || fichier.is_empty() || !modeles.join(fichier).is_file()
+    {
+        return None;
+    }
+    Some(profil)
+}
+
+/// Le MJ retenu sur ce PC, s'il vaut encore, et si le serveur llama est là.
+pub fn etat_mj(donnees: &Path) -> EtatMj {
+    let lieux = emplacements();
+    let mut etat = EtatMj {
+        moteur_present: lieux.moteur.is_file(),
+        moteur: lieux.moteur.display().to_string(),
+        qualifie: false,
+        modele: String::new(),
+        fichier: String::new(),
+        budget_reflexion: 0,
+        budget_generateur: 0,
+    };
+    let Some(profil) = profil_valide(donnees, &lieux.modeles) else {
+        return etat;
+    };
+    let texte = |cle: &str| {
+        profil
+            .get(cle)
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string()
+    };
+    let Some(reflexion) = profil.get("budget_reflexion").and_then(Value::as_i64) else {
+        return etat;
+    };
+    etat.qualifie = true;
+    etat.modele = texte("modele");
+    etat.fichier = texte("fichier");
+    etat.budget_reflexion = reflexion;
+    etat.budget_generateur = profil
+        .get("budget_generateur")
+        .and_then(Value::as_i64)
+        .filter(|b| *b != 0)
+        .unwrap_or(reflexion);
+    etat
+}
+
+/// Le personnage d'une campagne, en deux mots.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct PersonnageResume {
+    pub nom: String,
+    pub parcours: String,
+}
+
+/// Une campagne en quelques champs : son univers, le ton, le personnage et où il en est.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct DescriptionCampagne {
+    pub nom: String,
+    pub lisible: bool,
+    pub erreur: Option<String>,
+    pub univers: String,
+    pub genre: String,
+    pub ton: String,
+    pub magie: bool,
+    pub personnage: Option<PersonnageResume>,
+    /// « en-cours », « terminee », « mort » ou « a-finir ».
+    pub etat: String,
+    pub etape: String,
+}
+
+impl DescriptionCampagne {
+    fn illisible(nom: &str, erreur: String) -> Self {
+        Self {
+            nom: nom.to_string(),
+            lisible: false,
+            erreur: Some(erreur),
+            univers: String::new(),
+            genre: String::new(),
+            ton: String::new(),
+            magie: false,
+            personnage: None,
+            etat: String::new(),
+            etape: String::new(),
+        }
+    }
+}
+
+/// Décrit une campagne. Une campagne abîmée ne doit pas empêcher de voir les autres : elle est signalée illisible.
+pub fn decrire_campagne(donnees: &Path, nom: &str) -> DescriptionCampagne {
+    let c = Campagne::nommee(donnees, nom);
+    if c.sauvegarde().is_file() {
+        let partie = match sauvegarde::charger(&c.sauvegarde()) {
+            Ok(p) => p,
+            Err(e) => return DescriptionCampagne::illisible(nom, e.to_string()),
+        };
+        let monde = partie
+            .monde
+            .as_ref()
+            .and_then(|m| Monde::depuis_json(&Value::Object(m.clone())).ok());
+        let laissee = monde.as_ref().and_then(trame::trame_de);
+        let fin = laissee
+            .as_ref()
+            .and_then(|t| t.fin.as_ref())
+            .and_then(|f| f.nom.clone());
+        let (etat, etape) = if partie.personnage.etat == Etat::Mort {
+            ("mort".to_string(), "mort".to_string())
+        } else if trame::arretee(laissee.as_ref()) {
+            let etape = fin.map_or_else(|| "terminée".to_string(), |f| format!("terminée ({f})"));
+            ("terminee".to_string(), etape)
+        } else {
+            ("en-cours".to_string(), partie.moment.to_string())
+        };
+        return DescriptionCampagne {
+            nom: nom.to_string(),
+            lisible: true,
+            erreur: None,
+            univers: partie.univers.nom.clone(),
+            genre: partie.univers.genre.clone(),
+            ton: partie.univers.curseur.valeur().to_string(),
+            magie: partie.univers.magie_active,
+            personnage: Some(PersonnageResume {
+                nom: partie.personnage.nom.clone(),
+                parcours: partie.personnage.parcours.clone(),
+            }),
+            etat,
+            etape,
+        };
+    }
+    match charger_univers(&c.univers(), false) {
+        Ok(u) => DescriptionCampagne {
+            nom: nom.to_string(),
+            lisible: true,
+            erreur: None,
+            univers: u.nom.clone(),
+            genre: u.genre.clone(),
+            ton: u.curseur.valeur().to_string(),
+            magie: u.magie_active,
+            personnage: None,
+            etat: "a-finir".to_string(),
+            etape: "création du personnage à finir".to_string(),
+        },
+        Err(e) => DescriptionCampagne::illisible(nom, e.to_string()),
+    }
+}
+
+/// Toutes les campagnes, décrites.
+pub fn lister_campagnes(donnees: &Path) -> Result<Vec<DescriptionCampagne>, String> {
+    let noms = campagne::noms(donnees).map_err(|e| format!("liste des campagnes illisible : {e}"))?;
+    Ok(noms.iter().map(|n| decrire_campagne(donnees, n)).collect())
+}
+
+/// Une campagne de la corbeille.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Jetee {
+    pub id: String,
+    pub nom: String,
+    pub date: String,
+}
+
+/// « nom_20261115-134500 » : la date lisible, ou rien si le nom n'a pas cette forme.
+pub fn date_de_la_corbeille(jetee: &str) -> String {
+    let horodatage = jetee.rsplit('_').next().unwrap_or_default();
+    let Some((jour, heure)) = horodatage.split_once('-') else {
+        return String::new();
+    };
+    let morceau = |t: &str, a: usize, b: usize| t.get(a..b).map(str::to_string);
+    match (
+        morceau(jour, 0, 4),
+        morceau(jour, 4, 6),
+        jour.get(6..).map(str::to_string),
+        morceau(heure, 0, 2),
+        morceau(heure, 2, 4),
+    ) {
+        (Some(a), Some(m), Some(j), Some(h), Some(mi)) => format!("{a}-{m}-{j} {h}:{mi}"),
+        _ => String::new(),
+    }
+}
+
+pub fn lister_corbeille(donnees: &Path) -> Result<Vec<Jetee>, String> {
+    let jetees = campagne::jetees(donnees).map_err(|e| format!("corbeille illisible : {e}"))?;
+    Ok(jetees
+        .into_iter()
+        .map(|j| Jetee {
+            nom: j.rsplit_once('_').map_or(j.as_str(), |(n, _)| n).to_string(),
+            date: date_de_la_corbeille(&j),
+            id: j,
+        })
+        .collect())
+}
+
+/// L'heure locale de ce PC, pour dater la corbeille comme la 0.3.
+pub fn heure_locale() -> Horodatage {
+    let maintenant = time::OffsetDateTime::now_local().unwrap_or_else(|_| time::OffsetDateTime::now_utc());
+    Horodatage::depuis_unix(maintenant.unix_timestamp() + i64::from(maintenant.offset().whole_seconds()))
+}
+
+/// Met une campagne à la corbeille, sans l'effacer. Refusé pour une campagne inconnue ou en cours de partie.
+pub fn jeter_campagne(donnees: &Path, nom: &str, en_cours: Option<&str>) -> Result<(), String> {
+    let noms = campagne::noms(donnees).map_err(|e| e.to_string())?;
+    if !noms.iter().any(|n| n == nom) {
+        return Err("Cette campagne n'existe pas.".to_string());
+    }
+    if en_cours == Some(nom) {
+        return Err("On joue cette campagne en ce moment : termine la partie d'abord.".to_string());
+    }
+    campagne::supprimer(donnees, nom, heure_locale())
+        .map(|_| ())
+        .map_err(|e| format!("mise à la corbeille impossible : {e}"))
+}
+
+/// Restaure une campagne de la corbeille ; refusé si une campagne du même nom existe déjà.
+pub fn restaurer_campagne(donnees: &Path, jetee: &str) -> Result<String, String> {
+    let jetees = campagne::jetees(donnees).map_err(|e| e.to_string())?;
+    if !jetees.iter().any(|j| j == jetee) {
+        return Err("Cette campagne n'est pas dans la corbeille.".to_string());
+    }
+    campagne::restaurer(donnees, jetee)
+        .map_err(|e| format!("restauration impossible : {e}"))?
+        .ok_or_else(|| "Une campagne du même nom existe déjà : supprime-la d'abord.".to_string())
+}
+
+/// Vide la corbeille, définitivement : il faut le confirmer.
+pub fn vider_corbeille(donnees: &Path, confirme: bool) -> Result<usize, String> {
+    if !confirme {
+        return Err("Vider la corbeille est définitif : il faut le confirmer.".to_string());
+    }
+    campagne::vider_corbeille(donnees).map_err(|e| format!("corbeille impossible à vider : {e}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct Dossier(PathBuf);
+
+    impl Dossier {
+        fn nouveau(nom: &str) -> Self {
+            let d = std::env::temp_dir().join(format!("aria-appli-{nom}-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&d);
+            std::fs::create_dir_all(&d).unwrap();
+            Self(d)
+        }
+    }
+
+    impl Drop for Dossier {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn la_date_de_la_corbeille_se_lit_dans_son_nom() {
+        assert_eq!(date_de_la_corbeille("osaka_20261115-134500"), "2026-11-15 13:45");
+        assert_eq!(date_de_la_corbeille("sans-date"), "");
+    }
+
+    #[test]
+    fn une_campagne_abimee_n_empeche_pas_de_voir_les_autres() {
+        let d = Dossier::nouveau("abimee");
+        let dossier = campagne::racine(&d.0).join("abimee");
+        std::fs::create_dir_all(&dossier).unwrap();
+        std::fs::write(dossier.join("sauvegarde.json"), "pas du JSON").unwrap();
+        let liste = lister_campagnes(&d.0).unwrap();
+        assert_eq!(liste.len(), 1);
+        assert!(!liste[0].lisible && liste[0].erreur.is_some());
+    }
+
+    #[test]
+    fn la_corbeille_garde_restaure_et_se_vide_sur_confirmation() {
+        let d = Dossier::nouveau("corbeille");
+        let osaka = campagne::racine(&d.0).join("osaka");
+        std::fs::create_dir_all(&osaka).unwrap();
+        std::fs::write(osaka.join("univers.json"), "{}").unwrap();
+        assert!(jeter_campagne(&d.0, "osaka", Some("osaka")).is_err());
+        assert!(jeter_campagne(&d.0, "inconnue", None).is_err());
+        jeter_campagne(&d.0, "osaka", None).unwrap();
+        let jetees = lister_corbeille(&d.0).unwrap();
+        assert_eq!(jetees.len(), 1);
+        assert_eq!(jetees[0].nom, "osaka");
+        assert_eq!(restaurer_campagne(&d.0, &jetees[0].id).unwrap(), "osaka");
+        jeter_campagne(&d.0, "osaka", None).unwrap();
+        assert!(vider_corbeille(&d.0, false).is_err());
+        assert_eq!(vider_corbeille(&d.0, true).unwrap(), 1);
+    }
+}

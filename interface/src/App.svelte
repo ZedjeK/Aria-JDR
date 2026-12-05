@@ -7,7 +7,9 @@
   import { Fenetre, type Famille, type Pastille } from 'aria-interface';
   import logo from './logo.svg';
   import Accueil from './pages/Accueil.svelte';
+  import Campagnes from './pages/Campagnes.svelte';
   import Carte from './pages/Carte.svelte';
+  import Mj from './pages/Mj.svelte';
   import Partie from './pages/Partie.svelte';
 
   // Les familles des pages du travail de l'appli. À adapter.
@@ -15,11 +17,12 @@
     {
       titre: 'Jeu',
       pages: [
+        { id: 'campagnes', titre: 'Campagnes' },
         { id: 'partie', titre: 'Partie' },
         { id: 'carte', titre: 'Carte' },
-        { id: 'accueil', titre: 'Accueil' },
       ],
     },
+    { titre: 'Le MJ', pages: [{ id: 'mj', titre: 'MJ de ce PC' }, { id: 'accueil', titre: 'Accueil' }] },
   ];
 
   /** Part libre du disque, mesurée par la page d'accueil ; null tant que rien n'est mesuré. */
@@ -37,10 +40,14 @@
 
 <Fenetre {logo} {familles} {pastilles}>
   {#snippet contenu(page, outils)}
-    {#if page === 'partie'}
+    {#if page === 'campagnes'}
+      <Campagnes signaler={outils.signaler} />
+    {:else if page === 'partie'}
       <Partie signaler={outils.signaler} />
     {:else if page === 'carte'}
       <Carte signaler={outils.signaler} />
+    {:else if page === 'mj'}
+      <Mj signaler={outils.signaler} />
     {:else if page === 'accueil'}
       <Accueil identite={outils.identite} bind:fraction bind:mesure signaler={outils.signaler} />
     {/if}

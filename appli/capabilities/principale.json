@@ -10,6 +10,12 @@
     "allow-repondre-partie",
     "allow-arreter-partie",
     "allow-carte-partie",
-    "allow-combat-partie"
+    "allow-combat-partie",
+    "allow-etat-mj",
+    "allow-lister-campagnes",
+    "allow-jeter-campagne",
+    "allow-lister-corbeille",
+    "allow-restaurer-campagne",
+    "allow-vider-corbeille"
   ]
 }
