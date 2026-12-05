@@ -5,6 +5,7 @@
 //! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.
 
 pub mod choix;
+pub mod console;
 pub mod des;
 pub mod familles;
 pub mod gguf;
