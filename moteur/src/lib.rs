@@ -3,3 +3,11 @@
 //!
 //! Il est porté module par module depuis le moteur Python de la version 0.3 (`python\aria`), qui reste la
 //! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.
+
+pub mod des;
+pub mod hasard;
+pub mod personnage;
+pub mod reglages;
+pub mod resolution;
+pub mod sante_mentale;
+pub mod temps;
