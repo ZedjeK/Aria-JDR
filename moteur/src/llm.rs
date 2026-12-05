@@ -1,0 +1,326 @@
+//! Le LLM du MJ : lancer llama-server (le fork PrismML de llama.cpp) et lui parler.
+//!
+//! Le serveur se lance avec les réglages de l'optimiseur. S'il ne démarre pas, ou laisse trop peu de VRAM libre, on
+//! descend d'un palier et on réessaie (l'essai réel). On lui parle ensuite au format OpenAI, sur `127.0.0.1`
+//! seulement.
+//!
+//! La réflexion du modèle se règle à chaque requête : `None` la laisse libre, 0 la coupe, N la limite à N jetons. Au
+//! bout du budget, le serveur glisse `MESSAGE_FIN_REFLEXION` pour que le modèle conclue au lieu de continuer à
+//! réfléchir dans sa réponse.
+
+use std::fs::File;
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, Stdio};
+use std::time::{Duration, Instant};
+
+use serde_json::{Value, json};
+use thiserror::Error;
+
+use crate::materiel;
+use crate::optimiseur::{MARGE, Modele, Reglages};
+
+pub const PORT: u16 = 8080;
+/// Jamais de réponse sans fin, même si le modèle part en boucle.
+pub const PLAFOND_JETONS: u32 = 3000;
+/// Secondes.
+pub const DELAI_CHARGEMENT: u64 = 300;
+pub const DELAI_REPONSE: u64 = 600;
+pub const MESSAGE_FIN_REFLEXION: &str = "Okay, time is up. I must give my final answer now.";
+
+#[derive(Debug, Error)]
+pub enum ErreurLLM {
+    #[error("llama-server introuvable : {0}")]
+    MoteurIntrouvable(String),
+    #[error("Le serveur n'a pas répondu : {0}")]
+    PasDeReponse(String),
+    #[error("Lancement impossible : {0}")]
+    Lancement(String),
+}
+
+/// La ligne de commande de llama-server.
+pub fn arguments_serveur(modele: &Modele, reglages: &Reglages, port: u16) -> Vec<String> {
+    let mut args = vec!["-m".to_string(), modele.chemin.to_string_lossy().into_owned()];
+    args.extend(reglages.arguments());
+    for s in [
+        "--jinja",
+        "--reasoning-budget-message",
+        MESSAGE_FIN_REFLEXION,
+        "--host",
+        "127.0.0.1",
+        "--port",
+    ] {
+        args.push(s.to_string());
+    }
+    args.push(port.to_string());
+    args
+}
+
+/// Ce qu'on demande au modèle, en plus de la conversation.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Options<'a> {
+    pub outils: Option<&'a [Value]>,
+    /// Le budget de réflexion : `None` libre, 0 coupée, N jetons au plus.
+    pub budget: Option<u32>,
+    pub temperature: f64,
+    pub plafond: u32,
+    /// Le modèle doit appeler cet outil (c'est ainsi qu'on obtient une réponse aux valeurs fermées).
+    pub outil_impose: Option<&'a str>,
+}
+
+impl Default for Options<'_> {
+    fn default() -> Self {
+        Self {
+            outils: None,
+            budget: None,
+            temperature: 0.6,
+            plafond: PLAFOND_JETONS,
+            outil_impose: None,
+        }
+    }
+}
+
+/// Le corps d'une requête de chat, avec le budget de réflexion voulu.
+pub fn requete(messages: &[Value], options: &Options<'_>) -> Value {
+    let mut corps = json!({
+        "messages": messages,
+        "temperature": options.temperature,
+        "max_tokens": options.plafond,
+    });
+    if let Some(outils) = options.outils.filter(|o| !o.is_empty()) {
+        corps["tools"] = Value::Array(outils.to_vec());
+        if let Some(nom) = options.outil_impose {
+            corps["tool_choice"] = json!({"type": "function", "function": {"name": nom}});
+        }
+    }
+    match options.budget {
+        Some(0) => corps["chat_template_kwargs"] = json!({"enable_thinking": false}),
+        Some(budget) => corps["thinking_budget_tokens"] = json!(budget),
+        None => {}
+    }
+    corps
+}
+
+/// Un serveur llama lancé par le jeu, arrêté quand il est lâché.
+#[derive(Debug)]
+pub struct Serveur {
+    pub modele: Modele,
+    pub reglages: Reglages,
+    pub moteur: PathBuf,
+    pub port: u16,
+    /// Où écrire la sortie du serveur (rien si `None`).
+    pub journal: Option<PathBuf>,
+    processus: Option<Child>,
+}
+
+fn agent(delai: Duration) -> ureq::Agent {
+    ureq::Agent::config_builder()
+        .timeout_global(Some(delai))
+        .build()
+        .into()
+}
+
+impl Serveur {
+    pub fn new(modele: Modele, reglages: Reglages, moteur: &Path, journal: Option<PathBuf>) -> Self {
+        Self {
+            modele,
+            reglages,
+            moteur: moteur.to_path_buf(),
+            port: PORT,
+            journal,
+            processus: None,
+        }
+    }
+
+    pub fn url(&self) -> String {
+        format!("http://127.0.0.1:{}", self.port)
+    }
+
+    /// Lance le serveur et attend qu'il soit prêt ; `Ok(false)` s'il s'arrête ou met trop longtemps.
+    pub fn demarrer(&mut self) -> Result<bool, ErreurLLM> {
+        if !self.moteur.is_file() {
+            return Err(ErreurLLM::MoteurIntrouvable(self.moteur.display().to_string()));
+        }
+        let mut commande = Command::new(&self.moteur);
+        commande.args(arguments_serveur(&self.modele, &self.reglages, self.port));
+        match &self.journal {
+            Some(chemin) => {
+                let fichier = File::create(chemin).map_err(|e| ErreurLLM::Lancement(e.to_string()))?;
+                let erreurs = fichier
+                    .try_clone()
+                    .map_err(|e| ErreurLLM::Lancement(e.to_string()))?;
+                commande.stdout(fichier).stderr(erreurs);
+            }
+            None => {
+                commande.stdout(Stdio::null()).stderr(Stdio::null());
+            }
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+            commande.creation_flags(CREATE_NO_WINDOW);
+        }
+        let processus = commande
+            .spawn()
+            .map_err(|e| ErreurLLM::Lancement(e.to_string()))?;
+        self.processus = Some(processus);
+        let limite = Instant::now() + Duration::from_secs(DELAI_CHARGEMENT);
+        let sante = format!("{}/health", self.url());
+        let client = agent(Duration::from_secs(2));
+        while Instant::now() < limite {
+            let arrete = self
+                .processus
+                .as_mut()
+                .is_none_or(|p| p.try_wait().map(|fin| fin.is_some()).unwrap_or(true));
+            if arrete {
+                self.processus = None;
+                return Ok(false);
+            }
+            // 503 pendant le chargement, ou pas encore à l'écoute : on attend.
+            if client.get(&sante).call().is_ok_and(|r| r.status() == 200) {
+                return Ok(true);
+            }
+            std::thread::sleep(Duration::from_secs(1));
+        }
+        self.arreter();
+        Ok(false)
+    }
+
+    /// Arrête le serveur s'il tourne.
+    pub fn arreter(&mut self) {
+        if let Some(mut processus) = self.processus.take() {
+            // Déjà arrêté, ou plus de processus à tuer : rien à faire de plus.
+            let _ = processus.kill();
+            let _ = processus.wait();
+        }
+    }
+
+    /// Vrai si le serveur a été lancé et tourne encore.
+    pub fn tourne(&mut self) -> bool {
+        self.processus
+            .as_mut()
+            .is_some_and(|p| matches!(p.try_wait(), Ok(None)))
+    }
+
+    /// Envoie la conversation ; renvoie la réponse complète de llama-server (message, usage, timings). `delai` : les
+    /// secondes qu'on attend la réponse avant d'y renoncer.
+    pub fn discuter(
+        &self,
+        messages: &[Value],
+        options: &Options<'_>,
+        delai: u64,
+    ) -> Result<Value, ErreurLLM> {
+        let corps = requete(messages, options).to_string();
+        let mut reponse = agent(Duration::from_secs(delai))
+            .post(&format!("{}/v1/chat/completions", self.url()))
+            .header("Content-Type", "application/json")
+            .send(corps.as_bytes())
+            .map_err(|e| ErreurLLM::PasDeReponse(e.to_string()))?;
+        let texte = reponse
+            .body_mut()
+            .with_config()
+            .limit(64 * 1024 * 1024)
+            .read_to_string()
+            .map_err(|e| ErreurLLM::PasDeReponse(e.to_string()))?;
+        serde_json::from_str(&texte).map_err(|e| ErreurLLM::PasDeReponse(e.to_string()))
+    }
+}
+
+impl Drop for Serveur {
+    fn drop(&mut self) {
+        self.arreter();
+    }
+}
+
+/// Essai réel : le premier palier qui démarre et laisse assez de VRAM libre ; `None` si aucun.
+pub fn demarrer_au_mieux(
+    modele: &Modele,
+    paliers: &[Reglages],
+    moteur: &Path,
+    journal: Option<PathBuf>,
+) -> Result<Option<Serveur>, ErreurLLM> {
+    for reglages in paliers {
+        let mut serveur = Serveur::new(modele.clone(), reglages.clone(), moteur, journal.clone());
+        if serveur.demarrer()? {
+            let libre = materiel::scanner().vram_libre();
+            if libre.is_none_or(|l| l >= MARGE) {
+                return Ok(Some(serveur));
+            }
+            serveur.arreter();
+        }
+        // Le temps que la VRAM soit rendue.
+        std::thread::sleep(Duration::from_secs(2));
+    }
+    Ok(None)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn messages() -> Vec<Value> {
+        vec![json!({"role": "user", "content": "Bonjour"})]
+    }
+
+    #[test]
+    fn ligne_de_commande() {
+        let modele = Modele {
+            nom: "Bonsai".into(),
+            chemin: PathBuf::from("m.gguf"),
+            taille: 0,
+            valeurs_kv: 1,
+            a_mtp: false,
+            contexte_max: 262_144,
+            valeurs_fenetre: 0,
+            fenetre: 0,
+        };
+        let args = arguments_serveur(&modele, &Reglages::new(16384), 9000);
+        assert_eq!(&args[..2], ["-m", "m.gguf"]);
+        assert!(args.iter().any(|a| a == "--jinja"));
+        let i = args
+            .iter()
+            .position(|a| a == "--reasoning-budget-message")
+            .unwrap();
+        assert_eq!(args[i + 1], MESSAGE_FIN_REFLEXION);
+        assert_eq!(&args[args.len() - 2..], ["--port", "9000"]);
+    }
+
+    #[test]
+    fn budget_de_reflexion() {
+        let libre = requete(&messages(), &Options::default());
+        assert!(libre.get("thinking_budget_tokens").is_none() && libre.get("chat_template_kwargs").is_none());
+        let coupe = requete(
+            &messages(),
+            &Options {
+                budget: Some(0),
+                ..Options::default()
+            },
+        );
+        assert_eq!(coupe["chat_template_kwargs"], json!({"enable_thinking": false}));
+        let borne = requete(
+            &messages(),
+            &Options {
+                budget: Some(256),
+                ..Options::default()
+            },
+        );
+        assert_eq!(borne["thinking_budget_tokens"], 256);
+    }
+
+    #[test]
+    fn toujours_un_plafond_de_jetons() {
+        let outils = [json!({"type": "function"})];
+        let corps = requete(
+            &messages(),
+            &Options {
+                outils: Some(&outils),
+                outil_impose: Some("plan_du_round"),
+                ..Options::default()
+            },
+        );
+        assert_eq!(corps["max_tokens"], PLAFOND_JETONS);
+        assert_eq!(corps["tools"], json!([{"type": "function"}]));
+        assert_eq!(corps["tool_choice"]["function"]["name"], "plan_du_round");
+        assert!(requete(&messages(), &Options::default()).get("tools").is_none());
+    }
+}

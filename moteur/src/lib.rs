@@ -5,7 +5,11 @@
 //! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.
 
 pub mod des;
+pub mod gguf;
 pub mod hasard;
+pub mod llm;
+pub mod materiel;
+pub mod optimiseur;
 pub mod personnage;
 pub mod reglages;
 pub mod resolution;
