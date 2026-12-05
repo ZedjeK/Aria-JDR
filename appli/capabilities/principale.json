@@ -4,6 +4,12 @@
   "windows": ["principale"],
   "permissions": [
     "allow-mesurer-disque",
-    "allow-essayer-tache-longue"
+    "allow-essayer-tache-longue",
+    "allow-etat-partie",
+    "allow-evenements-partie",
+    "allow-repondre-partie",
+    "allow-arreter-partie",
+    "allow-carte-partie",
+    "allow-combat-partie"
   ]
 }

@@ -6,10 +6,18 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod commandes;
+mod commandes_partie;
 mod disque;
+// Rien ne démarre encore de partie : la boucle de jeu se branche quand elle sera portée. À retirer alors.
+#[allow(dead_code)]
+mod partie;
 
+use std::sync::Arc;
+
+use aria_coeur::donnees::Dossier;
 use aria_coeur::fenetre::{self, Appli};
 use aria_coeur::identite::Identite;
+use aria_coeur::journal;
 
 /// La promesse de l'appli, en une phrase.
 // Laissée sur une ligne quelle que soit sa longueur : init.ps1 y écrit une promesse de 200 caractères au plus, et
@@ -26,12 +34,29 @@ const IDENTITE: Identite = Identite {
     en_fond: false,
 };
 
+/// Note au journal de l'appli ce que fait la partie (le dossier de données est connu une fois l'appli lancée).
+fn noter(genre: &str, bilan: &str) {
+    if let Ok(dossier) = Dossier::du_profil() {
+        journal::consigner(&dossier, genre, bilan);
+    }
+}
+
 fn main() {
     fenetre::lancer(
         IDENTITE,
         Appli::new(
             tauri::generate_context!(),
-            tauri::generate_handler![commandes::mesurer_disque, commandes::essayer_tache_longue],
-        ),
+            tauri::generate_handler![
+                commandes::mesurer_disque,
+                commandes::essayer_tache_longue,
+                commandes_partie::etat_partie,
+                commandes_partie::evenements_partie,
+                commandes_partie::repondre_partie,
+                commandes_partie::arreter_partie,
+                commandes_partie::carte_partie,
+                commandes_partie::combat_partie,
+            ],
+        )
+        .preparer(|constructeur| constructeur.manage(partie::Partie::new(Arc::new(noter)))),
     );
 }
