@@ -1,0 +1,134 @@
+/* Les habillages des cartes (moteur\src\habillages.rs), repris de la 0.3 : Néon par défaut, puis Parchemin
+   (Fantasy), Gothique (Dark fantasy, Horreur), État-major (Militaire, Contemporain), Rouille (Post-apo).
+   Polices : Georgia et Segoe Print sont livrées avec Windows ; les autres sont celles de l'appli.
+   --k-… : la carte de la campagne ; --c-… : la carte du combat. */
+
+.habillee {
+  --k-fond: var(--fond);
+  --k-lien: var(--ligne);
+  --k-district: var(--texte-2);
+  --k-guerre: var(--orange);
+  --k-nom: var(--texte);
+  --k-ici: var(--cyan);
+  --k-dispute: var(--orange);
+  --k-police: var(--police);
+  --c-fond: var(--fond);
+  --c-sol: #0a1830;
+  --c-trait: var(--ligne);
+  --c-texte: var(--texte);
+  --c-police: var(--police-code);
+  --c-bas: #3a5170;
+  --c-blinde: #5c8bff;
+  --c-plein: #c9d6ea;
+  --c-difficile: rgba(255, 209, 102, 0.22);
+  --c-atteignable: rgba(125, 249, 255, 0.16);
+  --c-destination: var(--ambre);
+  --c-joueur: var(--cyan);
+  --c-allie: var(--bleu);
+  --c-ennemi: var(--rouge);
+  --c-actif: var(--ambre);
+}
+
+.habillee[data-habillage='parchemin'] {
+  --c-fond: #e3cf9e;
+  --c-sol: #ead9ae;
+  --c-trait: #b39466;
+  --c-police: Georgia, 'Times New Roman', serif;
+  --c-bas: #b9935a;
+  --c-blinde: #7a6a58;
+  --c-plein: #4a2f17;
+  --c-difficile: rgba(122, 90, 50, 0.4);
+  --c-atteignable: rgba(63, 125, 58, 0.25);
+  --c-destination: #9b2d20;
+  --c-initiales: #f1e2b8;
+  --c-joueur: #b8860b;
+  --c-allie: #3f7d3a;
+  --c-ennemi: #9b2d20;
+  --c-actif: #2e1b0b;
+  --k-fond: #e8d6a8;
+  --k-lien: #8a6a44;
+  --k-district: #4a2f17;
+  --k-guerre: #8a1c14;
+  --k-nom: #2e1b0b;
+  --k-ici: #9b2d20;
+  --k-dispute: #b8860b;
+  --k-police: Georgia, 'Times New Roman', serif;
+}
+
+.habillee[data-habillage='gothique'] {
+  --c-fond: #0b0708;
+  --c-sol: #130e0d;
+  --c-trait: #3a2c29;
+  --c-police: Georgia, 'Times New Roman', serif;
+  --c-bas: #4e3d38;
+  --c-blinde: #6e5d57;
+  --c-plein: #8c7f6c;
+  --c-difficile: rgba(122, 20, 20, 0.45);
+  --c-atteignable: rgba(201, 162, 39, 0.16);
+  --c-destination: #c9a227;
+  --c-initiales: #0b0708;
+  --c-joueur: #c9a227;
+  --c-allie: #6aa17a;
+  --c-ennemi: #c0392b;
+  --c-actif: #d9cdb8;
+  --k-fond: #0b0708;
+  --k-lien: #5a3b3b;
+  --k-district: #8c7f6c;
+  --k-guerre: #c0392b;
+  --k-nom: #d9cdb8;
+  --k-ici: #c9a227;
+  --k-dispute: #c0392b;
+  --k-police: Georgia, 'Times New Roman', serif;
+}
+
+.habillee[data-habillage='etat-major'] {
+  --c-fond: #cfd1b3;
+  --c-sol: #c9cdb0;
+  --c-trait: #8a8e70;
+  --c-police: var(--police-code);
+  --c-bas: #6b705a;
+  --c-blinde: #555a45;
+  --c-plein: #1d2014;
+  --c-difficile: rgba(181, 159, 107, 0.7);
+  --c-atteignable: rgba(46, 125, 50, 0.25);
+  --c-destination: #b3261e;
+  --c-initiales: #f2f3e6;
+  --c-joueur: #2f5da8;
+  --c-allie: #2e7d32;
+  --c-ennemi: #b3261e;
+  --c-actif: #1d2014;
+  --k-fond: #c9cdb0;
+  --k-lien: #3b3f2a;
+  --k-district: #2b2e1e;
+  --k-guerre: #b3261e;
+  --k-nom: #1d2014;
+  --k-ici: #1d2014;
+  --k-dispute: #b3261e;
+  --k-police: var(--police-code);
+}
+
+.habillee[data-habillage='rouille'] {
+  --c-fond: #7d6a52;
+  --c-sol: #8a7660;
+  --c-trait: #5e4d3a;
+  --c-police: 'Segoe Print', 'Bradley Hand', cursive;
+  --c-bas: #5c4836;
+  --c-blinde: #3f4a4a;
+  --c-plein: #2b1a0e;
+  --c-difficile: rgba(176, 138, 74, 0.65);
+  --c-atteignable: rgba(224, 165, 38, 0.3);
+  --c-destination: #e8dcc0;
+  --c-initiales: #1c1006;
+  --c-joueur: #e0a526;
+  --c-allie: #6b8e23;
+  --c-ennemi: #d4442a;
+  --c-actif: #e8dcc0;
+  --k-fond: #c7a56f;
+  --k-lien: #3a2514;
+  --k-district: #2b1a0e;
+  --k-guerre: #9b1c1c;
+  --k-nom: #1c1006;
+  --k-ici: #1c1006;
+  --k-dispute: #9b1c1c;
+  --k-police: 'Segoe Print', 'Bradley Hand', cursive;
+}

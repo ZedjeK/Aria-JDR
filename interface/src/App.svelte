@@ -7,6 +7,7 @@
   import { Fenetre, type Famille, type Pastille } from 'aria-interface';
   import logo from './logo.svg';
   import Accueil from './pages/Accueil.svelte';
+  import Carte from './pages/Carte.svelte';
   import Partie from './pages/Partie.svelte';
 
   // Les familles des pages du travail de l'appli. À adapter.
@@ -15,6 +16,7 @@
       titre: 'Jeu',
       pages: [
         { id: 'partie', titre: 'Partie' },
+        { id: 'carte', titre: 'Carte' },
         { id: 'accueil', titre: 'Accueil' },
       ],
     },
@@ -37,6 +39,8 @@
   {#snippet contenu(page, outils)}
     {#if page === 'partie'}
       <Partie signaler={outils.signaler} />
+    {:else if page === 'carte'}
+      <Carte signaler={outils.signaler} />
     {:else if page === 'accueil'}
       <Accueil identite={outils.identite} bind:fraction bind:mesure signaler={outils.signaler} />
     {/if}
