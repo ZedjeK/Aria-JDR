@@ -22,6 +22,7 @@ pub mod implants;
 pub mod inventaire;
 pub mod lieux;
 pub mod llm;
+pub mod magie;
 pub mod materiel;
 pub mod memoire;
 pub mod meteo;
