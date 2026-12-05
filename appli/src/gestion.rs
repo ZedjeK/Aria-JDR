@@ -10,11 +10,14 @@ use aria_moteur::campagne::{self, Campagne, Horodatage};
 use aria_moteur::materiel;
 use aria_moteur::monde::Monde;
 use aria_moteur::personnage::Etat;
+use aria_moteur::personnages;
 use aria_moteur::sauvegarde;
 use aria_moteur::trame;
 use aria_moteur::univers::charger_univers;
 use serde::Serialize;
 use serde_json::Value;
+
+use crate::options_creation::identifiant;
 
 /// Le serveur llama et les modèles : d'abord le dossier commun des applis Aria (décision 0009), sinon `Aria-LLM`
 /// dans le dossier de l'utilisateur, comme la 0.3.
@@ -304,6 +307,52 @@ pub fn vider_corbeille(donnees: &Path, confirme: bool) -> Result<usize, String> 
     campagne::vider_corbeille(donnees).map_err(|e| format!("corbeille impossible à vider : {e}"))
 }
 
+/// Un personnage prêt, pour la page Personnages.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct DescriptionPersonnage {
+    /// Le nom de son fichier, « livre » pour celui qui vient avec le jeu.
+    pub id: String,
+    pub nom: String,
+    pub titre: String,
+    pub genre: String,
+    pub parcours: String,
+    pub cran: String,
+    /// Livré avec le jeu : il ne se supprime pas.
+    pub livre: bool,
+}
+
+/// Les personnages prêts, celui du jeu d'abord.
+pub fn lister_personnages(donnees: &Path) -> Vec<DescriptionPersonnage> {
+    personnages::lister(donnees, None)
+        .iter()
+        .map(|p| DescriptionPersonnage {
+            id: identifiant(p),
+            nom: p.nom(),
+            titre: p.titre(),
+            genre: p.genre.clone(),
+            parcours: p.parcours.clone(),
+            cran: p.cran(),
+            livre: p.fichier.is_none(),
+        })
+        .collect()
+}
+
+/// Supprime un personnage prêt, désigné par son identifiant (jamais par un chemin) ; rend son nom.
+pub fn supprimer_personnage(donnees: &Path, id: &str) -> Result<String, String> {
+    let pret = personnages::lister(donnees, None)
+        .into_iter()
+        .find(|p| identifiant(p) == id)
+        .ok_or_else(|| "Ce personnage n'existe pas.".to_string())?;
+    if pret.fichier.is_none() {
+        return Err(format!(
+            "{} est livré avec le jeu : il ne se supprime pas.",
+            pret.nom()
+        ));
+    }
+    personnages::supprimer(&pret).map_err(|e| format!("suppression impossible : {e}"))?;
+    Ok(pret.nom())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -323,6 +372,24 @@ mod tests {
         fn drop(&mut self) {
             let _ = std::fs::remove_dir_all(&self.0);
         }
+    }
+
+    #[test]
+    fn le_personnage_du_jeu_se_liste_mais_ne_se_supprime_pas() {
+        let d = Dossier::nouveau("personnages");
+        let liste = lister_personnages(&d.0);
+        let livre = liste.iter().find(|p| p.livre).unwrap();
+        assert_eq!(livre.id, "livre");
+        assert_eq!(livre.genre, "Cyberpunk");
+        assert!(
+            supprimer_personnage(&d.0, "livre")
+                .unwrap_err()
+                .contains("livré avec le jeu")
+        );
+        assert_eq!(
+            supprimer_personnage(&d.0, r"..\x.json").unwrap_err(),
+            "Ce personnage n'existe pas."
+        );
     }
 
     #[test]

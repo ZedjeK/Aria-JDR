@@ -22,6 +22,8 @@ const COMMANDES_APPLI: &[&str] = &[
     "vider_corbeille",
     "options_creation",
     "nouveau_personnage",
+    "lister_personnages",
+    "supprimer_personnage",
     "lire_reglages_jeu",
     "enregistrer_reglages_jeu",
 ];

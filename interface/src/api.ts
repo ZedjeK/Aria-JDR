@@ -140,3 +140,18 @@ export const nouvelleCampagne = (demande: DemandeNouvelle): Promise<void> =>
 export const reprendreCampagne = (nom: string): Promise<void> => invoke<void>('reprendre_campagne', { nom });
 export const nouveauPersonnage = (genre: string, cran: string): Promise<void> =>
   invoke<void>('nouveau_personnage', { genre, cran });
+
+/** Un personnage prêt, pour la page Personnages. */
+export interface DescriptionPersonnage {
+  id: string;
+  nom: string;
+  titre: string;
+  genre: string;
+  parcours: string;
+  cran: string;
+  livre: boolean;
+}
+
+export const listerPersonnages = (): Promise<DescriptionPersonnage[]> =>
+  invoke<DescriptionPersonnage[]>('lister_personnages');
+export const supprimerPersonnage = (id: string): Promise<string> => invoke<string>('supprimer_personnage', { id });

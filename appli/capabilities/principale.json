@@ -19,6 +19,8 @@
     "allow-vider-corbeille",
     "allow-options-creation",
     "allow-nouveau-personnage",
+    "allow-lister-personnages",
+    "allow-supprimer-personnage",
     "allow-lire-reglages-jeu",
     "allow-enregistrer-reglages-jeu"
   ]

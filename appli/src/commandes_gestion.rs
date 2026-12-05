@@ -7,7 +7,7 @@ use aria_coeur::fenetre::Etat;
 use aria_coeur::journal;
 use tauri::State;
 
-use crate::gestion::{self, DescriptionCampagne, EtatMj, Jetee};
+use crate::gestion::{self, DescriptionCampagne, DescriptionPersonnage, EtatMj, Jetee};
 use crate::options_creation::{self, OptionsCreation};
 use crate::partie::Partie;
 
@@ -77,4 +77,20 @@ pub async fn options_creation(etat: State<'_, Etat>) -> Result<OptionsCreation, 
     tauri::async_runtime::spawn_blocking(move || options_creation::options(&donnees))
         .await
         .map_err(|e| format!("lecture des choix interrompue : {e}"))?
+}
+
+#[tauri::command]
+pub fn lister_personnages(etat: State<'_, Etat>) -> Vec<DescriptionPersonnage> {
+    gestion::lister_personnages(etat.dossier.racine())
+}
+
+#[tauri::command]
+pub fn supprimer_personnage(etat: State<'_, Etat>, id: String) -> Result<String, String> {
+    let nom = gestion::supprimer_personnage(etat.dossier.racine(), &id)?;
+    journal::consigner(
+        &etat.dossier,
+        "personnage",
+        &format!("Personnage « {nom} » supprimé."),
+    );
+    Ok(nom)
 }

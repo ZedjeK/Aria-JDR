@@ -67,6 +67,8 @@ fn main() {
                 commandes_gestion::restaurer_campagne,
                 commandes_gestion::vider_corbeille,
                 commandes_gestion::options_creation,
+                commandes_gestion::lister_personnages,
+                commandes_gestion::supprimer_personnage,
                 commandes_reglages::lire_reglages_jeu,
                 commandes_reglages::enregistrer_reglages_jeu,
             ],

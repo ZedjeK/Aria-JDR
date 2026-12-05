@@ -11,6 +11,7 @@
   import Carte from './pages/Carte.svelte';
   import Mj from './pages/Mj.svelte';
   import Partie from './pages/Partie.svelte';
+  import Personnages from './pages/Personnages.svelte';
   import ReglagesJeu from './pages/ReglagesJeu.svelte';
 
   // Les familles des pages du travail de l'appli. À adapter.
@@ -19,6 +20,7 @@
       titre: 'Jeu',
       pages: [
         { id: 'campagnes', titre: 'Campagnes' },
+        { id: 'personnages', titre: 'Personnages' },
         { id: 'partie', titre: 'Partie' },
         { id: 'carte', titre: 'Carte' },
       ],
@@ -50,6 +52,8 @@
   {#snippet contenu(page, outils)}
     {#if page === 'campagnes'}
       <Campagnes signaler={outils.signaler} />
+    {:else if page === 'personnages'}
+      <Personnages signaler={outils.signaler} />
     {:else if page === 'partie'}
       <Partie signaler={outils.signaler} />
     {:else if page === 'carte'}
