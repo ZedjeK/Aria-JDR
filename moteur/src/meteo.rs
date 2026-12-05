@@ -10,8 +10,8 @@ use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 
 use crate::des::Des;
+use crate::monde::Monde;
 use crate::noms::{ecrire_cle, lire_cle};
-use crate::personnage::Dict;
 use crate::ressources;
 
 pub const SAISONS: [&str; 4] = ["printemps", "été", "automne", "hiver"];
@@ -210,18 +210,18 @@ pub fn climat_du_cadre(genre: &str, cadre: &str) -> String {
 }
 
 /// La météo de la campagne, si elle en a une.
-pub fn lire(etat: &Dict) -> Option<Meteo> {
+pub fn lire(etat: &Monde) -> Option<Meteo> {
     lire_cle(etat, "meteo")
 }
 
 /// Range la météo dans l'état de la campagne.
-pub fn ecrire(etat: &mut Dict, meteo: &Meteo) {
+pub fn ecrire(etat: &mut Monde, meteo: &Meteo) {
     ecrire_cle(etat, "meteo", meteo);
 }
 
 /// Donne à une campagne son climat et sa saison de départ (1d4, ou 1d2 sous les tropiques), et tire le temps du
 /// premier jour.
-pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str, cadre: &str, jour: i64) {
+pub fn installer(etat: &mut Monde, des: &mut Des, genre: &str, cadre: &str, jour: i64) {
     let climat = climat_du_cadre(genre, cadre);
     let depart = i64::from(des.lancer(saisons_de(&climat).len() as u32)) - 1;
     let meteo = Meteo {
@@ -236,12 +236,12 @@ pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str, cadre: &str, jour:
 }
 
 /// Vrai si la campagne a une météo.
-pub fn actif(etat: Option<&Dict>) -> bool {
-    etat.is_some_and(|e| e.contains_key("meteo"))
+pub fn actif(etat: Option<&Monde>) -> bool {
+    etat.is_some_and(|e| e.autres.contains_key("meteo"))
 }
 
 /// La saison d'un jour de la campagne ; `None` sans météo.
-pub fn saison(etat: &Dict, jour: i64) -> Option<&'static str> {
+pub fn saison(etat: &Monde, jour: i64) -> Option<&'static str> {
     lire(etat).map(|m| m.saison(jour))
 }
 
@@ -263,7 +263,7 @@ pub fn table(climat: &str, saison: &str, genre: &str) -> Vec<String> {
 
 /// Tire le temps de chaque matin jusqu'au jour donné. Ordre des dés, par jour : 1d6 (sauf le premier jour), puis
 /// 1d10 si le temps change.
-pub fn avancer(etat: &mut Dict, des: &mut Des, jour: i64) {
+pub fn avancer(etat: &mut Monde, des: &mut Des, jour: i64) {
     let Some(mut m) = lire(etat) else {
         return;
     };
@@ -284,12 +284,12 @@ pub fn avancer(etat: &mut Dict, des: &mut Des, jour: i64) {
 }
 
 /// Le temps du jour ; `None` sans météo.
-pub fn temps(etat: &Dict) -> Option<String> {
+pub fn temps(etat: &Monde) -> Option<String> {
     lire(etat).and_then(|m| m.temps)
 }
 
 /// Les effets du temps du jour, dehors ; `None` sans météo ou pour un temps sans effet.
-fn effets_du_jour(etat: Option<&Dict>) -> Option<&'static Effets> {
+fn effets_du_jour(etat: Option<&Monde>) -> Option<&'static Effets> {
     if !actif(etat) {
         return None;
     }
@@ -297,34 +297,34 @@ fn effets_du_jour(etat: Option<&Dict>) -> Option<&'static Effets> {
 }
 
 /// Ce que le temps du jour change à une compétence, dehors.
-pub fn modificateur(etat: Option<&Dict>, competence: &str) -> i32 {
+pub fn modificateur(etat: Option<&Monde>, competence: &str) -> i32 {
     effets_du_jour(etat)
         .and_then(|e| e.competences.iter().find(|(c, _)| *c == competence))
         .map_or(0, |(_, v)| *v)
 }
 
 /// Dehors : (ce que perd tout tir à distance, ce que perd en plus un tir à longue portée).
-pub fn malus_de_tir(etat: Option<&Dict>) -> (i32, i32) {
+pub fn malus_de_tir(etat: Option<&Monde>) -> (i32, i32) {
     effets_du_jour(etat).map_or((0, 0), |e| (e.tir, e.tir_long))
 }
 
 /// Ce que le temps du jour change à un test pour suivre une piste, dehors.
-pub fn modificateur_de_piste(etat: Option<&Dict>) -> i32 {
+pub fn modificateur_de_piste(etat: Option<&Monde>) -> i32 {
     effets_du_jour(etat).map_or(0, |e| e.piste)
 }
 
 /// Les dégâts que prend, à chaque période passée dehors, un personnage sans armure.
-pub fn degats_par_periode(etat: Option<&Dict>) -> i32 {
+pub fn degats_par_periode(etat: Option<&Monde>) -> i32 {
     effets_du_jour(etat).map_or(0, |e| e.degats_periode)
 }
 
 /// Ce que perd chacun, à chaque jet, dans une poursuite à pied dehors.
-pub fn malus_poursuite_a_pied(etat: Option<&Dict>) -> i32 {
+pub fn malus_poursuite_a_pied(etat: Option<&Monde>) -> i32 {
     effets_du_jour(etat).map_or(0, |e| e.poursuite_a_pied)
 }
 
 /// Vrai si un repos pris dehors ne rend rien aujourd'hui.
-pub fn repos_nul(etat: Option<&Dict>) -> bool {
+pub fn repos_nul(etat: Option<&Monde>) -> bool {
     effets_du_jour(etat).is_some_and(|e| e.repos_nul)
 }
 
@@ -338,7 +338,7 @@ fn signe(n: i32) -> String {
 }
 
 /// Les effets du temps du jour, en clair. `nom_affiche` : le nom d'une compétence dans l'univers.
-pub fn effets(etat: &Dict, nom_affiche: &dyn Fn(&str) -> String) -> Vec<String> {
+pub fn effets(etat: &Monde, nom_affiche: &dyn Fn(&str) -> String) -> Vec<String> {
     let Some(e) = temps(etat).and_then(|t| effets_du_temps(&t)) else {
         return Vec::new();
     };
@@ -375,7 +375,7 @@ pub fn effets(etat: &Dict, nom_affiche: &dyn Fn(&str) -> String) -> Vec<String> 
 }
 
 /// Ce que le MJ reçoit du temps qu'il fait ; `None` sans météo.
-pub fn decrire(etat: &Dict, nom_affiche: &dyn Fn(&str) -> String) -> Option<VueMeteo> {
+pub fn decrire(etat: &Monde, nom_affiche: &dyn Fn(&str) -> String) -> Option<VueMeteo> {
     let m = lire(etat)?;
     let lignes = effets(etat, nom_affiche);
     Some(VueMeteo {
@@ -398,7 +398,7 @@ fn capitaliser(texte: &str) -> String {
 }
 
 /// Le temps du jour en une ligne, pour le joueur et pour le prompt du MJ ; `None` sans météo.
-pub fn phrase(etat: &Dict, nom_affiche: &dyn Fn(&str) -> String) -> Option<String> {
+pub fn phrase(etat: &Monde, nom_affiche: &dyn Fn(&str) -> String) -> Option<String> {
     let vue = decrire(etat, nom_affiche)?;
     let suite = vue
         .dehors
@@ -410,7 +410,7 @@ pub fn phrase(etat: &Dict, nom_affiche: &dyn Fn(&str) -> String) -> Option<Strin
 }
 
 /// La section du prompt du MJ sur le temps qu'il fait. Vide sans météo.
-pub fn bloc(etat: Option<&Dict>, nom_affiche: &dyn Fn(&str) -> String) -> String {
+pub fn bloc(etat: Option<&Monde>, nom_affiche: &dyn Fn(&str) -> String) -> String {
     let Some(ligne) = etat
         .filter(|e| actif(Some(e)))
         .and_then(|e| phrase(e, nom_affiche))
@@ -465,26 +465,26 @@ pub fn verifier_tables() -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::provisoire::essais::{imposes, petit};
+    use crate::noms::essais::{imposes, petit};
 
     /// Un monde avec sa météo. Les dés : saison de départ, temps du premier jour.
-    fn monde(des: &[u32], genre: &str, cadre: &str) -> Dict {
+    fn monde(des: &[u32], genre: &str, cadre: &str) -> Monde {
         let mut etat = petit();
         installer(&mut etat, &mut imposes(des), genre, cadre, 1);
         etat
     }
 
-    fn osaka(des: &[u32]) -> Dict {
+    fn osaka(des: &[u32]) -> Monde {
         monde(des, "Cyberpunk", "Osaka sous la pluie acide")
     }
 
-    fn changer_temps(etat: &mut Dict, temps: &str) {
+    fn changer_temps(etat: &mut Monde, temps: &str) {
         let mut m = lire(etat).unwrap();
         m.temps = Some(temps.to_string());
         ecrire(etat, &m);
     }
 
-    fn jour(etat: &Dict) -> i64 {
+    fn jour(etat: &Monde) -> i64 {
         lire(etat).unwrap().jour
     }
 
@@ -683,7 +683,7 @@ mod tests {
         installer(&mut etat, &mut des, "Fantasy", "Les glaces du Nord", 1);
         avancer(&mut etat, &mut des, 200);
         assert_eq!(
-            serde_json::to_string(etat.get("meteo").unwrap()).unwrap(),
+            serde_json::to_string(etat.autres.get("meteo").unwrap()).unwrap(),
             r#"{"climat":"froid","genre":"Fantasy","depart":3,"jour":200,"temps":"pluie"}"#
         );
         assert_eq!(des.d100(), 26); // le dé suivant : les deux moteurs en sont au même point

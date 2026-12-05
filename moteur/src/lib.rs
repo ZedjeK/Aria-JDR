@@ -34,6 +34,3 @@ pub mod sante_mentale;
 pub mod soins;
 pub mod temps;
 pub mod trame;
-
-// Ce que lieux et rencontres prennent à monde.py et pnj.py, en attendant leur branchement sur monde et pnj.
-mod provisoire;

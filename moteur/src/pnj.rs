@@ -16,7 +16,7 @@ use thiserror::Error;
 
 use crate::des::Des;
 use crate::equipement::{ARMES_A_DISTANCE, Arme, Armure, CORPS_A_CORPS, Portee, Propriete};
-use crate::personnage::Dict;
+use crate::monde::Monde;
 use crate::ressources;
 
 pub const FAIBLE: &str = "faible";
@@ -63,6 +63,8 @@ pub const MENACES: [Menace; 4] = [
         niveau: 80,
     },
 ];
+/// Les noms des menaces, de la plus faible à la plus forte (l'ordre de [`MENACES`]).
+pub const ORDRE: [&str; 4] = [FAIBLE, MOYENNE, FORTE, ELITE];
 /// La Dextérité : base + dés × faces.
 pub const DEXTERITE: (i32, u32, u32) = (40, 2, 10);
 pub const ROLES_PAR_GENRE: usize = 12;
@@ -153,9 +155,10 @@ fn table<'a, T>(tables: &'a IndexMap<String, T>, genre: &str) -> Result<&'a T, P
         .ok_or_else(|| PnjImpossible("La bibliothèque des rôles n'a pas de table « generique ».".to_string()))
 }
 
-/// La place d'une menace dans l'ordre, de faible (0) à élite (3).
-fn rang(menace: &str) -> Option<usize> {
-    MENACES.iter().position(|m| m.nom == menace)
+/// La place d'une menace dans l'ordre (`ORDRE.index` du Python), de faible (0) à élite (3) ; `None` pour une
+/// menace inconnue.
+pub fn rang(menace: &str) -> Option<usize> {
+    ORDRE.iter().position(|m| *m == menace)
 }
 
 /// Une menace par son nom.
@@ -200,19 +203,21 @@ pub fn roles(genre: &str) -> Result<IndexMap<&'static str, &'static Role>, PnjIm
     Ok(liste.iter().map(|r| (r.nom.as_str(), r)).collect())
 }
 
-/// Allume les PNJ tirés par le moteur dans l'état du monde.
-pub fn installer(etat: &mut Dict, genre: &str) {
-    etat.insert("pnj".into(), json!({"genre": genre, "elite": null}));
+/// Allume les PNJ tirés par le moteur dans l'état du monde (sous `etat["pnj"]`, dans [`Monde::autres`]).
+pub fn installer(etat: &mut Monde, genre: &str) {
+    etat.autres
+        .insert("pnj".into(), json!({"genre": genre, "elite": null}));
 }
 
 /// Vrai si la campagne tire ses PNJ (elle a `etat["pnj"]`).
-pub fn actifs(etat: Option<&Dict>) -> bool {
-    etat.is_some_and(|e| e.contains_key("pnj"))
+pub fn actifs(etat: Option<&Monde>) -> bool {
+    etat.is_some_and(|e| e.autres.contains_key("pnj"))
 }
 
 /// Le genre des PNJ de la campagne (`etat["pnj"]["genre"]`).
-fn genre(etat: &Dict) -> Result<&str, PnjImpossible> {
-    etat.get("pnj")
+fn genre(etat: &Monde) -> Result<&str, PnjImpossible> {
+    etat.autres
+        .get("pnj")
         .and_then(|p| p.get("genre"))
         .and_then(Value::as_str)
         .ok_or_else(|| {
@@ -221,7 +226,7 @@ fn genre(etat: &Dict) -> Result<&str, PnjImpossible> {
 }
 
 /// Les noms des rôles de la campagne.
-pub fn noms_des_roles(etat: &Dict) -> Result<Vec<String>, PnjImpossible> {
+pub fn noms_des_roles(etat: &Monde) -> Result<Vec<String>, PnjImpossible> {
     Ok(roles(genre(etat)?)?.keys().map(|n| n.to_string()).collect())
 }
 
@@ -242,7 +247,7 @@ pub fn plafond(dangers: &[&str]) -> &'static str {
 }
 
 /// Refuse un rôle inconnu, une menace que le rôle ne permet pas, ou plus haute que le plafond.
-pub fn verifier(etat: &Dict, role: &str, menace: &str, dangers: &[&str]) -> Result<(), PnjImpossible> {
+pub fn verifier(etat: &Monde, role: &str, menace: &str, dangers: &[&str]) -> Result<(), PnjImpossible> {
     let connus = roles(genre(etat)?)?;
     let Some(r) = connus.get(role) else {
         return Err(PnjImpossible(format!(
@@ -351,7 +356,7 @@ pub fn traits(genre: &str, des: &mut Des) -> Result<(String, String), PnjImpossi
 /// Tire le profil d'un PNJ. Ordre des dés : combat, points de vie, Dextérité (2d10), [classe d'arme, arme],
 /// [armure], caractère, signe.
 pub fn tirer(
-    etat: &Dict,
+    etat: &Monde,
     des: &mut Des,
     armurerie: Armurerie<'_>,
     role: &str,
@@ -449,6 +454,10 @@ pub fn verifier_tables(competences: Option<&BTreeSet<String>>) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::noms::{
+        self,
+        essais::{imposes as imposes_puis_des_1, petit},
+    };
     use crate::personnage::noms_du_socle;
 
     /// L'armurerie de l'univers étalon Cyberpunk (ses armes et ses armures, comme les lit la 0.3).
@@ -462,8 +471,10 @@ mod tests {
         )
     }
 
-    fn monde(genre: &str) -> Dict {
-        let mut etat = Dict::new();
+    /// Le petit monde des tests, avec ses noms et ses PNJ (`monde()` de `tests\test_pnj.py`).
+    fn monde(genre: &str) -> Monde {
+        let mut etat = petit();
+        noms::installer(&mut etat, genre, "Osaka");
         installer(&mut etat, genre);
         etat
     }
@@ -511,7 +522,7 @@ mod tests {
         );
         let fantasy = roles("Fantasy").unwrap();
         assert!(fantasy.contains_key("homme de loi") && !fantasy.contains_key("policier"));
-        assert!(actifs(Some(&monde("Cyberpunk"))) && !actifs(Some(&Dict::new())) && !actifs(None));
+        assert!(actifs(Some(&monde("Cyberpunk"))) && !actifs(Some(&petit())) && !actifs(None));
     }
 
     #[test]
@@ -719,6 +730,21 @@ mod tests {
         assert_eq!(repr("l'arme"), "\"l'arme\"");
     }
 
+    /// Ce que les lieux et les rencontres lisent des PNJ : l'ordre des menaces, les bornes d'un rôle, les traits.
+    #[test]
+    fn l_ordre_des_menaces_les_bornes_des_roles_et_les_traits_se_lisent() {
+        assert_eq!(ORDRE, MENACES.map(|m| m.nom));
+        assert_eq!(rang(FAIBLE), Some(0));
+        assert_eq!(rang(ELITE), Some(3));
+        assert_eq!(rang("terrible"), None);
+        let chef = *roles("Cyberpunk").unwrap().get("chef").unwrap();
+        assert_eq!(chef.min.as_deref(), Some(FORTE));
+        let mut des = imposes_puis_des_1(&[]);
+        let (caractere, signe) = traits("Cyberpunk", &mut des).unwrap();
+        assert_eq!(caractere, "méfiant");
+        assert_eq!(signe, "un œil cybernétique qui ne cligne pas");
+    }
+
     #[test]
     fn le_plafond_suit_la_mission_la_plus_dangereuse() {
         assert_eq!(plafond(&[]), FORTE);
@@ -731,8 +757,8 @@ mod tests {
     #[test]
     fn installer_ecrit_le_meme_json_que_python() {
         assert_eq!(
-            Value::Object(monde("Cyberpunk")).to_string(),
-            r#"{"pnj":{"genre":"Cyberpunk","elite":null}}"#
+            monde("Cyberpunk").autres["pnj"].to_string(),
+            r#"{"genre":"Cyberpunk","elite":null}"#
         );
         assert_eq!(noms_des_roles(&monde("Fantasy")).unwrap().len(), ROLES_PAR_GENRE);
     }

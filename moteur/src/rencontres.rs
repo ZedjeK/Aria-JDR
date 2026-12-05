@@ -11,9 +11,9 @@ use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 
 use crate::des::Des;
-use crate::noms::{self, NomImpossible, choisir, ecrire_cle, lire_cle};
-use crate::personnage::Dict;
-use crate::provisoire::{self, FAIBLE, FORTE, HOSTILE, MOYENNE, ORDRE, RECHERCHE};
+use crate::monde::{self, Monde, Reputation, choisir};
+use crate::noms::{self, NomImpossible, ecrire_cle, lire_cle};
+use crate::pnj::{self, FAIBLE, FORTE, MOYENNE, ORDRE};
 use crate::ressources;
 
 pub const SCENE: &str = "scène";
@@ -135,17 +135,17 @@ pub struct VueRencontre {
 }
 
 /// Les rencontres de la campagne, si elle en a.
-pub fn lire(etat: &Dict) -> Option<Rencontres> {
+pub fn lire(etat: &Monde) -> Option<Rencontres> {
     lire_cle(etat, "rencontres")
 }
 
 /// Range les rencontres dans l'état de la campagne.
-pub fn ecrire(etat: &mut Dict, rencontres: &Rencontres) {
+pub fn ecrire(etat: &mut Monde, rencontres: &Rencontres) {
     ecrire_cle(etat, "rencontres", rencontres);
 }
 
 /// Donne à une campagne ses rencontres de rue.
-pub fn installer(etat: &mut Dict, genre: &str) {
+pub fn installer(etat: &mut Monde, genre: &str) {
     let rencontres = Rencontres {
         genre: genre.to_string(),
         jour: 0,
@@ -155,32 +155,46 @@ pub fn installer(etat: &mut Dict, genre: &str) {
 }
 
 /// Vrai si la campagne a des rencontres de rue.
-pub fn actives(etat: Option<&Dict>) -> bool {
-    etat.is_some_and(|e| e.contains_key("rencontres"))
+pub fn actives(etat: Option<&Monde>) -> bool {
+    etat.is_some_and(|e| e.autres.contains_key("rencontres"))
+}
+
+/// Le rôle de PNJ du genre, par son nom (`pnj.roles(genre).get(role)` du Python).
+fn role_de_pnj(genre: &str, role: &str) -> Option<&'static pnj::Role> {
+    pnj::roles(genre).ok()?.get(role).copied()
+}
+
+/// La place d'une menace dans l'ordre (faible si elle est inconnue).
+fn rang(menace: &str) -> usize {
+    pnj::rang(menace).unwrap_or(0)
 }
 
 /// Sur 1d10, jusqu'à quelle face une rencontre a lieu dans ce quartier.
-pub fn chance(etat: &Dict, quartier: &str, nuit: bool) -> u32 {
-    let tendu = provisoire::dispute(etat, quartier)
-        || provisoire::domine(etat, &provisoire::district(etat, quartier)).is_none();
+pub fn chance(etat: &Monde, quartier: &str, nuit: bool) -> u32 {
+    let district = etat
+        .quartiers
+        .get(quartier)
+        .map(|q| q.district.as_str())
+        .unwrap_or_default();
+    let tendu = monde::dispute(etat, quartier) || monde::domine(etat, district).is_none();
     (if tendu { CHANCE_TENDUE } else { CHANCE_CALME }) + if nuit { FACE_DE_NUIT } else { 0 }
 }
 
 /// La menace du PNJ : 1d6 (1-3 faible, 4-5 moyenne, 6 forte), dans les bornes de son rôle, et forte au plus.
 pub fn menace(des: &mut Des, genre: &str, role: &str) -> &'static str {
-    let r = provisoire::role(genre, role);
-    let borne = |b: Option<&String>, defaut: &str| provisoire::rang(b.map_or(defaut, String::as_str));
+    let r = role_de_pnj(genre, role);
+    let borne = |b: Option<&String>, defaut: &str| rang(b.map_or(defaut, String::as_str));
     let jet = des.lancer(6) as usize;
     let tiree = jet
         .checked_sub(1)
         .and_then(|i| MENACES.get(i))
         .copied()
         .unwrap_or(FAIBLE);
-    let rang = provisoire::rang(tiree).max(borne(r.and_then(|r| r.min.as_ref()), FAIBLE));
-    let rang = rang
+    let place = rang(tiree).max(borne(r.and_then(|r| r.min.as_ref()), FAIBLE));
+    let place = place
         .min(borne(r.and_then(|r| r.max.as_ref()), FORTE))
-        .min(provisoire::rang(FORTE));
-    ORDRE.get(rang).copied().unwrap_or(FAIBLE)
+        .min(rang(FORTE));
+    ORDRE.get(place).copied().unwrap_or(FAIBLE)
 }
 
 /// La rencontre du joueur à son entrée dans le quartier où il vient d'arriver ; `None` s'il n'y en a pas (ou si la
@@ -188,7 +202,7 @@ pub fn menace(des: &mut Des, genre: &str, role: &str) -> &'static str {
 /// joueur recherché], laquelle, puis le PNJ : sexe, [nom], menace, caractère, signe. Une erreur si les noms d'une
 /// origine sont épuisés.
 pub fn tirer(
-    etat: &mut Dict,
+    etat: &mut Monde,
     des: &mut Des,
     jour: i64,
     nuit: bool,
@@ -196,17 +210,22 @@ pub fn tirer(
     let Some(mut r) = lire(etat) else {
         return Ok(None);
     };
-    let quartier = provisoire::ici(etat);
+    let quartier = etat.ici.clone();
     if r.jour == jour || des.lancer(10) > chance(etat, &quartier, nuit) {
         return Ok(None);
     }
     let genre = r.genre.clone();
-    let cran = provisoire::reputation(etat, &provisoire::maitre(etat, &quartier));
-    let (famille, entree) = if cran == RECHERCHE {
+    let maitre = etat
+        .quartiers
+        .get(&quartier)
+        .map(|q| q.maitre.as_str())
+        .unwrap_or_default();
+    let cran = monde::reputation(etat, maitre);
+    let (famille, entree) = if cran == Reputation::Recherche {
         let traques: Vec<&Entree> = table(&genre, DANGER).iter().filter(|e| e.traque).collect();
         (DANGER, choisir(des, &traques).copied())
     } else {
-        let familles = if cran == HOSTILE {
+        let familles = if cran == Reputation::Hostile {
             FAMILLE_HOSTILE
         } else {
             FAMILLE_AU_DE
@@ -224,7 +243,7 @@ pub fn tirer(
         "un inconnu".to_string()
     };
     let menace = menace(des, &genre, &entree.role);
-    let (caractere, signe) = provisoire::traits(&genre, des);
+    let (caractere, signe) = pnj::traits(&genre, des).unwrap_or_default();
     let rencontre = Rencontre {
         texte: entree.t.clone(),
         famille: famille.to_string(),
@@ -247,15 +266,15 @@ pub fn tirer(
 }
 
 /// La rencontre du jour, tant que son PNJ n'a pas été créé et que le joueur n'a pas changé de quartier.
-pub fn en_cours(etat: Option<&Dict>) -> Option<Rencontre> {
+pub fn en_cours(etat: Option<&Monde>) -> Option<Rencontre> {
     let etat = etat?;
     lire(etat)?
         .en_cours
-        .filter(|rencontre| rencontre.quartier == provisoire::ici(etat))
+        .filter(|rencontre| rencontre.quartier == etat.ici)
 }
 
 /// La rencontre du jour est close : son PNJ est créé.
-pub fn clore(etat: &mut Dict) {
+pub fn clore(etat: &mut Monde) {
     if let Some(mut r) = lire(etat) {
         r.en_cours = None;
         ecrire(etat, &r);
@@ -304,7 +323,7 @@ pub fn verifier_tables() -> Vec<String> {
                 ));
             }
             for e in liste {
-                if provisoire::role(genre, &e.role).is_none() {
+                if role_de_pnj(genre, &e.role).is_none() {
                     fautes.push(format!("{genre} / {famille} : rôle inconnu « {} »", e.role));
                 }
                 if e.offre && famille != OCCASION {
@@ -329,29 +348,25 @@ pub fn verifier_tables() -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::provisoire::essais::{imposes, petit};
+    use crate::noms::essais::{imposes, petit};
 
     /// Le petit monde, avec ses noms et ses rencontres. A est disputé (les Rats sont à côté) ; D est calme, dans
     /// un district que Helix domine.
-    fn monde(ici: &str) -> Dict {
+    fn monde(ici: &str) -> Monde {
         let mut etat = petit();
-        etat.insert("ici".to_string(), ici.into());
+        etat.ici = ici.to_string();
         noms::installer(&mut etat, "Cyberpunk", "Osaka");
-        // pnj.installer du Python n'ajoute qu'une clé que les rencontres ne lisent pas.
+        pnj::installer(&mut etat, "Cyberpunk");
         installer(&mut etat, "Cyberpunk");
         etat
     }
 
-    fn tirer_avec(etat: &mut Dict, des: &[u32], jour: i64, nuit: bool) -> Option<Rencontre> {
+    fn tirer_avec(etat: &mut Monde, des: &[u32], jour: i64, nuit: bool) -> Option<Rencontre> {
         tirer(etat, &mut imposes(des), jour, nuit).unwrap()
     }
 
-    fn changer_reputation(etat: &mut Dict, faction: &str, cran: &str) {
-        etat.get_mut("reputation")
-            .unwrap()
-            .as_object_mut()
-            .unwrap()
-            .insert(faction.to_string(), cran.into());
+    fn changer_reputation(etat: &mut Monde, faction: &str, cran: Reputation) {
+        etat.reputation.insert(faction.to_string(), cran);
     }
 
     #[test]
@@ -415,7 +430,7 @@ mod tests {
     #[test]
     fn chez_une_faction_hostile_le_danger_prend_une_face_de_plus() {
         let mut etat = monde("A");
-        changer_reputation(&mut etat, "Lames", HOSTILE);
+        changer_reputation(&mut etat, "Lames", Reputation::Hostile);
         assert_eq!(tirer_avec(&mut etat, &[1, 5], 1, false).unwrap().famille, DANGER);
         assert_eq!(
             tirer_avec(&mut etat, &[1, 4], 2, false).unwrap().famille,
@@ -426,7 +441,7 @@ mod tests {
     #[test]
     fn recherche_c_est_toujours_un_controle_ou_une_traque() {
         let mut etat = monde("A");
-        changer_reputation(&mut etat, "Lames", RECHERCHE);
+        changer_reputation(&mut etat, "Lames", Reputation::Recherche);
         // pas de dé de famille : le suivant choisit la rencontre
         let premier = tirer_avec(&mut etat, &[1, 1], 1, false).unwrap();
         let second = tirer_avec(&mut etat, &[1, 2], 2, false).unwrap();
@@ -462,10 +477,10 @@ mod tests {
         let mut etat = monde("A");
         tirer_avec(&mut etat, &[1], 1, false);
         assert_eq!(en_cours(Some(&etat)).unwrap().quartier, "A");
-        etat.insert("ici".to_string(), "B".into());
+        etat.ici = "B".to_string();
         assert_eq!(en_cours(Some(&etat)), None);
         assert_eq!(en_cours(Some(&petit())), None);
-        etat.insert("ici".to_string(), "A".into());
+        etat.ici = "A".to_string();
         clore(&mut etat);
         assert_eq!(en_cours(Some(&etat)), None);
     }
@@ -477,7 +492,7 @@ mod tests {
         let r = tirer_avec(&mut etat, &[1, 4, 2], 1, false).unwrap();
         assert!(r.offre && !r.embuscade);
         assert_eq!(
-            serde_json::to_string(etat.get("rencontres").unwrap()).unwrap(),
+            serde_json::to_string(etat.autres.get("rencontres").unwrap()).unwrap(),
             JSON_OCCASION
         );
         assert_eq!(serde_json::to_string(&decrire(&r)).unwrap(), VUE_OCCASION);
@@ -487,17 +502,17 @@ mod tests {
     //   etat = monde(); des = Des(graine) ; pour chaque jour de 1 à 40 : le joueur entre dans le quartier suivant
     //   (A, B, C, D, A…), la nuit un jour sur trois, et rencontres.tirer(etat, des, jour, nuit).
 
-    fn quarante_jours(graine: i128, reputations: &[(&str, &str)]) -> (Vec<String>, Dict, Des) {
+    fn quarante_jours(graine: i128, reputations: &[(&str, Reputation)]) -> (Vec<String>, Monde, Des) {
         let mut etat = monde("A");
         for (faction, cran) in reputations {
-            changer_reputation(&mut etat, faction, cran);
+            changer_reputation(&mut etat, faction, *cran);
         }
         let mut des = Des::avec_graine(graine);
         let quartiers = ["A", "B", "C", "D"];
         let mut vues = Vec::new();
         for jour in 1..=40i64 {
             let ici = quartiers[(jour as usize - 1) % 4];
-            etat.insert("ici".to_string(), ici.into());
+            etat.ici = ici.to_string();
             let r = tirer(&mut etat, &mut des, jour, jour % 3 == 0).unwrap();
             if let Some(r) = r {
                 let debut: String = r.texte.chars().take(24).collect();
@@ -515,7 +530,7 @@ mod tests {
         let (vues, etat, mut des) = quarante_jours(7, &[]);
         assert_eq!(vues, ATTENDU_7);
         assert_eq!(
-            serde_json::to_string(etat.get("rencontres").unwrap()).unwrap(),
+            serde_json::to_string(etat.autres.get("rencontres").unwrap()).unwrap(),
             DERNIERE_7
         );
         assert_eq!(des.d100(), D100_APRES_7);
@@ -523,7 +538,10 @@ mod tests {
 
     #[test]
     fn la_graine_55_tire_les_memes_rencontres_que_python_chez_des_hostiles() {
-        let (vues, _, mut des) = quarante_jours(55, &[("Rats", HOSTILE), ("Helix", RECHERCHE)]);
+        let (vues, _, mut des) = quarante_jours(
+            55,
+            &[("Rats", Reputation::Hostile), ("Helix", Reputation::Recherche)],
+        );
         assert_eq!(vues, ATTENDU_55);
         assert_eq!(des.d100(), D100_APRES_55);
     }

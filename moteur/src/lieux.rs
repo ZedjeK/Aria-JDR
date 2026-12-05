@@ -12,11 +12,9 @@ use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
 use crate::des::Des;
-use crate::noms::{self, NomImpossible, choisir, ecrire_cle, lire_cle, repr_liste};
-use crate::personnage::Dict;
-use crate::provisoire::{
-    self, AMI, ELITE, FAIBLE, FORTE, HOSTILE, MEMBRE, MOYENNE, NEUTRE, ORDRE, RECHERCHE,
-};
+use crate::monde::{self, Monde, Reputation, choisir};
+use crate::noms::{self, NomImpossible, ecrire_cle, lire_cle, repr_liste};
+use crate::pnj::{self, ELITE, FAIBLE, FORTE, MOYENNE, ORDRE};
 use crate::ressources;
 
 pub const TYPES_PAR_GENRE: usize = 16;
@@ -49,12 +47,11 @@ pub fn ce_qu_il_faut(besoin: &str) -> Option<&'static str> {
 }
 
 /// L'attitude des tenanciers selon la réputation du joueur chez le maître du quartier.
-pub fn attitude_du_cran(cran: &str) -> Option<&'static str> {
+pub fn attitude_du_cran(cran: Reputation) -> &'static str {
     match cran {
-        RECHERCHE | HOSTILE => Some("hostile"),
-        NEUTRE => Some("neutre"),
-        AMI | MEMBRE => Some("amical"),
-        _ => None,
+        Reputation::Recherche | Reputation::Hostile => "hostile",
+        Reputation::Neutre => "neutre",
+        Reputation::Ami | Reputation::Membre => "amical",
     }
 }
 
@@ -166,39 +163,49 @@ pub struct VueLieu {
 }
 
 /// Les lieux de la campagne, si elle en a.
-pub fn lire(etat: &Dict) -> Option<Lieux> {
+pub fn lire(etat: &Monde) -> Option<Lieux> {
     lire_cle(etat, "lieux")
 }
 
 /// Range les lieux dans l'état de la campagne.
-pub fn ecrire(etat: &mut Dict, lieux: &Lieux) {
+pub fn ecrire(etat: &mut Monde, lieux: &Lieux) {
     ecrire_cle(etat, "lieux", lieux);
 }
 
 /// Vrai si la campagne a ses lieux.
-pub fn actifs(etat: Option<&Dict>) -> bool {
-    etat.is_some_and(|e| e.contains_key("lieux"))
+pub fn actifs(etat: Option<&Monde>) -> bool {
+    etat.is_some_and(|e| e.autres.contains_key("lieux"))
+}
+
+/// Le rôle de PNJ du genre, par son nom (`pnj.roles(genre).get(role)` du Python).
+fn role_de_pnj(genre: &str, role: &str) -> Option<&'static pnj::Role> {
+    pnj::roles(genre).ok()?.get(role).copied()
+}
+
+/// La place d'une menace dans l'ordre (faible si elle est inconnue).
+fn rang(menace: &str) -> usize {
+    pnj::rang(menace).unwrap_or(0)
 }
 
 // --- Le tirage, à la création de la carte ---------------------------------------------------------------
 
 /// La menace d'un tenancier : 1d6 (1-3 faible, 4-5 moyenne, 6 forte), dans les bornes de son rôle.
 pub fn menace(des: &mut Des, genre: &str, role: &str) -> &'static str {
-    let r = provisoire::role(genre, role);
-    let borne = |b: Option<&String>, defaut: &str| provisoire::rang(b.map_or(defaut, String::as_str));
+    let r = role_de_pnj(genre, role);
+    let borne = |b: Option<&String>, defaut: &str| rang(b.map_or(defaut, String::as_str));
     let jet = des.lancer(6) as usize;
     let tiree = jet
         .checked_sub(1)
         .and_then(|i| MENACES_DU_TENANCIER.get(i))
         .copied()
         .unwrap_or(FAIBLE);
-    let rang = provisoire::rang(tiree).max(borne(r.and_then(|r| r.min.as_ref()), FAIBLE));
-    let rang = rang.min(borne(r.and_then(|r| r.max.as_ref()), ELITE));
-    ORDRE.get(rang).copied().unwrap_or(FAIBLE)
+    let place = rang(tiree).max(borne(r.and_then(|r| r.min.as_ref()), FAIBLE));
+    let place = place.min(borne(r.and_then(|r| r.max.as_ref()), ELITE));
+    ORDRE.get(place).copied().unwrap_or(FAIBLE)
 }
 
 /// Ordre des dés : sexe, [le nom], menace, caractère, signe.
-fn tenancier(etat: &mut Dict, des: &mut Des, genre: &str, role: &str) -> Result<Tenancier, NomImpossible> {
+fn tenancier(etat: &mut Monde, des: &mut Des, genre: &str, role: &str) -> Result<Tenancier, NomImpossible> {
     let sexe = choisir(des, &noms::SEXES).copied().unwrap_or(noms::HOMME);
     let nom = if noms::actifs(Some(etat)) {
         noms::tirer(etat, des, sexe, None, false)?
@@ -206,7 +213,7 @@ fn tenancier(etat: &mut Dict, des: &mut Des, genre: &str, role: &str) -> Result<
         "le tenancier".to_string()
     };
     let menace = menace(des, genre, role);
-    let (caractere, signe) = provisoire::traits(genre, des);
+    let (caractere, signe) = pnj::traits(genre, des).unwrap_or_default();
     Ok(Tenancier {
         nom,
         sexe: sexe.to_string(),
@@ -247,7 +254,7 @@ fn enseigne(
 
 /// Ordre des dés : enseigne, puis le tenancier.
 fn lieu_tire(
-    etat: &mut Dict,
+    etat: &mut Monde,
     des: &mut Des,
     genre: &str,
     modele: &Modele,
@@ -269,11 +276,12 @@ fn lieu_tire(
 /// Tire les lieux de toute la carte. Par quartier : le nombre (1d3 + 2), puis chaque lieu (type, enseigne,
 /// tenancier) ; ensuite le minimum de chaque district, les quartiers généraux, et les lieux cachés (1d3 par
 /// quartier, puis le lieu). Une erreur si les noms d'une origine sont épuisés.
-pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str) -> Result<(), NomImpossible> {
+pub fn installer(etat: &mut Monde, des: &mut Des, genre: &str) -> Result<(), NomImpossible> {
     let tous = types(genre);
     let mut prises: HashMap<String, HashSet<String>> = HashMap::new();
     let mut par_quartier: IndexMap<String, Vec<Lieu>> = IndexMap::new();
-    for quartier in provisoire::quartiers(etat) {
+    let quartiers: Vec<String> = etat.quartiers.keys().cloned().collect();
+    for quartier in quartiers.iter().cloned() {
         let mut restants: Vec<&Modele> = tous.iter().collect();
         let mut lieux = Vec::new();
         for _ in 0..des.lancer(3) + 2 {
@@ -288,7 +296,12 @@ pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str) -> Result<(), NomI
     }
     let compte =
         |par_quartier: &IndexMap<String, Vec<Lieu>>, q: &str| par_quartier.get(q).map_or(0, Vec::len);
-    for (district, membres) in provisoire::districts(etat) {
+    let districts: Vec<(String, Vec<String>)> = etat
+        .districts
+        .iter()
+        .map(|(nom, membres)| (nom.clone(), membres.clone()))
+        .collect();
+    for (district, membres) in districts {
         for besoin in MINIMUM_PAR_DISTRICT {
             let couvert = membres
                 .iter()
@@ -307,15 +320,20 @@ pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str) -> Result<(), NomI
             let lieu = lieu_tire(etat, des, genre, modele, &mut prises, false)?;
             par_quartier.entry(pauvre).or_default().push(lieu);
         }
-        if let Some(dominant) = provisoire::domine(etat, &district) {
+        if let Some(dominant) = monde::domine(etat, &district) {
             let siege = membres
                 .iter()
-                .find(|q| provisoire::maitre(etat, q) == dominant)
+                .find(|q| etat.quartiers.get(*q).is_some_and(|q| q.maitre == dominant))
                 .cloned();
             if let Some(siege) = siege {
-                let chef = provisoire::chef(etat, &dominant).unwrap_or_else(|| "le chef".to_string());
+                let chef = etat
+                    .factions
+                    .get(&dominant)
+                    .map(|f| f.chef.clone())
+                    .filter(|chef| !chef.is_empty())
+                    .unwrap_or_else(|| "le chef".to_string());
                 par_quartier.entry(siege).or_default().push(Lieu {
-                    nom: format!("{QG} {}", provisoire::de(&dominant)),
+                    nom: format!("{QG} {}", monde::de(&dominant)),
                     type_lieu: QG.to_string(),
                     vend: Vec::new(),
                     cache: false,
@@ -333,7 +351,7 @@ pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str) -> Result<(), NomI
             }
         }
     }
-    for quartier in provisoire::quartiers(etat) {
+    for quartier in quartiers {
         if des.lancer(CHANCE_CACHE) == 1
             && let Some(modele) = choisir(des, caches(genre))
         {
@@ -343,7 +361,7 @@ pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str) -> Result<(), NomI
     }
     let lieux = Lieux {
         genre: genre.to_string(),
-        connus: vec![provisoire::ici(etat)],
+        connus: vec![etat.ici.clone()],
         par_quartier,
     };
     ecrire(etat, &lieux);
@@ -353,14 +371,14 @@ pub fn installer(etat: &mut Dict, des: &mut Des, genre: &str) -> Result<(), NomI
 // --- Ce que le joueur connaît ---------------------------------------------------------------------------
 
 /// Le quartier demandé, ou celui du joueur.
-fn quartier_ou_ici(etat: &Dict, quartier: Option<&str>) -> String {
+fn quartier_ou_ici(etat: &Monde, quartier: Option<&str>) -> String {
     quartier
         .filter(|q| !q.is_empty())
-        .map_or_else(|| provisoire::ici(etat), str::to_string)
+        .map_or_else(|| etat.ici.clone(), str::to_string)
 }
 
 /// Les lieux d'un quartier (celui du joueur par défaut) ; sans les lieux cachés qu'il n'a pas trouvés.
-pub fn du_quartier(etat: &Dict, quartier: Option<&str>, caches: bool) -> Vec<Lieu> {
+pub fn du_quartier(etat: &Monde, quartier: Option<&str>, caches: bool) -> Vec<Lieu> {
     let quartier = quartier_ou_ici(etat, quartier);
     lire(etat)
         .and_then(|mut l| l.par_quartier.swap_remove(&quartier))
@@ -371,7 +389,7 @@ pub fn du_quartier(etat: &Dict, quartier: Option<&str>, caches: bool) -> Vec<Lie
 }
 
 /// Le joueur connaît maintenant les lieux de ce quartier.
-pub fn visiter(etat: &mut Dict, quartier: &str) {
+pub fn visiter(etat: &mut Monde, quartier: &str) {
     if let Some(mut l) = lire(etat)
         && !l.connus.iter().any(|q| q == quartier)
     {
@@ -381,8 +399,8 @@ pub fn visiter(etat: &mut Dict, quartier: &str) {
 }
 
 /// Le lieu caché du quartier où est le joueur, s'il ne l'avait pas trouvé : il le connaît maintenant.
-pub fn reveler(etat: &mut Dict) -> Option<Lieu> {
-    let ici = provisoire::ici(etat);
+pub fn reveler(etat: &mut Monde) -> Option<Lieu> {
+    let ici = etat.ici.clone();
     let mut l = lire(etat)?;
     let lieu = l
         .par_quartier
@@ -396,7 +414,7 @@ pub fn reveler(etat: &mut Dict) -> Option<Lieu> {
 }
 
 /// Un lieu du quartier où est le joueur, par son nom.
-pub fn lieu(etat: &Dict, nom: &str) -> Result<Lieu, LieuImpossible> {
+pub fn lieu(etat: &Monde, nom: &str) -> Result<Lieu, LieuImpossible> {
     let ici = du_quartier(etat, None, false);
     if let Some(l) = ici.iter().find(|l| l.nom == nom) {
         return Ok(l.clone());
@@ -409,16 +427,20 @@ pub fn lieu(etat: &Dict, nom: &str) -> Result<Lieu, LieuImpossible> {
 }
 
 /// L'attitude des tenanciers d'un quartier : elle suit la réputation du joueur chez celui qui le tient.
-pub fn attitude(etat: &Dict, quartier: Option<&str>) -> &'static str {
-    let maitre = provisoire::maitre(etat, &quartier_ou_ici(etat, quartier));
-    attitude_du_cran(&provisoire::reputation(etat, &maitre)).unwrap_or("neutre")
+pub fn attitude(etat: &Monde, quartier: Option<&str>) -> &'static str {
+    let maitre = etat
+        .quartiers
+        .get(&quartier_ou_ici(etat, quartier))
+        .map(|q| q.maitre.as_str())
+        .unwrap_or_default();
+    attitude_du_cran(monde::reputation(etat, maitre))
 }
 
 // --- Le commerce passe par les lieux --------------------------------------------------------------------
 
 /// Le lieu le plus proche qui répond au besoin, de quartier en quartier : (lieu, quartier).
-pub fn plus_proche(etat: &Dict, besoin: &str) -> Option<(String, String)> {
-    let ici = provisoire::ici(etat);
+pub fn plus_proche(etat: &Monde, besoin: &str) -> Option<(String, String)> {
+    let ici = etat.ici.clone();
     let mut vus: BTreeSet<String> = BTreeSet::from([ici.clone()]);
     let mut file = VecDeque::from([ici]);
     while let Some(quartier) = file.pop_front() {
@@ -427,9 +449,10 @@ pub fn plus_proche(etat: &Dict, besoin: &str) -> Option<(String, String)> {
                 return Some((l.nom, quartier));
             }
         }
-        for voisin in provisoire::voisins(etat, &quartier) {
+        let voisins = etat.quartiers.get(&quartier).map(|q| q.voisins.as_slice());
+        for voisin in voisins.unwrap_or_default() {
             if vus.insert(voisin.clone()) {
-                file.push_back(voisin);
+                file.push_back(voisin.clone());
             }
         }
     }
@@ -438,7 +461,7 @@ pub fn plus_proche(etat: &Dict, besoin: &str) -> Option<(String, String)> {
 
 /// Vérifie que le quartier où est le joueur a un lieu pour ce besoin, et renvoie son nom. Refuse sinon, en disant
 /// où aller. `None` si la carte n'a aucun lieu pour ce besoin : le commerce reste alors libre.
-pub fn exiger(etat: &Dict, besoin: &str) -> Result<Option<String>, LieuImpossible> {
+pub fn exiger(etat: &Monde, besoin: &str) -> Result<Option<String>, LieuImpossible> {
     if let Some(l) = du_quartier(etat, None, false)
         .into_iter()
         .find(|l| l.vend.iter().any(|v| v == besoin))
@@ -450,14 +473,14 @@ pub fn exiger(etat: &Dict, besoin: &str) -> Result<Option<String>, LieuImpossibl
     };
     Err(LieuImpossible(format!(
         "Il n'y a pas d'endroit pour cela {} : il faut {}. Le plus proche : {nom}, {}.",
-        provisoire::a(&provisoire::ici(etat)),
+        monde::a(&etat.ici),
         ce_qu_il_faut(besoin).unwrap_or(besoin),
-        provisoire::a(&quartier)
+        monde::a(&quartier)
     )))
 }
 
 /// Un lieu du quartier où une mission peut se passer : jamais un lieu caché.
-pub fn endroit(etat: &Dict, des: &mut Des, quartier: &str) -> Option<String> {
+pub fn endroit(etat: &Monde, des: &mut Des, quartier: &str) -> Option<String> {
     let possibles: Vec<String> = lire(etat)?
         .par_quartier
         .swap_remove(quartier)?
@@ -471,7 +494,7 @@ pub fn endroit(etat: &Dict, des: &mut Des, quartier: &str) -> Option<String> {
 // --- Ce qu'on en montre ---------------------------------------------------------------------------------
 
 /// Les lieux du quartier où est le joueur, pour le MJ : qui les tient, ce qu'on y trouve.
-pub fn decrire(etat: &Dict) -> Vec<VueLieu> {
+pub fn decrire(etat: &Monde) -> Vec<VueLieu> {
     let ton = attitude(etat, None);
     du_quartier(etat, None, false)
         .into_iter()
@@ -493,12 +516,12 @@ pub fn decrire(etat: &Dict) -> Vec<VueLieu> {
 }
 
 /// Les lieux que le joueur connaît, pour la commande « carte ».
-pub fn carte(etat: &Dict) -> Vec<String> {
+pub fn carte(etat: &Monde) -> Vec<String> {
     let mut lignes = vec!["Les lieux que tu connais :".to_string()];
     let connus = lire(etat).map(|l| l.connus).unwrap_or_default();
-    for quartier in provisoire::quartiers(etat) {
-        if connus.contains(&quartier) {
-            let noms_ici: Vec<String> = du_quartier(etat, Some(&quartier), false)
+    for quartier in etat.quartiers.keys() {
+        if connus.contains(quartier) {
+            let noms_ici: Vec<String> = du_quartier(etat, Some(quartier), false)
                 .into_iter()
                 .map(|l| format!("{} ({})", l.nom, l.tenancier.nom))
                 .collect();
@@ -534,7 +557,7 @@ pub fn verifier_tables() -> Vec<String> {
                 if t.vend.iter().any(|v| !BESOINS.contains(&v.as_str())) {
                     fautes.push(format!("{cle} / {genre} / {} : besoin inconnu", t.nom));
                 }
-                if provisoire::role(genre, &t.role).is_none() {
+                if role_de_pnj(genre, &t.role).is_none() {
                     fautes.push(format!(
                         "{cle} / {genre} / {} : rôle inconnu « {} »",
                         t.nom, t.role
@@ -557,42 +580,38 @@ pub fn verifier_tables() -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::provisoire::essais::{imposes, petit};
+    use crate::noms::essais::{imposes, petit};
 
     /// Le petit monde avec ses lieux. Sans dés imposés, tout sort sur 1 : chaque quartier a un bar, un club et un
     /// marché, plus une planque cachée ; le code ajoute ce qui manque à chaque district.
-    fn carte_ici(des: &[u32], ici: &str) -> Dict {
+    fn carte_ici(des: &[u32], ici: &str) -> Monde {
         let mut etat = petit();
-        etat.insert("ici".to_string(), ici.into());
+        etat.ici = ici.to_string();
         noms::installer(&mut etat, "Cyberpunk", "Osaka");
-        // pnj.installer du Python n'ajoute qu'une clé que les lieux ne lisent pas.
+        pnj::installer(&mut etat, "Cyberpunk");
         installer(&mut etat, &mut imposes(des), "Cyberpunk").unwrap();
         etat
     }
 
-    fn une_carte() -> Dict {
+    fn une_carte() -> Monde {
         carte_ici(&[], "D")
     }
 
-    fn noms_des_lieux(etat: &Dict, quartier: &str, caches: bool) -> Vec<String> {
+    fn noms_des_lieux(etat: &Monde, quartier: &str, caches: bool) -> Vec<String> {
         du_quartier(etat, Some(quartier), caches)
             .into_iter()
             .map(|l| l.nom)
             .collect()
     }
 
-    fn changer_reputation(etat: &mut Dict, faction: &str, cran: &str) {
-        etat.get_mut("reputation")
-            .unwrap()
-            .as_object_mut()
-            .unwrap()
-            .insert(faction.to_string(), cran.into());
+    fn changer_reputation(etat: &mut Monde, faction: &str, cran: Reputation) {
+        etat.reputation.insert(faction.to_string(), cran);
     }
 
-    fn vendu_par_district(etat: &Dict) -> Vec<BTreeSet<String>> {
-        provisoire::districts(etat)
-            .into_iter()
-            .map(|(_, membres)| {
+    fn vendu_par_district(etat: &Monde) -> Vec<BTreeSet<String>> {
+        etat.districts
+            .values()
+            .map(|membres| {
                 membres
                     .iter()
                     .flat_map(|q| du_quartier(etat, Some(q), false))
@@ -681,8 +700,9 @@ mod tests {
                 signe: "un œil cybernétique qui ne cligne pas".into(),
             }
         );
-        let tous: Vec<String> = provisoire::quartiers(&etat)
-            .iter()
+        let tous: Vec<String> = etat
+            .quartiers
+            .keys()
             .flat_map(|q| du_quartier(&etat, Some(q), true))
             .map(|l| l.tenancier.nom)
             .collect();
@@ -702,10 +722,10 @@ mod tests {
     fn l_attitude_suit_la_reputation_chez_le_maitre_du_quartier() {
         let mut etat = une_carte();
         assert_eq!(attitude(&etat, None), "neutre");
-        changer_reputation(&mut etat, "Helix", AMI);
+        changer_reputation(&mut etat, "Helix", Reputation::Ami);
         assert_eq!(attitude(&etat, None), "amical");
         assert_eq!(attitude(&etat, Some("A")), "neutre");
-        changer_reputation(&mut etat, "Helix", HOSTILE);
+        changer_reputation(&mut etat, "Helix", Reputation::Hostile);
         assert_eq!(decrire(&etat)[0].attitude, "hostile");
     }
 
@@ -813,17 +833,18 @@ mod tests {
     //   etat = petit(); noms.installer(etat, "Cyberpunk", "Osaka"); pnj.installer(etat, "Cyberpunk")
     //   lieux.installer(etat, Des(graine), "Cyberpunk") ; json.dumps(etat["lieux"]), et etat["noms"]["pris"].
 
-    fn carte_tiree(graine: i128) -> (Dict, Des) {
+    fn carte_tiree(graine: i128) -> (Monde, Des) {
         let mut etat = petit();
         noms::installer(&mut etat, "Cyberpunk", "Osaka");
+        pnj::installer(&mut etat, "Cyberpunk");
         let mut des = Des::avec_graine(graine);
         installer(&mut etat, &mut des, "Cyberpunk").unwrap();
         (etat, des)
     }
 
-    fn resume(etat: &Dict) -> Vec<String> {
-        provisoire::quartiers(etat)
-            .iter()
+    fn resume(etat: &Monde) -> Vec<String> {
+        etat.quartiers
+            .keys()
             .map(|q| {
                 let lieux: Vec<String> = du_quartier(etat, Some(q), true)
                     .into_iter()
@@ -850,7 +871,7 @@ mod tests {
         assert_eq!(resume(&etat), RESUME_7);
         // le JSON entier, octet pour octet : types, ce qu'on y vend, lieux cachés, sexes et traits des tenanciers
         assert_eq!(
-            empreinte(etat.get("lieux").unwrap()),
+            empreinte(etat.autres.get("lieux").unwrap()),
             "2e25647a81ab8588d91826f93fa64f67a701a2d4b97f66874ba6d4f29ed0dfed"
         );
         assert_eq!(des.d100(), 4); // le dé suivant : les deux moteurs en sont au même point
@@ -861,7 +882,7 @@ mod tests {
         let (etat, mut des) = carte_tiree(123);
         assert_eq!(resume(&etat), RESUME_123);
         assert_eq!(
-            empreinte(etat.get("lieux").unwrap()),
+            empreinte(etat.autres.get("lieux").unwrap()),
             "44cf0afa301d0d6b885a6c1fe851efc70dbfb810a8a8ff0962afaee8c217f0a8"
         );
         assert_eq!(

@@ -2,10 +2,10 @@
 //!
 //! Chaque genre a ses origines ; chaque origine a 20 prénoms d'homme, 20 de femme et 20 noms de famille. L'origine
 //! du cadre sort une fois sur deux. Un nom tiré ne ressort plus de la campagne : il est rangé dans l'état du
-//! monde, sous `etat["noms"]`. Une campagne sans cette clé garde l'ancien fonctionnement.
+//! monde, sous `etat["noms"]` (dans [`Monde::autres`]). Une campagne sans cette clé garde l'ancien fonctionnement.
 //!
-//! Le module garde aussi les petits outils communs aux tirages du monde (noms, météo, lieux, rencontres) : choisir
-//! dans une liste avec un dé, lire et ranger une clé de l'état, écrire une valeur comme `repr` de Python.
+//! Le module garde aussi les petits outils communs aux tirages du monde (noms, météo, lieux, rencontres) : lire et
+//! ranger leur clé dans l'état du monde, écrire une valeur comme `repr` de Python.
 
 use std::collections::{BTreeSet, HashSet};
 use std::sync::OnceLock;
@@ -13,11 +13,10 @@ use std::sync::OnceLock;
 use indexmap::IndexMap;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use thiserror::Error;
 
 use crate::des::Des;
-use crate::personnage::Dict;
+use crate::monde::{Monde, choisir};
 use crate::ressources;
 
 pub const HOMME: &str = "homme";
@@ -83,23 +82,16 @@ pub struct Noms {
 
 // --- Les outils communs aux tirages du monde -------------------------------------------------------------------
 
-/// Un élément de la liste, tiré avec un dé à autant de faces qu'elle a d'éléments (`_choisir` du Python) ;
-/// `None` pour une liste vide, sans lancer de dé.
-pub(crate) fn choisir<'a, T>(des: &mut Des, liste: &'a [T]) -> Option<&'a T> {
-    let faces = u32::try_from(liste.len()).ok().filter(|n| *n > 0)?;
-    let jet = des.lancer(faces) as usize;
-    liste.get(jet.checked_sub(1)?)
+/// Lit la clé d'un module dans l'état du monde (parmi ses [`Monde::autres`]), dans le type voulu ; `None` si elle
+/// manque ou ne s'y lit pas.
+pub(crate) fn lire_cle<T: DeserializeOwned>(etat: &Monde, cle: &str) -> Option<T> {
+    T::deserialize(etat.autres.get(cle)?).ok()
 }
 
-/// Lit une clé de l'état du monde dans le type voulu ; `None` si elle manque ou ne s'y lit pas.
-pub(crate) fn lire_cle<T: DeserializeOwned>(etat: &Dict, cle: &str) -> Option<T> {
-    serde_json::from_value(etat.get(cle)?.clone()).ok()
-}
-
-/// Range une valeur sous une clé de l'état du monde (à sa place si la clé existait déjà).
-pub(crate) fn ecrire_cle<T: Serialize>(etat: &mut Dict, cle: &str, valeur: &T) {
+/// Range la valeur d'un module sous sa clé dans l'état du monde (à sa place si la clé existait déjà).
+pub(crate) fn ecrire_cle<T: Serialize>(etat: &mut Monde, cle: &str, valeur: &T) {
     if let Ok(valeur) = serde_json::to_value(valeur) {
-        etat.insert(cle.to_string(), valeur);
+        etat.autres.insert(cle.to_string(), valeur);
     }
 }
 
@@ -169,33 +161,27 @@ pub fn origine_du_cadre(genre: &str, cadre: &str) -> String {
 // --- L'état de la campagne --------------------------------------------------------------------------------------
 
 /// Les tables de noms de la campagne, si elle en a.
-pub fn lire(etat: &Dict) -> Option<Noms> {
+pub fn lire(etat: &Monde) -> Option<Noms> {
     lire_cle(etat, "noms")
 }
 
 /// Range les tables de noms dans l'état de la campagne.
-pub fn ecrire(etat: &mut Dict, noms: &Noms) {
+pub fn ecrire(etat: &mut Monde, noms: &Noms) {
     ecrire_cle(etat, "noms", noms);
 }
 
 /// Donne à une campagne ses tables de noms : l'origine du cadre d'abord, puis les autres du genre. Les chefs des
 /// factions sont réservés.
-pub fn installer(etat: &mut Dict, genre: &str, cadre: &str) {
+pub fn installer(etat: &mut Monde, genre: &str, cadre: &str) {
     let principale = origine_du_cadre(genre, cadre);
     let mut liste = vec![principale.clone()];
     liste.extend(origines(genre).into_iter().filter(|o| *o != principale));
     let chefs: BTreeSet<String> = etat
-        .get("factions")
-        .and_then(Value::as_object)
-        .map(|factions| {
-            factions
-                .values()
-                .filter_map(|f| f.get("chef").and_then(Value::as_str))
-                .filter(|chef| !chef.is_empty())
-                .map(str::to_string)
-                .collect()
-        })
-        .unwrap_or_default();
+        .factions
+        .values()
+        .map(|f| f.chef.clone())
+        .filter(|chef| !chef.is_empty())
+        .collect();
     let noms = Noms {
         genre: genre.to_string(),
         origines: liste,
@@ -206,12 +192,12 @@ pub fn installer(etat: &mut Dict, genre: &str, cadre: &str) {
 }
 
 /// Vrai si la campagne tire les noms de ses PNJ.
-pub fn actifs(etat: Option<&Dict>) -> bool {
-    etat.is_some_and(|e| e.contains_key("noms"))
+pub fn actifs(etat: Option<&Monde>) -> bool {
+    etat.is_some_and(|e| e.autres.contains_key("noms"))
 }
 
 /// Un nom donné ailleurs (par l'amorce, par la carte) ne sera pas tiré une seconde fois.
-pub fn reserver(etat: &mut Dict, nom: &str) {
+pub fn reserver(etat: &mut Monde, nom: &str) {
     if let Some(mut n) = lire(etat)
         && !n.pris.iter().any(|p| p == nom)
     {
@@ -223,7 +209,7 @@ pub fn reserver(etat: &mut Dict, nom: &str) {
 /// Tire un nom qui n'a jamais servi dans la campagne. Ordre des dés : [origine d10], prénom, nom de famille
 /// (retirés tant que le nom est pris), puis pour un membre de gang : surnom d3, [lequel].
 pub fn tirer(
-    etat: &mut Dict,
+    etat: &mut Monde,
     des: &mut Des,
     sexe: &str,
     origine: Option<&str>,
@@ -365,26 +351,64 @@ pub fn verifier_tables() -> Vec<String> {
     fautes
 }
 
+/// Le petit monde et les dés imposés de `tests\test_monde.py`, communs aux tests des tirages du monde (noms, météo,
+/// lieux, rencontres, PNJ).
+#[cfg(test)]
+pub(crate) mod essais {
+    use serde_json::json;
+
+    use crate::des::Des;
+    use crate::monde::Monde;
+
+    /// Les dés imposés des tests Python (`Imposes`) : les valeurs données, puis des 1.
+    pub(crate) fn imposes(valeurs: &[u32]) -> Des {
+        let mut toutes = valeurs.to_vec();
+        toutes.resize(valeurs.len() + 5000, 1);
+        Des::truques(&toutes)
+    }
+
+    /// Quatre quartiers en ligne : A (Lames) — B (Rats) — C (Rats) — D (Helix). Les Rats dominent le Nord.
+    pub(crate) fn petit() -> Monde {
+        let q = |district: &str, voisins: &[&str], maitre: &str, controle: i32| {
+            json!({"district": district, "voisins": voisins, "maitre": maitre, "controle": controle,
+                   "attaque": null, "attaquant": null})
+        };
+        Monde::depuis_json(&json!({
+            "districts": {"Nord": ["A", "B", "C"], "Sud": ["D"]},
+            "quartiers": {"A": q("Nord", &["B"], "Lames", 6), "B": q("Nord", &["A", "C"], "Rats", 3),
+                          "C": q("Nord", &["B", "D"], "Rats", 8), "D": q("Sud", &["C"], "Helix", 7)},
+            "factions": {"Lames": {"type": "gang", "chef": "Rin", "rivale": "Rats"},
+                         "Rats": {"type": "gang", "chef": "Nour", "rivale": "Lames"},
+                         "Helix": {"type": "corporation", "chef": "Vera", "rivale": ""}},
+            "reputation": {"Lames": "neutre", "Rats": "neutre", "Helix": "neutre"}, "ici": "D", "journal": [],
+            "lu": 0, "genre": "Cyberpunk", "en_cours": [], "vus": {},
+            "evenements": {"quartier": 999, "ville": 999, "monde": 999},
+            "offres": [], "prochaines_offres": 999
+        }))
+        .unwrap()
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    use super::essais::{imposes, petit};
     use super::*;
-    use crate::provisoire::essais::{imposes, petit};
 
-    fn monde(cadre: &str, genre: &str) -> Dict {
+    fn monde(cadre: &str, genre: &str) -> Monde {
         let mut etat = petit();
         installer(&mut etat, genre, cadre);
         etat
     }
 
-    fn osaka() -> Dict {
+    fn osaka() -> Monde {
         monde("Osaka sous la pluie acide", "Cyberpunk")
     }
 
-    fn tirer_simple(etat: &mut Dict, des: &[u32], sexe: &str) -> Result<String, NomImpossible> {
+    fn tirer_simple(etat: &mut Monde, des: &[u32], sexe: &str) -> Result<String, NomImpossible> {
         tirer(etat, &mut imposes(des), sexe, None, false)
     }
 
-    fn pris(etat: &Dict) -> Vec<String> {
+    fn pris(etat: &Monde) -> Vec<String> {
         lire(etat).unwrap().pris
     }
 
@@ -502,7 +526,7 @@ mod tests {
     #[test]
     fn un_membre_de_gang_porte_un_surnom_une_fois_sur_trois() {
         let mut etat = osaka();
-        let gang = |etat: &mut Dict, des: &[u32], sexe: &str, gang: bool| {
+        let gang = |etat: &mut Monde, des: &[u32], sexe: &str, gang: bool| {
             tirer(etat, &mut imposes(des), sexe, None, gang).unwrap()
         };
         assert_eq!(
@@ -525,7 +549,7 @@ mod tests {
         let mut etat = osaka();
         tirer_simple(&mut etat, &[1, 1, 1], HOMME).unwrap();
         assert_eq!(
-            serde_json::to_string(etat.get("noms").unwrap()).unwrap(),
+            serde_json::to_string(etat.autres.get("noms").unwrap()).unwrap(),
             r#"{"genre":"Cyberpunk","origines":["japonaise","coréenne","chinoise","européenne","arabe","latine"],"pris":["Nour","Rin","Vera","Haruto Sato"],"surnoms":[]}"#
         );
     }
