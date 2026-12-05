@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-evenements-partie"
+description = "Enables the evenements_partie command without any pre-configured scope."
+commands.allow = ["evenements_partie"]
+
+[[permission]]
+identifier = "deny-evenements-partie"
+description = "Denies the evenements_partie command without any pre-configured scope."
+commands.deny = ["evenements_partie"]

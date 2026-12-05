@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-jeter-campagne"
+description = "Enables the jeter_campagne command without any pre-configured scope."
+commands.allow = ["jeter_campagne"]
+
+[[permission]]
+identifier = "deny-jeter-campagne"
+description = "Denies the jeter_campagne command without any pre-configured scope."
+commands.deny = ["jeter_campagne"]
