@@ -7,6 +7,7 @@
 pub mod choix;
 pub mod console;
 pub mod des;
+pub mod equipement;
 pub mod familles;
 pub mod gguf;
 pub mod hasard;
