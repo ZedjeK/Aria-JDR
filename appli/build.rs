@@ -6,8 +6,6 @@
 
 /// Les commandes de l'appli (main.rs, `generate_handler!`).
 const COMMANDES_APPLI: &[&str] = &[
-    "mesurer_disque",
-    "essayer_tache_longue",
     "etat_partie",
     "evenements_partie",
     "repondre_partie",
@@ -25,6 +23,7 @@ const COMMANDES_APPLI: &[&str] = &[
     "nouvelle_campagne",
     "reprendre_campagne",
     "qualifier_mj",
+    "jouer_demo",
     "lister_personnages",
     "supprimer_personnage",
     "lire_reglages_jeu",

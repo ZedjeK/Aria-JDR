@@ -5,12 +5,10 @@
 // Pas de console derrière la fenêtre, sauf en débogage.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod commandes;
 mod commandes_demarrage;
 mod commandes_gestion;
 mod commandes_partie;
 mod commandes_reglages;
-mod disque;
 mod gestion;
 mod options_creation;
 mod partie;
@@ -51,8 +49,6 @@ fn main() {
         Appli::new(
             tauri::generate_context!(),
             tauri::generate_handler![
-                commandes::mesurer_disque,
-                commandes::essayer_tache_longue,
                 commandes_partie::etat_partie,
                 commandes_partie::evenements_partie,
                 commandes_partie::repondre_partie,
@@ -63,6 +59,7 @@ fn main() {
                 commandes_demarrage::nouvelle_campagne,
                 commandes_demarrage::reprendre_campagne,
                 commandes_demarrage::qualifier_mj,
+                commandes_demarrage::jouer_demo,
                 commandes_gestion::etat_mj,
                 commandes_gestion::lister_campagnes,
                 commandes_gestion::jeter_campagne,

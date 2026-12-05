@@ -15,6 +15,7 @@ use aria_moteur::campagne;
 use aria_moteur::choix::OptionChoix;
 use aria_moteur::combat_partie::ReglagesDeCombat;
 use aria_moteur::console::{Console, Interrompu};
+use aria_moteur::demo::{self, ErreurDemo};
 use aria_moteur::jeu::{self, ErreurJeu, NouvelleCampagne};
 use aria_moteur::personnage::{CRANS, DEBUTANT};
 use aria_moteur::personnages;
@@ -285,6 +286,28 @@ pub fn qualifier_mj(etat: State<'_, Etat>, partie: State<'_, Arc<Partie>>) -> Re
         .demarrer("banc", "Qualification du MJ", None, move |console| {
             fin_du_jeu(jeu::qualifier_le_mj(&emplacements, console, gestion::heure_locale()).map(|_| ()))
         })
+        .map_err(|_| DEJA.to_string())
+}
+
+/// La démo de la 0.3, sans MJ : Kaito contre deux gangers dans une ruelle de Néo-Tokyo, avec de vrais dés. Sa
+/// sauvegarde va dans le dossier des données (`demo_kaito.json`).
+#[tauri::command]
+pub fn jouer_demo(etat: State<'_, Etat>, partie: State<'_, Arc<Partie>>) -> Result<(), String> {
+    if partie.active() {
+        return Err(DEJA.to_string());
+    }
+    let donnees = etat.dossier.racine().to_path_buf();
+    partie
+        .demarrer(
+            "demo",
+            "Démo : une ruelle de Néo-Tokyo",
+            None,
+            move |console| match demo::lancer(console, &donnees) {
+                Ok(()) => Fin::Terminee,
+                Err(ErreurDemo::Interrompu(_)) => Fin::Interrompue,
+                Err(erreur) => Fin::Erreur(erreur.to_string()),
+            },
+        )
         .map_err(|_| DEJA.to_string())
 }
 
