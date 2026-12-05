@@ -11,6 +11,7 @@
 //! Ce qui touche à la carte du monde (la cicatrice d'une mission ratée, l'après-mission, les atouts de la finale,
 //! la fin appliquée à la carte, l'épilogue, la mort et la suite) attend le portage du module `monde`.
 
+use std::collections::BTreeSet;
 use std::io;
 use std::sync::OnceLock;
 
@@ -21,7 +22,8 @@ use thiserror::Error;
 
 use crate::campagne::{Campagne, blancs_resserres, ecrire_texte, lire_texte};
 use crate::des::Des;
-use crate::personnage::{AGUERRI, DEBUTANT, VETERAN, cran};
+use crate::monde::{self, Echelle, Monde, Reputation};
+use crate::personnage::{AGUERRI, DEBUTANT, Dict, Personnage, VETERAN, cran};
 use crate::ressources;
 
 // --- Les types de campagne ------------------------------------------------------------------------------
@@ -420,9 +422,7 @@ fn bibliotheque() -> Result<&'static Bibliotheque, TrameImpossible> {
 /// Un élément d'une liste, tiré au dé comme `monde._choisir` du moteur Python (un dé à autant de faces que la
 /// liste a d'éléments). `None` pour une liste vide, sans lancer de dé.
 fn choisir<'a, T>(des: &mut Des, liste: &'a [T]) -> Option<&'a T> {
-    let faces = u32::try_from(liste.len()).ok().filter(|&n| n > 0)?;
-    let tire = usize::try_from(des.lancer(faces)).ok()?;
-    liste.get(tire.checked_sub(1)?)
+    monde::choisir(des, liste)
 }
 
 /// Tire la trame d'une campagne dans son monde : l'antagoniste (une faction de la carte), le visage qui se
@@ -777,6 +777,490 @@ pub fn suite_decidee(t: &Trame) -> bool {
 /// La campagne a-t-elle été arrêtée après sa fin ?
 pub fn arretee(trame: Option<&Trame>) -> bool {
     trame.is_some_and(|t| t.apres.as_deref() == Some(ARRET))
+}
+
+// --- La trame dans le monde --------------------------------------------------------------------------------
+
+/// La trame du monde, si la campagne en a une (`etat["trame"]`).
+pub fn trame_de(etat: &Monde) -> Option<Trame> {
+    etat.autres.get("trame").and_then(|v| Trame::deserialize(v).ok())
+}
+
+/// Range la trame dans le monde.
+pub fn ranger(etat: &mut Monde, t: &Trame) {
+    if let Ok(valeur) = serde_json::to_value(t) {
+        etat.autres.insert("trame".to_string(), valeur);
+    }
+}
+
+/// Tire la trame de la campagne dans son monde et l'y range (`creer(etat, …)` de la 0.3).
+pub fn creer_dans(
+    etat: &mut Monde,
+    des: &mut Des,
+    type_: NomDeType,
+    nom_du_cran: &str,
+    jour: i64,
+) -> Result<Trame, TrameImpossible> {
+    let factions: Vec<String> = etat.factions.keys().cloned().collect();
+    let noms: Vec<&str> = factions.iter().map(String::as_str).collect();
+    let t = creer(&etat.genre, &noms, des, type_, nom_du_cran, jour)?;
+    ranger(etat, &t);
+    Ok(t)
+}
+
+// --- Après une mission ----------------------------------------------------------------------------------
+
+/// Une mission principale ratée laisse une trace, tirée par le code.
+fn cicatrice(etat: &mut Monde, t: &mut Trame, des: &mut Des, perso: &mut Personnage, jour: i64) -> String {
+    let mut nature = monde::choisir(des, &CICATRICES).copied().unwrap_or(CONTACT_PERDU);
+    let mut texte = String::new();
+    if nature == QUARTIER_QUI_BASCULE {
+        let siens: BTreeSet<String> = etat
+            .quartiers
+            .iter()
+            .filter(|(_, q)| q.maitre == t.antagoniste)
+            .map(|(n, _)| n.clone())
+            .collect();
+        let voisins: Vec<String> = siens
+            .iter()
+            .filter_map(|q| etat.quartiers.get(q))
+            .flat_map(|q| q.voisins.iter().cloned())
+            .collect::<BTreeSet<String>>()
+            .difference(&siens)
+            .cloned()
+            .collect();
+        match monde::choisir(des, &voisins).cloned() {
+            None => nature = CONTACT_PERDU,
+            Some(pris) => {
+                let mut ancien = String::new();
+                if let Some(q) = etat.quartiers.get_mut(&pris) {
+                    ancien = std::mem::replace(&mut q.maitre, t.antagoniste.clone());
+                    q.controle = monde::CONTROLE_PRISE;
+                    q.attaque = None;
+                    q.attaquant = None;
+                    q.annoncee = false;
+                }
+                monde::noter(
+                    etat,
+                    jour,
+                    Echelle::Quartier,
+                    &pris,
+                    &format!(
+                        "{pris} change de mains : victoire {} sur {ancien}.",
+                        monde::de(&t.antagoniste)
+                    ),
+                    &[t.antagoniste.clone(), ancien],
+                    "cicatrice",
+                );
+                monde::planifier(etat, des, jour);
+                texte = format!(
+                    "{QUARTIER_QUI_BASCULE} : {pris} passe {}.",
+                    monde::a(&t.antagoniste)
+                );
+            }
+        }
+    }
+    if nature == DETTE {
+        let mut dette = Dict::new();
+        dette.insert("creancier".into(), Value::from(t.antagoniste.clone()));
+        dette.insert("echeance".into(), Value::from(DETTE_DE_CICATRICE / 10));
+        dette.insert("reste".into(), Value::from(DETTE_DE_CICATRICE / 10 * 12));
+        dette.insert("manquees".into(), Value::from(0));
+        perso.dettes.push(dette);
+        texte = format!(
+            "{DETTE} : il doit maintenant {DETTE_DE_CICATRICE} {}, {} par semaine pendant 12 semaines.",
+            monde::a(&t.antagoniste),
+            DETTE_DE_CICATRICE / 10
+        );
+    }
+    if let Some(consigne) = consigne_de_cicatrice(nature) {
+        texte = format!("{nature} : {consigne}");
+    }
+    t.cicatrices.push(Cicatrice {
+        jour,
+        nature: nature.to_string(),
+    });
+    texte
+}
+
+fn vrai(mission: &Dict, cle: &str) -> bool {
+    mission.get(cle).is_some_and(|v| match v {
+        Value::Bool(b) => *b,
+        Value::Null => false,
+        Value::Number(n) => n.as_f64().is_some_and(|x| x != 0.0),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(o) => !o.is_empty(),
+    })
+}
+
+/// Ce qu'une mission terminée change à la trame. Une mission principale : l'XP du type de campagne (la moitié si
+/// elle est ratée), un indice si elle est réussie, une cicatrice sinon, et le passage à l'acte suivant quand l'acte
+/// a eu toutes ses missions. Une mission secondaire qui touche la trame, réussie : un indice. Renvoie ce que le MJ
+/// doit en savoir.
+pub fn apres_mission(
+    etat: &mut Monde,
+    des: &mut Des,
+    mission: &Dict,
+    reussie: bool,
+    jour: i64,
+    perso: &mut Personnage,
+) -> Dict {
+    let mut resultat = Dict::new();
+    let Some(mut t) = trame_de(etat) else {
+        return resultat;
+    };
+    if finie(&t) {
+        return resultat;
+    }
+    if vrai(mission, "principale") {
+        t.principale = None;
+        t.faites += 1;
+        if reussie {
+            t.reussies += 1;
+        } else {
+            t.ratees += 1;
+        }
+        let fiche = t.type_.fiche();
+        let gain = if reussie { fiche.xp } else { fiche.xp.div_euclid(2) };
+        perso.xp += gain;
+        resultat.insert("xp_gagnee".into(), Value::from(gain));
+        if reussie {
+            accorder_un_indice(&mut t);
+        } else {
+            let texte = cicatrice(etat, &mut t, des, perso, jour);
+            resultat.insert("cicatrice".into(), Value::from(texte));
+        }
+        let missions_de_l_acte = element(fiche.actes, t.acte - 1).unwrap_or(i64::MAX);
+        if vrai(mission, "finale") {
+            t.fin = Some(Fin {
+                finale_reussie: reussie,
+                jour,
+                mort: None,
+                nom: None,
+            });
+            resultat.insert(
+                "finale".into(),
+                Value::from(if reussie { "réussie" } else { "ratée" }),
+            );
+            ranger(etat, &t);
+            let faits = finir(etat, des, jour);
+            resultat.insert("fin_de_la_campagne".into(), Value::Object(faits));
+            t = trame_de(etat).unwrap_or(t);
+        } else if t.faites >= missions_de_l_acte {
+            t.acte += 1;
+            t.faites = 0;
+            t.prochaine = jour + i64::from(des.lancer(PAUSE_APRES_UN_TOURNANT));
+            resultat.insert(
+                "tournant".into(),
+                Value::from(format!(
+                    "L'acte se termine : joue son tournant. L'acte {} sur {} commence. {}",
+                    t.acte,
+                    nombre_d_actes(&t),
+                    role_de_l_acte(&t)
+                )),
+            );
+            // La dernière couche attendait le dernier acte.
+            let revelations = ouvrir_les_couches(&mut t);
+            if !revelations.is_empty() {
+                resultat.insert(
+                    "revelation".into(),
+                    serde_json::to_value(&revelations).unwrap_or(Value::Null),
+                );
+            }
+        } else {
+            t.prochaine = jour;
+        }
+    } else if vrai(mission, "touche_la_trame") && reussie {
+        accorder_un_indice(&mut t);
+    }
+    if t.dus != 0 {
+        resultat.insert(
+            "indice_a_decrire".into(),
+            Value::from(
+                "Le joueur a gagné un indice sur le secret : décris-le avec l'outil indice, d'après ce qu'il doit \
+                 encore découvrir.",
+            ),
+        );
+    }
+    ranger(etat, &t);
+    resultat
+}
+
+// --- La fin ---------------------------------------------------------------------------------------------
+
+fn ami_ou_membre(etat: &Monde, faction: &str) -> bool {
+    matches!(
+        monde::reputation(etat, faction),
+        Reputation::Ami | Reputation::Membre
+    )
+}
+
+/// Ce que le joueur a accumulé et qui sert dans la mission finale, trois atouts au plus : un indice en trop (le
+/// bras armé de l'antagoniste perd un cran de menace), une faction amie ou dont il est membre (un allié se bat à
+/// ses côtés), le quartier de la finale tenu par une faction amie (une entrée sûre).
+pub fn atouts(etat: &Monde, lieu: &str) -> Vec<Dict> {
+    let Some(t) = trame_de(etat) else {
+        return Vec::new();
+    };
+    let mut trouves = Vec::new();
+    let atout = |paires: &[(&str, String)]| -> Dict {
+        paires
+            .iter()
+            .map(|(c, v)| ((*c).to_string(), Value::from(v.clone())))
+            .collect()
+    };
+    if indices_en_trop(&t) > 0 {
+        trouves.push(atout(&[
+            ("atout", FAIBLESSE.into()),
+            ("effet", "Ses hommes valent un cran de menace de moins.".into()),
+        ]));
+    }
+    let mut amies: Vec<&String> = etat
+        .factions
+        .keys()
+        .filter(|f| **f != t.antagoniste && ami_ou_membre(etat, f))
+        .collect();
+    amies.sort();
+    if let Some(amie) = amies.first() {
+        trouves.push(atout(&[
+            ("atout", RENFORTS.into()),
+            ("faction", (*amie).clone()),
+            (
+                "effet",
+                format!(
+                    "Un allié {} se bat à ses côtés : il est déjà créé.",
+                    monde::de(amie)
+                ),
+            ),
+        ]));
+    }
+    if let Some(maitre) = etat.quartiers.get(lieu).map(|q| &q.maitre)
+        && !maitre.is_empty()
+        && *maitre != t.antagoniste
+        && ami_ou_membre(etat, maitre)
+    {
+        trouves.push(atout(&[
+            ("atout", ENTREE_SURE.into()),
+            (
+                "effet",
+                "Pas de barrage sur son chemin ; au premier combat de la finale, les ennemis sont surpris \
+                 (debut_combat, surpris)."
+                    .into(),
+            ),
+        ]));
+    }
+    trouves.truncate(ATOUTS_MAX);
+    trouves
+}
+
+/// Ce que la fin change sur la carte : battu, l'antagoniste perd 3 points dans tous ses quartiers (ceux qui tombent
+/// à 0 passent à un voisin hostile) ; vainqueur, il en gagne 2, et le joueur devient recherché chez lui.
+fn fin_sur_la_carte(etat: &mut Monde, t: &Trame, des: &mut Des, jour: i64) -> Vec<String> {
+    let antagoniste = t.antagoniste.clone();
+    let mut changements = Vec::new();
+    let mut siens: Vec<String> = etat
+        .quartiers
+        .iter()
+        .filter(|(_, q)| q.maitre == antagoniste)
+        .map(|(n, _)| n.clone())
+        .collect();
+    siens.sort();
+    let district_ici = etat
+        .quartiers
+        .get(&etat.ici)
+        .map(|q| q.district.clone())
+        .unwrap_or_default();
+    let reussie = t.fin.as_ref().is_some_and(|f| f.finale_reussie);
+    if reussie {
+        for nom in &siens {
+            let tombe = match etat.quartiers.get_mut(nom) {
+                Some(q) => {
+                    q.controle -= PERTE_DE_L_ANTAGONISTE as i32;
+                    q.controle <= 0
+                }
+                None => false,
+            };
+            if !tombe {
+                continue;
+            }
+            let voisins = monde::attaquants(etat, nom);
+            let nouveau = monde::choisir(des, &voisins).cloned();
+            if let Some(q) = etat.quartiers.get_mut(nom) {
+                match nouveau {
+                    Some(maitre) => {
+                        q.maitre = maitre;
+                        q.controle = monde::CONTROLE_PRISE;
+                        q.attaque = None;
+                        q.attaquant = None;
+                        q.annoncee = false;
+                        changements.push(format!("{nom} passe {}", monde::a(&q.maitre)));
+                    }
+                    None => q.controle = 1,
+                }
+            }
+        }
+        monde::planifier(etat, des, jour);
+        monde::noter(
+            etat,
+            jour,
+            Echelle::Ville,
+            &district_ici,
+            &format!("Coup dur pour {antagoniste} : ses positions cèdent dans toute la ville."),
+            std::slice::from_ref(&antagoniste),
+            "fin",
+        );
+    } else {
+        for nom in &siens {
+            if let Some(q) = etat.quartiers.get_mut(nom) {
+                q.controle = monde::CONTROLE_MAX.min(q.controle + GAIN_DE_L_ANTAGONISTE as i32);
+            }
+        }
+        etat.reputation.insert(antagoniste.clone(), Reputation::Recherche);
+        changements.push(format!("{antagoniste} : il y est maintenant recherché"));
+        monde::noter(
+            etat,
+            jour,
+            Echelle::Ville,
+            &district_ici,
+            &format!(
+                "Victoire {} : son emprise se resserre sur toute la ville.",
+                monde::de(&antagoniste)
+            ),
+            std::slice::from_ref(&antagoniste),
+            "fin",
+        );
+    }
+    changements
+}
+
+/// Les faits que le code donne au MJ pour écrire l'épilogue : la fin, le secret entier cette fois, les cicatrices,
+/// la réputation, et qui domine quoi.
+pub fn faits_de_fin(etat: &Monde) -> Dict {
+    let mut faits = Dict::new();
+    let Some(t) = trame_de(etat) else {
+        return faits;
+    };
+    let fin = nom_de_la_fin(&t).unwrap_or_default();
+    let court = nombre_d_actes(&t) == 1;
+    faits.insert("fin".into(), Value::from(fin));
+    faits.insert(
+        "antagoniste".into(),
+        Value::from(format!(
+            "{} ; derrière, {}, qui voulait {}",
+            t.antagoniste, t.visage, t.but
+        )),
+    );
+    faits.insert(
+        "missions_principales".into(),
+        Value::from(format!("{} réussies sur {}", t.reussies, t.reussies + t.ratees)),
+    );
+    faits.insert("secret_entier".into(), Value::from(t.secret.clone()));
+    faits.insert(
+        "cicatrices".into(),
+        Value::from(t.cicatrices.iter().map(|c| c.nature.clone()).collect::<Vec<_>>()),
+    );
+    let reputation: Dict = etat
+        .reputation
+        .iter()
+        .filter(|(_, r)| **r != Reputation::Neutre)
+        .map(|(f, r)| (f.clone(), Value::from(r.valeur())))
+        .collect();
+    faits.insert("reputation".into(), Value::Object(reputation));
+    let districts: Dict = etat
+        .districts
+        .keys()
+        .map(|d| {
+            let qui = monde::domine(etat, d).unwrap_or_else(|| "guerre ouverte".to_string());
+            (d.clone(), Value::from(qui))
+        })
+        .collect();
+    faits.insert("districts".into(), Value::Object(districts));
+    let consigne = if court {
+        "Écris l'épilogue en quelques lignes : ce que ce contrat laisse au personnage.".to_string()
+    } else {
+        format!(
+            "La campagne se termine : {fin}. Écris l'épilogue d'après ces faits, sans en changer aucun : ce que \
+             deviennent son lien, ses contacts et son quartier, et le secret, entier cette fois, même s'il n'avait \
+             pas tout trouvé. Puis rends la main au joueur."
+        )
+    };
+    faits.insert("consigne".into(), Value::from(consigne));
+    faits
+}
+
+/// La mission finale vient d'être jouée : le code fixe la fin, l'applique à la carte, et donne au MJ les faits de
+/// l'épilogue.
+pub fn finir(etat: &mut Monde, des: &mut Des, jour: i64) -> Dict {
+    let Some(mut t) = trame_de(etat) else {
+        return Dict::new();
+    };
+    let changements = fin_sur_la_carte(etat, &t, des, jour);
+    let mut faits = faits_de_fin(etat);
+    if let Some(fin) = t.fin.as_mut() {
+        fin.nom = faits.get("fin").and_then(Value::as_str).map(str::to_string);
+    }
+    ranger(etat, &t);
+    if !changements.is_empty() {
+        faits.insert("carte".into(), Value::from(changements));
+    }
+    faits
+}
+
+/// Le personnage est mort avant la fin de la trame : c'est la cinquième fin. Renvoie les faits de l'épilogue.
+pub fn mourir(etat: &mut Monde, jour: i64) -> Dict {
+    let Some(mut t) = trame_de(etat) else {
+        return Dict::new();
+    };
+    t.fin = Some(Fin {
+        finale_reussie: false,
+        jour,
+        mort: Some(true),
+        nom: Some(MORT.to_string()),
+    });
+    ranger(etat, &t);
+    faits_de_fin(etat)
+}
+
+/// Après la fin : arrêter, ou continuer dans le même monde. Une nouvelle trame commence alors 1d20 + 10 jours plus
+/// tard, avec un autre antagoniste, pris parmi les factions qui tiennent encore un quartier.
+pub fn decider_la_suite(
+    etat: &mut Monde,
+    des: &mut Des,
+    jour: i64,
+    continuer: bool,
+) -> Result<&'static str, TrameImpossible> {
+    let Some(mut t) = trame_de(etat) else {
+        return Err(TrameImpossible("Cette campagne n'a pas de trame.".into()));
+    };
+    if !continuer {
+        t.apres = Some(ARRET.to_string());
+        ranger(etat, &t);
+        return Ok(ARRET);
+    }
+    let maitres: BTreeSet<String> = etat.quartiers.values().map(|q| q.maitre.clone()).collect();
+    let mut debout: Vec<String> = maitres.iter().filter(|m| **m != t.antagoniste).cloned().collect();
+    if debout.is_empty() {
+        // Il a tout pris : c'est encore lui.
+        debout = maitres.into_iter().collect();
+    }
+    t.apres = Some(SUITE.to_string());
+    let passee = serde_json::to_value(&t).unwrap_or(Value::Null);
+    match etat.autres.get_mut("trames_passees") {
+        Some(Value::Array(liste)) => liste.push(passee),
+        _ => {
+            etat.autres
+                .insert("trames_passees".into(), Value::Array(vec![passee]));
+        }
+    }
+    let mut nouvelle = creer_dans(etat, des, t.type_, &t.cran, jour)?;
+    if let Some(antagoniste) = monde::choisir(des, &debout) {
+        nouvelle.antagoniste = antagoniste.clone();
+    }
+    let (faces, plus) = PAUSE_ENTRE_DEUX_ARCS;
+    nouvelle.prochaine = jour + i64::from(des.lancer(faces)) + plus;
+    ranger(etat, &nouvelle);
+    Ok(SUITE)
 }
 
 #[cfg(test)]
@@ -1193,5 +1677,35 @@ mod tests {
                 .unwrap()
                 .contains("noter_pnj")
         );
+    }
+
+    #[test]
+    fn une_campagne_courte_se_joue_jusqu_a_sa_suite_comme_en_python() {
+        // Référence : pythonria, Des(11), monde Cyberpunk, campagne courte (voir moteur	ests\donnees	rame).
+        let attendu: Value =
+            serde_json::from_str(include_str!("../tests/donnees/trame/fin-courte-11.json")).unwrap();
+        let mut des = Des::avec_graine(11);
+        let mut etat = monde::creer(&mut des, "Cyberpunk", None).unwrap();
+        creer_dans(&mut etat, &mut des, NomDeType::Courte, DEBUTANT, 1).unwrap();
+        let mut perso = crate::personnage::creer_personnage(&crate::progression::tests::netrunner()).unwrap();
+        let principale: Dict = serde_json::from_str(r#"{"principale": true}"#).unwrap();
+        let finale: Dict = serde_json::from_str(r#"{"principale": true, "finale": true}"#).unwrap();
+        let r1 = apres_mission(&mut etat, &mut des, &principale, false, 3, &mut perso);
+        let r2 = apres_mission(&mut etat, &mut des, &principale, true, 5, &mut perso);
+        let r3 = apres_mission(&mut etat, &mut des, &finale, true, 9, &mut perso);
+        let suite = decider_la_suite(&mut etat, &mut des, 10, true).unwrap();
+        let ici = etat.ici.clone();
+        let obtenu = serde_json::json!({
+            "etat": etat.vers_json(), "r": [r1, r2, r3], "suite": suite, "xp": perso.xp,
+            "dettes": perso.dettes, "atouts": atouts(&etat, &ici), "suivant": des.d100(),
+        });
+        assert_eq!(obtenu["r"], attendu["r"]);
+        assert_eq!(obtenu["etat"]["trame"], attendu["etat"]["trame"]);
+        assert_eq!(
+            obtenu["etat"]["trames_passees"],
+            attendu["etat"]["trames_passees"]
+        );
+        assert_eq!(obtenu["etat"]["quartiers"], attendu["etat"]["quartiers"]);
+        assert_eq!(obtenu, attendu);
     }
 }
