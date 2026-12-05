@@ -16,6 +16,7 @@ pub mod implants;
 pub mod llm;
 pub mod materiel;
 pub mod memoire;
+pub mod monde;
 pub mod optimiseur;
 pub mod personnage;
 pub mod progression;
