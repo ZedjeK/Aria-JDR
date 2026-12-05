@@ -5,6 +5,7 @@
 //! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.
 
 pub mod amorce;
+pub mod banc_generateur;
 pub mod bibliotheque;
 pub mod campagne;
 pub mod carte;
@@ -19,6 +20,7 @@ pub mod compte_rendu;
 pub mod console;
 pub mod creation;
 pub mod creation_texte;
+pub mod demo;
 pub mod deplacements;
 pub mod des;
 pub mod economie;
@@ -39,6 +41,7 @@ pub mod materiel;
 pub mod memoire;
 pub mod meteo;
 pub mod missions;
+pub mod mj;
 pub mod monde;
 pub mod noms;
 pub mod optimiseur;
@@ -54,6 +57,7 @@ pub mod resolution;
 pub mod ressources;
 pub mod sante_mentale;
 pub mod sauvegarde;
+pub mod simulateur_combat;
 pub mod soins;
 pub mod temps;
 pub mod trame;

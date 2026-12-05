@@ -855,6 +855,20 @@ mod tests {
         assert!(relue.fils[FIL_SECRET].texte.contains("corpo qui a rendu"));
     }
 
+    #[test]
+    fn la_fiche_du_mj_dit_le_sexe_et_l_allure() {
+        use crate::mj::presenter;
+        let neo_tokyo = cyberpunk();
+        let mut yuki = yuki(&neo_tokyo);
+        assert!(presenter(&yuki).contains("Yuki Sato, femme, Netrunner."));
+        assert!(presenter(&yuki).contains("Allure : Cheveux argentés"));
+        yuki.sexe = String::new();
+        yuki.allure = String::new();
+        assert!(
+            presenter(&yuki).starts_with("Yuki Sato, Netrunner.") && !presenter(&yuki).contains("Allure")
+        );
+    }
+
     // --- test_trame.py : l'ouverture va dans la demande d'amorce ---
 
     #[test]
