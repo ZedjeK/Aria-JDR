@@ -34,6 +34,10 @@ jobs:
             build-mode: none
           - language: javascript-typescript
             build-mode: none
+          # Le moteur Python de la 0.3 (python\), gardé jusqu'à la fin du portage : à retirer avec lui, en
+          # supprimant aussi son analyse de code scanning, que la règle CodeQL du ruleset attend sur main.
+          - language: python
+            build-mode: none
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
