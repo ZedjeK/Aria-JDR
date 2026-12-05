@@ -1,0 +1,1080 @@
+{
+ "solo": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Solo",
+   "caracteristiques": {
+    "force": 60,
+    "constitution": 40,
+    "dexterite": 65,
+    "intelligence": 55,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 75,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 5,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 37,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Yeux cybernétiques",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "chargeurs de rechange",
+    "lunettes de vision nocturne"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 2000,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Pistolet lourd",
+      "famille": "arme",
+      "pret": true,
+      "charge": 8
+     },
+     {
+      "nom": "Gilet balistique",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "chargeurs de rechange",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "lunettes de vision nocturne",
+      "famille": "objet",
+      "pret": false
+     }
+    ],
+    "vrac": {
+     "munitions de Pistolet lourd": 20
+    },
+    "chargeurs": [
+     {
+      "arme": "Pistolet lourd",
+      "cartouches": 8,
+      "capacite": 8,
+      "pret": true,
+      "rapide": false
+     }
+    ]
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": "Pistolet lourd",
+  "armure": "Gilet balistique"
+ },
+ "solo_force80": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Solo",
+   "caracteristiques": {
+    "force": 80,
+    "constitution": 40,
+    "dexterite": 65,
+    "intelligence": 55,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 75,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 5,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 37,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Yeux cybernétiques",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "chargeurs de rechange",
+    "lunettes de vision nocturne"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 2000,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Pistolet lourd",
+      "famille": "arme",
+      "pret": true,
+      "charge": 8
+     },
+     {
+      "nom": "Gilet balistique",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "chargeurs de rechange",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "lunettes de vision nocturne",
+      "famille": "objet",
+      "pret": false
+     }
+    ],
+    "vrac": {
+     "munitions de Pistolet lourd": 20
+    },
+    "chargeurs": [
+     {
+      "arme": "Pistolet lourd",
+      "cartouches": 8,
+      "capacite": 8,
+      "pret": true,
+      "rapide": false
+     }
+    ]
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": "Pistolet lourd",
+  "armure": "Gilet balistique"
+ },
+ "solo_adistance40": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Solo",
+   "caracteristiques": {
+    "force": 60,
+    "constitution": 40,
+    "dexterite": 65,
+    "intelligence": 55,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 40,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 5,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 37,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Yeux cybernétiques",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "chargeurs de rechange",
+    "lunettes de vision nocturne"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 2000,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Pistolet lourd",
+      "famille": "arme",
+      "pret": true,
+      "charge": 8
+     },
+     {
+      "nom": "Gilet balistique",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "chargeurs de rechange",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "lunettes de vision nocturne",
+      "famille": "objet",
+      "pret": false
+     }
+    ],
+    "vrac": {
+     "munitions de Pistolet lourd": 20
+    },
+    "chargeurs": [
+     {
+      "arme": "Pistolet lourd",
+      "cartouches": 8,
+      "capacite": 8,
+      "pret": true,
+      "rapide": false
+     }
+    ]
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": "Pistolet lourd",
+  "armure": "Gilet balistique"
+ },
+ "solo_adistance80": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Solo",
+   "caracteristiques": {
+    "force": 60,
+    "constitution": 40,
+    "dexterite": 65,
+    "intelligence": 55,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 80,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 5,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 37,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Yeux cybernétiques",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "chargeurs de rechange",
+    "lunettes de vision nocturne"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 2000,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Pistolet lourd",
+      "famille": "arme",
+      "pret": true,
+      "charge": 8
+     },
+     {
+      "nom": "Gilet balistique",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "chargeurs de rechange",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "lunettes de vision nocturne",
+      "famille": "objet",
+      "pret": false
+     }
+    ],
+    "vrac": {
+     "munitions de Pistolet lourd": 20
+    },
+    "chargeurs": [
+     {
+      "arme": "Pistolet lourd",
+      "cartouches": 8,
+      "capacite": 8,
+      "pret": true,
+      "rapide": false
+     }
+    ]
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": "Pistolet lourd",
+  "armure": "Gilet balistique"
+ },
+ "pompe60": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Solo",
+   "caracteristiques": {
+    "force": 60,
+    "constitution": 40,
+    "dexterite": 65,
+    "intelligence": 55,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 60,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 5,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 37,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Yeux cybernétiques",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "chargeurs de rechange",
+    "lunettes de vision nocturne"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 2000,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Fusil à pompe",
+      "famille": "arme",
+      "pret": true,
+      "charge": 6
+     },
+     {
+      "nom": "Gilet balistique",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "chargeurs de rechange",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "lunettes de vision nocturne",
+      "famille": "objet",
+      "pret": false
+     }
+    ],
+    "vrac": {
+     "munitions de Fusil à pompe": 20
+    },
+    "chargeurs": []
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": "Fusil à pompe",
+  "armure": "Gilet balistique"
+ },
+ "ganger": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Ganger",
+   "caracteristiques": {
+    "force": 60,
+    "constitution": 40,
+    "dexterite": 75,
+    "intelligence": 45,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 75,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 42,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 5,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Suite cyberaudio",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "les couleurs du gang",
+    "téléphone jetable"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 500,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Pistolet léger",
+      "famille": "arme",
+      "pret": true,
+      "charge": 12
+     },
+     {
+      "nom": "Veste renforcée",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "les couleurs du gang",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "téléphone jetable",
+      "famille": "objet",
+      "pret": false
+     }
+    ],
+    "vrac": {
+     "munitions de Pistolet léger": 20
+    },
+    "chargeurs": [
+     {
+      "arme": "Pistolet léger",
+      "cartouches": 12,
+      "capacite": 12,
+      "pret": true,
+      "rapide": false
+     }
+    ]
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": "Pistolet léger",
+  "armure": "Veste renforcée"
+ },
+ "economie_solo": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Solo",
+   "caracteristiques": {
+    "force": 55,
+    "constitution": 40,
+    "dexterite": 65,
+    "intelligence": 55,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 75,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 5,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 37,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Yeux cybernétiques",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "chargeurs de rechange",
+    "lunettes de vision nocturne"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 2000,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Pistolet lourd",
+      "famille": "arme",
+      "pret": true,
+      "charge": 8
+     },
+     {
+      "nom": "Gilet balistique",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "chargeurs de rechange",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "lunettes de vision nocturne",
+      "famille": "objet",
+      "pret": false
+     }
+    ],
+    "vrac": {
+     "munitions de Pistolet lourd": 20
+    },
+    "chargeurs": [
+     {
+      "arme": "Pistolet lourd",
+      "cartouches": 8,
+      "capacite": 8,
+      "pret": true,
+      "rapide": false
+     }
+    ]
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": null,
+  "armure": null
+ },
+ "economie_ganger": {
+  "personnage": {
+   "nom": "Yuki",
+   "parcours": "Ganger",
+   "caracteristiques": {
+    "force": 55,
+    "constitution": 40,
+    "dexterite": 75,
+    "intelligence": 45,
+    "volonte": 40,
+    "presence": 45
+   },
+   "competences": {
+    "Athlétisme": 75,
+    "Discrétion": 20,
+    "Esquive": 75,
+    "Corps à corps": 75,
+    "Armes à distance": 75,
+    "Perception": 75,
+    "Perspicacité": 10,
+    "Survie": 10,
+    "Investigation": 10,
+    "Persuasion": 10,
+    "Intimidation": 75,
+    "Tromperie": 5,
+    "Escamotage": 42,
+    "Arts": 5,
+    "Commandement": 5,
+    "Érudition": 10,
+    "Sciences": 5,
+    "Médecine": 5,
+    "Occultisme": 5,
+    "Artisanat": 5,
+    "Technologie": 5,
+    "Sécurité": 5,
+    "Pilotage": 75,
+    "Cybernétique": 5,
+    "Réseau": 5
+   },
+   "motivation": "m",
+   "lien": "l",
+   "defaut": "d",
+   "magie_active": false,
+   "bonus_pv": 15,
+   "pv": 24,
+   "sm": 38,
+   "pm": 0,
+   "etat": "actif",
+   "blessure_grave": false,
+   "points_destin": 2,
+   "domaines": [],
+   "implants": [
+    {
+     "nom": "Suite cyberaudio",
+     "qualite": "d'origine",
+     "sm": 2
+    }
+   ],
+   "objets": [
+    "les couleurs du gang",
+    "téléphone jetable"
+   ],
+   "allure": "",
+   "sexe": "",
+   "cran": "débutant",
+   "argent": 500,
+   "niveau_de_vie": "modeste",
+   "semaine_payee": true,
+   "echeance": 8,
+   "inventaire": {
+    "objets": [
+     {
+      "nom": "Machette",
+      "famille": "arme",
+      "pret": true,
+      "charge": 0
+     },
+     {
+      "nom": "Veste renforcée",
+      "famille": "armure",
+      "pret": false,
+      "portee": true
+     },
+     {
+      "nom": "les couleurs du gang",
+      "famille": "objet",
+      "pret": true
+     },
+     {
+      "nom": "téléphone jetable",
+      "famille": "objet",
+      "pret": true
+     }
+    ],
+    "vrac": {},
+    "chargeurs": []
+   },
+   "commandes": [],
+   "derniere_detente": 0,
+   "missions": {},
+   "dettes": [],
+   "lien_a_charge": false,
+   "charge_payee": true,
+   "blessure_grave_soignee": false,
+   "nuits_depuis_soin": 0,
+   "dernier_repos": null,
+   "dernier_soin_recu": null,
+   "soigneurs_en_echec": [],
+   "moment_echecs_soin": null,
+   "dernier_soin_magique": null,
+   "lanceurs_en_echec": [],
+   "moment_echecs_magie": null,
+   "folie": false,
+   "troubles": [],
+   "chocs_vecus": {},
+   "jour_sm": null,
+   "sm_debut_jour": 0,
+   "perte_sm_jour": 0,
+   "trouble_aujourd_hui": false,
+   "derniere_therapie": null,
+   "derniere_discussion": null,
+   "competences_cochees": [],
+   "xp": 0
+  },
+  "arme": null,
+  "armure": null
+ }
+}

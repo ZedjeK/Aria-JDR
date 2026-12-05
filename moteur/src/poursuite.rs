@@ -788,13 +788,14 @@ impl Poursuite {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::combat::FichePnj;
     use crate::equipement::Qualite;
     use crate::personnage::{CompetenceInconnue, Personnage, creer_personnage};
     use crate::progression::tests::netrunner;
     use crate::vehicules::Vehicule;
-    use crate::vehicules::tests::{PnjDeTest, cheval, kit_nitro, moto, pilote, pneus, pnj, voiture};
+    use crate::vehicules::tests::{cheval, kit_nitro, moto, pilote, pneus, pnj, voiture};
 
-    type Bord = IndexMap<String, (PnjDeTest, Option<Engin>)>;
+    type Bord = IndexMap<String, (FichePnj, Option<Engin>)>;
 
     /// `poursuite()` des tests Python : deux pilotes (Pilotage 50), le fuyard et un flic.
     fn poursuite_entre(
@@ -1111,7 +1112,7 @@ mod tests {
     fn un_accident_de_poursuite_blesse_par_la_fonction_donnee() {
         let (mut p, mut bord) = poursuite();
         let mut blesses = Vec::new();
-        let mut blesser = |_: &mut Des, victime: &mut PnjDeTest, degats: i32| {
+        let mut blesser = |_: &mut Des, victime: &mut FichePnj, degats: i32| {
             blesses.push((victime.nom.clone(), degats));
             victime.pv -= 2 * degats;
             "grave"
@@ -1131,7 +1132,7 @@ mod tests {
     #[derive(Debug, Clone)]
     enum Qui {
         Kaito(Box<Personnage>),
-        Pnj(PnjDeTest),
+        Pnj(Box<FichePnj>),
     }
 
     impl Soigneur for Qui {
@@ -1145,7 +1146,7 @@ mod tests {
         fn valeur(&self, competence: &str) -> Result<i32, CompetenceInconnue> {
             match self {
                 Qui::Kaito(k) => Personnage::valeur(k, competence),
-                Qui::Pnj(p) => p.valeur(competence),
+                Qui::Pnj(p) => Soigneur::valeur(p.as_ref(), competence),
             }
         }
 
@@ -1189,7 +1190,7 @@ mod tests {
     }
 
     fn un_pnj(nom: &str, competence: &str, valeur: i32) -> Qui {
-        Qui::Pnj(pnj(nom, &[(competence, valeur)]))
+        Qui::Pnj(Box::new(pnj(nom, &[(competence, valeur)])))
     }
 
     fn premiere_voisine(p: &Poursuite) -> Option<String> {

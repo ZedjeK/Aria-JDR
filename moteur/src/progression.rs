@@ -383,6 +383,41 @@ pub(crate) mod tests {
     // --- Le moteur coche tout seul --------------------------------------------------------------------
 
     #[test]
+    fn le_combat_coche_les_competences_reussies() {
+        use crate::combat::{Combat, Combattant, Defense, FichePnj, OptionsAttaque, OptionsCombat, partager};
+        use crate::equipement::{ARMES_A_DISTANCE, Arme, CORPS_A_CORPS, Munitions, Portee, Recharge};
+
+        let fiche = partager(kaito(0));
+        let pistolet = Arme {
+            munitions: Some(Munitions::nouvelles(8, Recharge::Mineure)),
+            ..Arme::nouvelle("Pistolet", ARMES_A_DISTANCE, "1d10", Portee::Courte)
+        };
+        let k = Combattant::nouveau(fiche.clone(), "joueur", Some(pistolet), None);
+        let ganger = FichePnj {
+            dexterite: 55,
+            ..FichePnj::nouvelle("Ganger", 45, 10)
+        };
+        let couteau = Arme::nouvelle("Couteau", CORPS_A_CORPS, "1d4", Portee::Contact);
+        let g = Combattant::nouveau(ganger, "ennemis", Some(couteau), None);
+        let mut c = Combat::nouveau(
+            Des::truques(&[30, 6, 10, 30, 40]),
+            vec![k, g],
+            OptionsCombat::default(),
+        );
+        // tir réussi (30), 6 dégâts, le ganger réussit sa Constitution (10)
+        c.attaquer(0, 1, OptionsAttaque::default()).unwrap();
+        let esquive = OptionsAttaque {
+            defense: Some(Defense::Esquive),
+            ..OptionsAttaque::default()
+        };
+        c.attaquer(1, 0, esquive).unwrap(); // esquive réussie à égalité
+        assert_eq!(
+            fiche.borrow().competences_cochees,
+            ["Armes à distance".to_string(), "Esquive".to_string()].into()
+        );
+    }
+
+    #[test]
     fn le_soin_coche_la_medecine_du_soigneur() {
         use crate::soins::soigner;
         use crate::temps::{Moment, Periode};

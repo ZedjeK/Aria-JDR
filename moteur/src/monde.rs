@@ -1565,7 +1565,10 @@ fn repr_texte(texte: &str) -> String {
     sortie
 }
 
-fn melee_du_joueur<'a>(
+/// La part du joueur dans la mêlée annoncée de ce quartier, créée à son premier choix de camp ; refusée si aucune
+/// mêlée n'y est annoncée, ou s'il a déjà choisi l'autre camp (`_melee_du_joueur`, que l'outil melee appelle avant
+/// tout test).
+pub fn melee_du_joueur<'a>(
     etat: &'a mut Monde,
     quartier: &str,
     camp: &str,

@@ -1,0 +1,1675 @@
+{
+ "nom": "tourne-en-rond",
+ "scene": "",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  [
+   [
+    "etat",
+    {}
+   ]
+  ],
+  "Bon, je raconte."
+ ],
+ "actions": [
+  [
+   "tour",
+   "Je regarde autour."
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je regarde autour."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": null,
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "Bon, je raconte.",
+   "interrompu": true,
+   "jetons": 45,
+   "appels": [
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "Je regarde autour."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": "Bon, je raconte."
+  }
+ ],
+ "fil": []
+}

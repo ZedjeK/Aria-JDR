@@ -1,0 +1,171 @@
+{
+ "nom": "un-tour-avec-un-jet",
+ "scene": "",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale"
+    }
+   ]
+  ],
+  "La serrure cède."
+ ],
+ "actions": [
+  [
+   "tour",
+   "Je pirate la porte."
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 75, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "La serrure cède.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "test_competence",
+     "arguments": {
+      "competence": "Piratage",
+      "difficulte": "normale"
+     },
+     "resultat": {
+      "competence": "Piratage",
+      "jet": 18,
+      "valeur": 75,
+      "degre": "réussite majeure",
+      "reussi": true,
+      "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "Je pirate la porte."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "test_competence",
+      "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 75, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "La serrure cède."
+  }
+ ],
+ "fil": []
+}

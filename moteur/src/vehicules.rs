@@ -7,9 +7,10 @@
 //! Le JSON est celui de la 0.3 : [`vehicule_vers_json`] et [`vehicule_depuis_json`] pour un modèle (univers,
 //! bibliothèque), [`Engin::vers_json`] et [`Engin::depuis_json`] pour le véhicule du personnage dans la sauvegarde.
 //!
-//! Celui qui conduit, répare ou subit un accident est un [`Pilote`] : un personnage, et plus tard un combattant
-//! (avec son armure) quand le combat sera porté. Les dégâts d'un accident passent par une fonction `blesser` donnée
-//! par l'appelant (la blessure grave et l'agonie du combat) ; sans elle, ils sont seulement retirés des PV.
+//! Celui qui conduit, répare ou subit un accident est un [`Pilote`] : un personnage, une fiche de PNJ, ou un
+//! combattant (avec son armure, [`crate::combat::Combattant`]). Les dégâts d'un accident passent par une fonction
+//! `blesser` donnée par l'appelant (la blessure grave et l'agonie du combat) ; sans elle, ils sont seulement retirés
+//! des PV.
 
 use std::collections::BTreeSet;
 
@@ -1124,63 +1125,25 @@ pub fn vehicule_vers_json(v: &Vehicule) -> Value {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use crate::equipement::{ARMES_A_DISTANCE, CORPS_A_CORPS, Munitions, Portee, Propriete, Recharge};
-    use crate::personnage::{CompetenceInconnue, creer_personnage};
+    use crate::combat::{Combattant, FichePnj};
+    use crate::equipement::{
+        ARMES_A_DISTANCE, Armure, CORPS_A_CORPS, Munitions, Portee, Propriete, Recharge,
+    };
+    use crate::personnage::creer_personnage;
     use crate::progression::tests::netrunner;
     use crate::temps::Periode;
 
-    /// La fiche simplifiée d'un PNJ dans un combattant, telle que les tests Python la construisent
-    /// (`Combattant(FichePnj(nom, combat=45, pv_max_base=10, competences=…), "pnj")`) : une compétence absente vaut
-    /// `combat` pour le combat, 25 sinon ; un PNJ ne coche rien ; son armure le protège.
-    #[derive(Debug, Clone)]
-    pub(crate) struct PnjDeTest {
-        pub nom: String,
-        pub combat: i32,
-        pub competences: IndexMap<String, i32>,
-        pub pv: i32,
-        pub protection: i32,
-    }
-
-    impl Soigneur for PnjDeTest {
-        fn nom(&self) -> &str {
-            &self.nom
-        }
-
-        fn valeur(&self, competence: &str) -> Result<i32, CompetenceInconnue> {
-            // La Perception (25) et toute autre compétence valent 25, comme `competence_defaut`.
-            Ok(self.competences.get(competence).copied().unwrap_or(
-                if [CORPS_A_CORPS, ARMES_A_DISTANCE, "Esquive"].contains(&competence) {
-                    self.combat
-                } else {
-                    25
-                },
-            ))
-        }
-    }
-
-    impl Pilote for PnjDeTest {
-        fn protection(&self) -> i32 {
-            self.protection
-        }
-
-        fn perdre_pv(&mut self, degats: i32) {
-            self.pv = 0.max(self.pv - degats);
-        }
-    }
-
-    /// Un PNJ avec ces compétences, combat 45, 10 PV.
-    pub(crate) fn pnj(nom: &str, competences: &[(&str, i32)]) -> PnjDeTest {
-        PnjDeTest {
-            nom: nom.to_string(),
-            combat: 45,
+    /// Un PNJ avec ces compétences, combat 45, 10 PV (`FichePnj(nom, combat=45, pv_max_base=10, competences=…)`
+    /// des tests Python) : une compétence absente vaut `combat` pour le combat, 25 sinon ; un PNJ ne coche rien.
+    pub(crate) fn pnj(nom: &str, competences: &[(&str, i32)]) -> FichePnj {
+        FichePnj {
             competences: competences.iter().map(|(c, v)| (c.to_string(), *v)).collect(),
-            pv: 10,
-            protection: 0,
+            ..FichePnj::nouvelle(nom, 45, 10)
         }
     }
 
     /// `pilote()` des tests Python : Pilotage 50.
-    pub(crate) fn pilote(nom: &str) -> PnjDeTest {
+    pub(crate) fn pilote(nom: &str) -> FichePnj {
         pnj(nom, &[("Pilotage", 50)])
     }
 
@@ -1429,11 +1392,12 @@ pub(crate) mod tests {
     #[test]
     fn accident_d_une_moto() {
         let mut e = Engin::nouveau(moto());
-        // Le blouson (protection 1) que le test Python lui fait porter.
-        let mut occupant = PnjDeTest {
-            protection: 1,
-            ..pilote("Pilote")
+        // Le combattant du test Python, avec son blouson (protection 1).
+        let blouson = Armure {
+            malus: [("Discrétion".to_string(), -5)].into_iter().collect(),
+            ..Armure::nouvelle("Blouson", 1)
         };
+        let mut occupant = Combattant::nouveau(pilote("Pilote"), "pnj", None, Some(blouson));
         // Très rapide : 4d6 de structure (4), 3d6 aux occupants, +1d6 sur un véhicule léger (4), moins l'armure.
         let mut des = Des::truques(&[1, 1, 1, 1, 1, 1, 1, 1]);
         let r = accident::<_, ()>(&mut des, &mut e, &mut [&mut occupant], None);
@@ -1442,7 +1406,7 @@ pub(crate) mod tests {
             ("très rapide", 4, 11)
         );
         assert_eq!(r.occupants[0].degats, 3);
-        assert_eq!(occupant.pv, 7);
+        assert_eq!(occupant.fiche.pv(), 7);
     }
 
     #[test]
@@ -1452,7 +1416,7 @@ pub(crate) mod tests {
         // Rapide : 3d6 à la structure (6), 2d6 à chaque occupant (2, puis 4) ; `blesser` lance un dé de plus.
         let mut des = Des::truques(&[2, 2, 2, 1, 1, 5, 2, 2, 3]);
         let mut vus = Vec::new();
-        let mut blesser = |des: &mut Des, victime: &mut PnjDeTest, degats: i32| {
+        let mut blesser = |des: &mut Des, victime: &mut FichePnj, degats: i32| {
             vus.push(victime.nom.clone());
             victime.pv -= degats;
             des.lancer(6)

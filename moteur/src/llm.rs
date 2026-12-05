@@ -232,6 +232,88 @@ impl Drop for Serveur {
     }
 }
 
+/// Ce qui répond au MJ : le serveur llama, ou un serveur scripté dans les tests (`discuter` de la 0.3).
+pub trait Discuter {
+    /// Envoie la conversation ; rend la réponse complète, au format OpenAI. `delai` : en secondes.
+    fn discuter(&self, messages: &[Value], options: &Options<'_>, delai: u64) -> Result<Value, ErreurLLM>;
+}
+
+impl Discuter for Serveur {
+    fn discuter(&self, messages: &[Value], options: &Options<'_>, delai: u64) -> Result<Value, ErreurLLM> {
+        Serveur::discuter(self, messages, options, delai)
+    }
+}
+
+/// Une réplique d'un serveur scripté : une narration, ou des appels d'outils (nom, arguments).
+#[derive(Debug, Clone, PartialEq)]
+pub enum Replique {
+    Texte(String),
+    Appels(Vec<(String, Value)>),
+}
+
+/// Une requête reçue par un serveur scripté : les messages, et les outils s'il y en avait.
+pub type Requete = (Vec<Value>, Option<Vec<Value>>);
+
+/// Un serveur qui répond les répliques de son script, dans l'ordre (`ServeurScripte` des tests de la 0.3), puis
+/// « Que fais-tu ? ». Il garde ce qu'il a reçu : (messages, outils) de chaque requête, et son budget de réflexion.
+/// Les jetons du prompt qu'il annonce peuvent changer en cours de partie (la table les lit pour oublier les vieux
+/// échanges), et son script être remplacé.
+#[derive(Debug, Default)]
+pub struct ServeurScripte {
+    script: std::cell::RefCell<std::collections::VecDeque<Replique>>,
+    pub recus: std::cell::RefCell<Vec<Requete>>,
+    pub budgets: std::cell::RefCell<Vec<Option<u32>>>,
+    pub prompt_tokens: std::cell::Cell<u64>,
+}
+
+impl ServeurScripte {
+    pub fn new(script: Vec<Replique>) -> Self {
+        Self {
+            script: std::cell::RefCell::new(script.into()),
+            recus: std::cell::RefCell::new(Vec::new()),
+            budgets: std::cell::RefCell::new(Vec::new()),
+            prompt_tokens: std::cell::Cell::new(1000),
+        }
+    }
+
+    /// Remplace ce qui reste du script (`serveur.script = [...]` des tests de la 0.3).
+    pub fn rejouer(&self, script: Vec<Replique>) {
+        *self.script.borrow_mut() = script.into();
+    }
+}
+
+impl Discuter for ServeurScripte {
+    fn discuter(&self, messages: &[Value], options: &Options<'_>, _delai: u64) -> Result<Value, ErreurLLM> {
+        self.recus
+            .borrow_mut()
+            .push((messages.to_vec(), options.outils.map(<[Value]>::to_vec)));
+        self.budgets.borrow_mut().push(options.budget);
+        let suivante = self
+            .script
+            .borrow_mut()
+            .pop_front()
+            .unwrap_or_else(|| Replique::Texte("Que fais-tu ?".to_string()));
+        let message = match suivante {
+            Replique::Texte(texte) => {
+                json!({"role": "assistant", "content": texte, "reasoning_content": "hmm"})
+            }
+            Replique::Appels(appels) => {
+                let appels: Vec<Value> = appels
+                    .into_iter()
+                    .enumerate()
+                    .map(|(i, (nom, arguments))| {
+                        json!({"id": i.to_string(), "type": "function",
+                               "function": {"name": nom, "arguments": arguments.to_string()}})
+                    })
+                    .collect();
+                json!({"role": "assistant", "content": null, "tool_calls": appels})
+            }
+        };
+        Ok(json!({"choices": [{"message": message}],
+                  "usage": {"completion_tokens": 5, "prompt_tokens": self.prompt_tokens.get()}}))
+    }
+}
+
 /// Essai réel : le premier palier qui démarre et laisse assez de VRAM libre ; `None` si aucun.
 pub fn demarrer_au_mieux(
     modele: &Modele,
@@ -260,6 +342,26 @@ mod tests {
 
     fn messages() -> Vec<Value> {
         vec![json!({"role": "user", "content": "Bonjour"})]
+    }
+
+    #[test]
+    fn le_serveur_scripte_rejoue_son_script() {
+        let s = ServeurScripte::new(vec![
+            Replique::Appels(vec![(
+                "test_competence".into(),
+                json!({"competence": "Piratage"}),
+            )]),
+            Replique::Texte("La serrure cède.".into()),
+        ]);
+        let r = s.discuter(&messages(), &Options::default(), 1).unwrap();
+        let appel = &r["choices"][0]["message"]["tool_calls"][0]["function"];
+        assert_eq!(appel["name"], "test_competence");
+        assert_eq!(appel["arguments"], r#"{"competence":"Piratage"}"#);
+        let r = s.discuter(&messages(), &Options::default(), 1).unwrap();
+        assert_eq!(r["choices"][0]["message"]["content"], "La serrure cède.");
+        let r = s.discuter(&messages(), &Options::default(), 1).unwrap();
+        assert_eq!(r["choices"][0]["message"]["content"], "Que fais-tu ?");
+        assert_eq!(s.recus.borrow().len(), 3);
     }
 
     #[test]
