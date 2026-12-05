@@ -1,0 +1,856 @@
+{
+ "nom": "osaka",
+ "parties": [
+  {
+   "script": [
+    [
+     [
+      "retirer",
+      {
+       "retirer": []
+      }
+     ]
+    ],
+    [
+     [
+      "retirer",
+      {
+       "retirer": []
+      }
+     ]
+    ],
+    [
+     [
+      "retirer",
+      {
+       "retirer": []
+      }
+     ]
+    ],
+    [
+     [
+      "renommer",
+      {
+       "renommages": []
+      }
+     ]
+    ],
+    [
+     [
+      "renommer",
+      {
+       "renommages": []
+      }
+     ]
+    ],
+    [
+     [
+      "renommer",
+      {
+       "renommages": []
+      }
+     ]
+    ],
+    [
+     [
+      "renommer",
+      {
+       "renommages": []
+      }
+     ]
+    ],
+    [
+     [
+      "trier_parcours",
+      {
+       "retirer": [],
+       "renommer": []
+      }
+     ]
+    ],
+    [
+     [
+      "ajouter_parcours",
+      {
+       "parcours": []
+      }
+     ]
+    ],
+    [
+     [
+      "proposer_personnage",
+      {
+       "nom": "Yuki Sato",
+       "motivation": "Racheter la dette de sa mère.",
+       "lien": "Sa mère, malade.",
+       "defaut": "Ne sait pas dire non à un job.",
+       "allure": "Cheveux argentés, imper trop grand."
+      }
+     ]
+    ],
+    [
+     [
+      "amorcer_campagne",
+      {
+       "passe": "Yuki a grandi dans les étages bas d'Osaka. Elle pirate pour payer les soins de sa mère.",
+       "lieu": "Un parking désert.",
+       "situation": "Un homme en costume pose une enveloppe devant elle : la dette est due ce soir.",
+       "secret": "Tanaka travaille en réalité pour la corpo qui a rendu sa mère malade.",
+       "soupcon": "La dette de sa mère a été rachetée trois fois en un an.",
+       "coupable": "Tanaka ne travaille pas pour l'usurier qu'il dit servir.",
+       "pnj": [
+        {
+         "identifiant": "mere_sato",
+         "nom": "Emi Sato",
+         "role": "Sa mère, malade",
+         "attitude": "L'aime, s'inquiète."
+        },
+        {
+         "identifiant": "tanaka",
+         "nom": "Tanaka",
+         "role": "Recouvreur de dettes",
+         "attitude": "Poli, sans pitié."
+        }
+       ],
+       "fils": [
+        {
+         "identifiant": "dette_mere",
+         "texte": "Racheter la dette de sa mère avant la fin du mois."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     [
+      "amorcer_campagne",
+      {
+       "passe": "Yuki a grandi dans les étages bas d'Osaka. Elle pirate pour payer les soins de sa mère.",
+       "lieu": "Un comptoir à nouilles sous la voie rapide, à la tombée de la nuit.",
+       "situation": "Un homme en costume pose une enveloppe devant elle : la dette est due ce soir.",
+       "secret": "Tanaka travaille en réalité pour la corpo qui a rendu sa mère malade.",
+       "soupcon": "La dette de sa mère a été rachetée trois fois en un an.",
+       "coupable": "Tanaka ne travaille pas pour l'usurier qu'il dit servir.",
+       "pnj": [
+        {
+         "identifiant": "mere_sato",
+         "nom": "Emi Sato",
+         "role": "Sa mère, malade",
+         "attitude": "L'aime, s'inquiète."
+        },
+        {
+         "identifiant": "tanaka",
+         "nom": "Tanaka",
+         "role": "Recouvreur de dettes",
+         "attitude": "Poli, sans pitié."
+        }
+       ],
+       "fils": [
+        {
+         "identifiant": "dette_mere",
+         "texte": "Racheter la dette de sa mère avant la fin du mois."
+        }
+       ]
+      }
+     ]
+    ],
+    "La pluie tombe sur Osaka.",
+    [
+     [
+      "test_competence",
+      {
+       "competence": "Piratage",
+       "difficulte": "normale"
+      }
+     ]
+    ],
+    "Le terminal cède."
+   ],
+   "entrees": [
+    "tout",
+    "",
+    "",
+    "r",
+    "",
+    "carte",
+    "monde",
+    "pistes",
+    "inventaire",
+    "Je pirate le terminal.",
+    "quitter"
+   ],
+   "des": 11,
+   "hasard": 1,
+   "guide": 2,
+   "choix": {
+    "genre": "Cyberpunk",
+    "nom": "Osaka 2091",
+    "cadre": "Osaka sous la pluie.",
+    "annee": 2091
+   },
+   "creer": true,
+   "predefini": null,
+   "dits": [
+    "\n… le MJ crée l'univers et l'adapte au cadre (de une à une dizaine de minutes, sans autre message)",
+    "\nUnivers créé : Osaka 2091 — Osaka sous la pluie.",
+    "  La bibliothèque colle au cadre : rien n'a changé.",
+    "\n=== Création de ton personnage — Osaka 2091 ===",
+    "? « tout » pour tout proposer d'un coup, Entrée pour y aller pas à pas : ",
+    "\nParcours : Agent de sécurité corpo\nCaractéristiques : Force 45, Constitution 40, Dextérité 65, Intelligence 55, Volonté 40, Présence 55\nCompétences : Athlétisme 75, Intimidation 75, Esquive 75, Contre-mesures 75, Vigilance 75, Armes à distance 75, Meneur 57, Cybernétique 20\nÉquipement : Pistolet-mitrailleur, Gilet balistique, Yeux cybernétiques, uniforme de la corpo, menottes\nNom : Yuki Sato (homme)\nMotivation : Racheter la dette de sa mère.\nLien : Sa mère, malade.\nDéfaut : Ne sait pas dire non à un job.\nAllure : Cheveux argentés, imper trop grand.",
+    "? Entrée pour valider, « p » pour reprendre pas à pas : ",
+    "\n=== Le début de ta campagne ===",
+    "? Ton idée de départ en une phrase, ou Entrée pour que je pioche un plan : ",
+    "\nPlan : Le lieu où vit le personnage va être rasé, vendu ou saisi dans la semaine. Complication : Le personnage est en partie responsable de ce qui arrive.\n… le MJ prépare le début de la campagne",
+    "\nSon passé : Yuki a grandi dans les étages bas d'Osaka. Elle pirate pour payer les soins de sa mère.\nOù tout commence : Un parking désert.\nLes gens de sa vie :\n  - Emi Sato, Sa mère, malade — L'aime, s'inquiète.\n  - Tanaka, Recouvreur de dettes — Poli, sans pitié.\nCe qui l'occupe :\n  - Racheter la dette de sa mère avant la fin du mois.",
+    "? Entrée pour garder, « r » pour une autre, ou écris une autre idée : ",
+    "\nPlan : Le personnage est accusé d'une faute qu'il n'a pas commise, et la preuve semble solide. Complication : Le personnage a déjà été payé, ou a déjà donné sa parole.\n… le MJ prépare le début de la campagne",
+    "\nSon passé : Yuki a grandi dans les étages bas d'Osaka. Elle pirate pour payer les soins de sa mère.\nOù tout commence : Un comptoir à nouilles sous la voie rapide, à la tombée de la nuit.\nLes gens de sa vie :\n  - Emi Sato, Sa mère, malade — L'aime, s'inquiète.\n  - Tanaka, Recouvreur de dettes — Poli, sans pitié.\nCe qui l'occupe :\n  - Racheter la dette de sa mère avant la fin du mois.",
+    "? Entrée pour garder, « r » pour une autre, ou écris une autre idée : ",
+    "=== Osaka 2091 ===\nOsaka sous la pluie.",
+    "\nTu es Yuki Sato, agent de sécurité corpo. 23/23 PV, 38 en Santé mentale, 2 points de destin.",
+    "Motivation : Racheter la dette de sa mère.. Lien : Sa mère, malade.. Défaut : Ne sait pas dire non à un job..",
+    "Écris ce que fait Yuki Sato. « etat » : ta fiche ; « inventaire » : ce que tu portes ; « carte » : qui tient quoi ; « monde » : les nouvelles ; « pistes » : tes indices ; « quitter » : fin de la session.",
+    "\n… le MJ réfléchit",
+    "\nLa pluie tombe sur Osaka.",
+    "? \n> ",
+    "\nles Tours-dortoirs — guerre ouverte\n  le Terminal 9 : la Police métropolitaine (contrôle 5, disputé)\n  le Canal noir : l'Église du Signal (contrôle 7, disputé)\n  le Dépôt 12 : les Chromés (contrôle 8, disputé)\n  les Quais Nord : la Police métropolitaine (contrôle 8, disputé)\nla Zone industrielle — guerre ouverte\n  les Capsules : les Rats du canal (contrôle 4, disputé)\n  les Silos : le Syndicat des dockers (contrôle 4)\n  le Marché de nuit : la Guilde des charcudocs (contrôle 5, disputé)\nla Ceinture — dominé par la Guilde des charcudocs\n  le Bazar aux puces : la Guilde des charcudocs (contrôle 5)\n  le Bloc 7 : la Guilde des charcudocs (contrôle 7)\n  l'Arcade : la Guilde des charcudocs (contrôle 6)\nle Marché flottant — dominé par les Veilleurs du Bloc\n  la Rue des Néons : la Guilde des charcudocs (contrôle 4)\n  la Friche : les Veilleurs du Bloc (contrôle 8)\n  les Serres : les Veilleurs du Bloc (contrôle 6)\nles Docks — dominé par les Veilleurs du Bloc\n  le Pont aux Câbles : les Veilleurs du Bloc (contrôle 6)\n  la Fonderie : les Veilleurs du Bloc (contrôle 7)\n  la Galerie souterraine : les Veilleurs du Bloc (contrôle 4)\nle Centre d'affaires — dominé par Sanwa Énergie\n  le Carrefour des Drones : Sanwa Énergie (contrôle 4)\n  la Ruche : Sanwa Énergie (contrôle 4)\n  le Parc des Antennes : la Police métropolitaine (contrôle 5)  ← tu es ici\nLes factions :\n  Sanwa Énergie (corporation, 2 quartiers) — Nour Haddad ; rivale : le Syndicat des dockers ; toi : neutre\n  l'Église du Signal (milice ou culte, 1 quartier) — Selim Ortega ; rivale : les Chromés ; toi : neutre\n  la Guilde des charcudocs (syndicat ou guilde, 5 quartiers) — le Chirurgien ; rivale : les Rats du canal ; toi : neutre\n  la Police métropolitaine (autorités, 3 quartiers) — Emeka Okonkwo ; rivale : les Veilleurs du Bloc ; toi : neutre\n  le Syndicat des dockers (syndicat ou guilde, 1 quartier) — Oncle Tran ; rivale : Sanwa Énergie ; toi : neutre\n  les Chromés (gang, 1 quartier) — Rin Okabe ; rivale : l'Église du Signal ; toi : neutre\n  les Rats du canal (gang, 1 quartier) — Midori Hara ; rivale : la Guilde des charcudocs ; toi : neutre\n  les Veilleurs du Bloc (milice ou culte, 5 quartiers) — Jun-ho Baek ; rivale : la Police métropolitaine ; toi : neutre",
+    "Les lieux que tu connais :\n  le Parc des Antennes : temple Angle mort (Anaïs Martin), station Mante (Tetsuo Yoshida), charcudoc Sous-sol 3 (Min-seo Han), bar Fleur de sel (Yuto Sato)",
+    "? \n> ",
+    "\n☁ Été, pluie. Dehors : Vigilance −10 ; suivre une piste −20",
+    "\nRien à signaler.",
+    "? \n> ",
+    "\nAucune piste pour l'instant.",
+    "? \n> ",
+    "\nInventaire — 4 / 8 emplacements",
+    "  Sous la main : Pistolet-mitrailleur, uniforme de la corpo",
+    "  Dans le sac : menottes",
+    "  Sur le dos : Gilet balistique",
+    "  Chargeur — Pistolet-mitrailleur : 30/30",
+    "  En vrac : 20 × 4,6 mm",
+    "? \n> ",
+    "\n… le MJ réfléchit",
+    "🎲 Piratage : 05 / 5 → réussite avec complication",
+    "\nLe terminal cède.",
+    "? \n> ",
+    "\n… le MJ range ses souvenirs",
+    "\n=== Fin de session ===",
+    "  Piratage 5 : jet 41 → +2, passe à 7 !",
+    "\nPartie sauvegardée : <campagne>\\sauvegarde.json",
+    "Yuki Sato : 23/23 PV, 38 en Santé mentale, 2 points de destin."
+   ],
+   "cartes": [
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241",
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241",
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241",
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241",
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241",
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241"
+   ],
+   "requetes": [
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les véhicules de l'univers. Appelle retirer avec ceux qui n'existent pas dans le cadre ou à son époque (une liste vide si tous y ont leur place) :\n- Scooter électrique\n- Moto de livraison\n- Moto sportive\n- Moto lourde\n- Jet-ski\n- Citadine\n- Berline\n- Voiture de sport\n- Pick-up\n- Voiture de patrouille\n- Vedette\n- Taxi automatique\n- Hovercar\n- Fourgon de netrunner\n- Fourgon\n- Bus\n- Camion\n- Blindé de transport\n- Blindé de reconnaissance\n- AV de corpo\n- AV d'assaut\n- Char\n- Cheval\n- Drone de reconnaissance\n- Drone de combat\n- Drone kamikaze\n- Drone brouilleur\n- Drone de livraison\n- Moto Yaiba « Kusanagi »\n- Quadra « Turbo-R »\n- Berline Rayfield blindée\n- AV Arasaka « Aquila »"
+      }
+     ],
+     "outils": [
+      "retirer"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les armes de l'univers. Appelle retirer avec ceux qui n'existent pas dans le cadre ou à son époque (une liste vide si tous y ont leur place) :\n- Poing américain\n- Couteau\n- Tantō\n- Matraque télescopique\n- Tonfa\n- Batte de baseball\n- Matraque électrique\n- Hachette\n- Machette\n- Wakizashi\n- Katana\n- Nodachi\n- Marteau lourd\n- Naginata électrique\n- Tronçonneuse\n- Shuriken\n- Couteaux de lancer\n- Kunai\n- Pistolet compact\n- Pistolet léger\n- Pistolet silencieux\n- Mitraillette compacte\n- Pistolet intelligent\n- Pistolet-mitrailleur\n- Arbalète à poulies\n- Pistolet lourd\n- Revolver lourd\n- Carabine\n- Fusil à pompe\n- Fusil à pompe automatique\n- Mitrailleuse légère\n- Fusil d'assaut\n- Fusil de précision\n- Fusil à rail\n- Grenade à fragmentation\n- Grenade incendiaire\n- Grenade fumigène\n- Grenade flash\n- Grenade IEM\n- Lance-grenades\n- Lance-flammes\n- Lance-roquettes\n- Charge d'explosif\n- Canon de char\n- Mine IEM\n- Charge IEM lourde\n- Mitrailleuse lourde\n- Canon automatique\n- Minigun\n- Charge de drone kamikaze\n- Impulsion IEM de drone\n- Pistolet lourd Arasaka\n- Fusil d'assaut Militech « Ronin »\n- Couteau en céramique\n- Pistolet intelligent Kang Tao « Kenshin »\n- Katana monomoléculaire\n- Fusil à rail Militech « Breakthrough »\n- Fusil de précision Tsunami « Nekomata »"
+      }
+     ],
+     "outils": [
+      "retirer"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les armures de l'univers. Appelle retirer avec ceux qui n'existent pas dans le cadre ou à son époque (une liste vide si tous y ont leur place) :\n- Veste renforcée\n- Combinaison de motard\n- Gilet pare-balles léger\n- Manteau blindé\n- Gilet balistique\n- Armure de garde corpo\n- Armure tactique\n- Exosquelette léger\n- Gilet balistique Militech\n- Armure tactique Arasaka"
+      }
+     ],
+     "outils": [
+      "retirer"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les armes de l'univers. Appelle renommer avec ceux dont le nom jure avec le cadre (une liste vide si aucun). Un calibre entre parenthèses est celui de l'arme : son nouveau nom doit lui correspondre.\n- Poing américain\n- Couteau\n- Tantō\n- Matraque télescopique\n- Tonfa\n- Batte de baseball\n- Matraque électrique\n- Hachette\n- Machette\n- Wakizashi\n- Katana\n- Nodachi\n- Marteau lourd\n- Naginata électrique\n- Tronçonneuse\n- Shuriken\n- Couteaux de lancer\n- Kunai\n- Pistolet compact (.380 ACP)\n- Pistolet léger (9 mm Parabellum)\n- Pistolet silencieux (9 mm Parabellum)\n- Mitraillette compacte (9 mm Parabellum)\n- Pistolet intelligent (10 mm intelligent)\n- Pistolet-mitrailleur (4,6 mm)\n- Arbalète à poulies\n- Pistolet lourd (.50 AE)\n- Revolver lourd (.44 Magnum)\n- Carabine (.30 Carbine)\n- Fusil à pompe (calibre 12)\n- Fusil à pompe automatique (calibre 12)\n- Mitrailleuse légère (5,56 mm)\n- Fusil d'assaut (6,8 mm)\n- Fusil de précision (.338 Lapua)\n- Fusil à rail\n- Grenade à fragmentation\n- Grenade incendiaire\n- Grenade fumigène\n- Grenade flash\n- Grenade IEM\n- Lance-grenades\n- Lance-flammes\n- Lance-roquettes\n- Charge d'explosif\n- Canon de char\n- Mine IEM\n- Charge IEM lourde\n- Mitrailleuse lourde (.50 BMG)\n- Canon automatique (30 mm)\n- Minigun (7,62×51 mm)\n- Charge de drone kamikaze\n- Impulsion IEM de drone\n- Pistolet lourd Arasaka (.50 AE)\n- Fusil d'assaut Militech « Ronin » (6,8 mm)\n- Couteau en céramique\n- Pistolet intelligent Kang Tao « Kenshin » (10 mm intelligent)\n- Katana monomoléculaire\n- Fusil à rail Militech « Breakthrough »\n- Fusil de précision Tsunami « Nekomata » (.338 Lapua)"
+      }
+     ],
+     "outils": [
+      "renommer"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les armures de l'univers. Appelle renommer avec ceux dont le nom jure avec le cadre (une liste vide si aucun). Un calibre entre parenthèses est celui de l'arme : son nouveau nom doit lui correspondre.\n- Veste renforcée\n- Combinaison de motard\n- Gilet pare-balles léger\n- Manteau blindé\n- Gilet balistique\n- Armure de garde corpo\n- Armure tactique\n- Exosquelette léger\n- Gilet balistique Militech\n- Armure tactique Arasaka"
+      }
+     ],
+     "outils": [
+      "renommer"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les implants de l'univers. Appelle renommer avec ceux dont le nom jure avec le cadre (une liste vide si aucun). Un calibre entre parenthèses est celui de l'arme : son nouveau nom doit lui correspondre.\n- Puce de langue\n- Mémoire eidétique\n- Puce de compétence\n- Coprocesseur tactique\n- Extension de mémoire vive\n- Deck neural\n- Deck militaire\n- Sandevistan\n- Berserk\n- Neuroport\n- Inhibiteur de douleur\n- Réflexes câblés Kerenzikov\n- Synapses accélérées\n- Yeux cybernétiques\n- Vision nocturne\n- Vision thermique\n- Caméra oculaire\n- Scanner d'implants\n- Viseur balistique\n- Optiques Kiroshi\n- Visage malléable\n- Suite cyberaudio\n- Filtre respiratoire\n- Audio amplifié\n- Analyseur de stress vocal\n- Détecteur de micros\n- Modulateur vocal\n- Tatouages lumineux\n- Cheveux de fibre optique\n- Peau chromée\n- Peau dermique\n- Glandes à phéromones\n- Peau caméléon\n- Ossature blindée\n- Os en titane\n- Biomoniteur\n- Poumons renforcés\n- Filtre toxique\n- Compartiment caché\n- Bras cybernétique\n- Pistolet intégré\n- Lames-mantis\n- Fouet monofilament\n- Bras-marteau\n- Lance-grappin\n- Servomoteurs\n- Griffes-rasoirs\n- Paume d'interface\n- Poigne magnétique\n- Doigts-outils\n- Doigts de crochetage\n- Doigts de pickpocket\n- Jambes cybernétiques\n- Compartiment de jambe\n- Amortisseurs silencieux\n- Chevilles à ressorts\n- Prothèse médicale"
+      }
+     ],
+     "outils": [
+      "renommer"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les véhicules de l'univers. Appelle renommer avec ceux dont le nom jure avec le cadre (une liste vide si aucun). Un calibre entre parenthèses est celui de l'arme : son nouveau nom doit lui correspondre.\n- Scooter électrique\n- Moto de livraison\n- Moto sportive\n- Moto lourde\n- Jet-ski\n- Citadine\n- Berline\n- Voiture de sport\n- Pick-up\n- Voiture de patrouille\n- Vedette\n- Taxi automatique\n- Hovercar\n- Fourgon de netrunner\n- Fourgon\n- Bus\n- Camion\n- Blindé de transport\n- Blindé de reconnaissance\n- AV de corpo\n- AV d'assaut\n- Char\n- Cheval\n- Drone de reconnaissance\n- Drone de combat\n- Drone kamikaze\n- Drone brouilleur\n- Drone de livraison\n- Moto Yaiba « Kusanagi »\n- Quadra « Turbo-R »\n- Berline Rayfield blindée\n- AV Arasaka « Aquila »"
+      }
+     ],
+     "outils": [
+      "renommer"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Voici les parcours (les métiers) de l'univers. Appelle trier_parcours : retire ceux qui n'ont pas leur place dans le cadre, renomme ceux dont le nom jure (listes vides si rien ne change) :\n- Solo\n- Ganger\n- Kobun yakuza\n- Agent d'infiltration\n- Flic de la NeoPol\n- Agent de sécurité corpo\n- Cadre corpo\n- Salaryman\n- Netrunner\n- Techie\n- Charcudoc\n- Ferrailleur\n- Fixer\n- Informateur\n- Journaliste\n- Rockerboy\n- Idol\n- Nomade\n- Coursier"
+      }
+     ],
+     "outils": [
+      "trier_parcours"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e9d7498196f5e274c719fae2983705050476d4fdede5cd178d19ba216bde10e2",
+     "messages": [
+      {
+       "role": "user",
+       "content": "L'univers a déjà ces parcours : Solo, Ganger, Kobun yakuza, Agent d'infiltration, Flic de la NeoPol, Agent de sécurité corpo, Cadre corpo, Salaryman, Netrunner, Techie, Charcudoc, Ferrailleur, Fixer, Informateur, Journaliste, Rockerboy, Idol, Nomade, Coursier. Appelle ajouter_parcours avec de 0 à 5 parcours propres au cadre, différents de ceux-là : des métiers que le joueur, ses compagnons ou des PNJ pourraient exercer."
+      }
+     ],
+     "outils": [
+      "ajouter_parcours"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "66038fe48a908899230472373a53937787c815c84867bbde042cbd3a4e9cec00",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Univers : Osaka 2091 (Cyberpunk). Cadre : Osaka sous la pluie.\nLe personnage du joueur est un homme, Agent de sécurité corpo : Garde d'élite d'une tour Arasaka ou d'un labo privé, équipé du meilleur matériel. Il obéit aux protocoles. Il est discipliné et bien armé, et il ne voit pas plus loin que son badge d'accès.\nÉquipement de départ : Pistolet-mitrailleur, Gilet balistique, Yeux cybernétiques ; objets : uniforme de la corpo, menottes.\nAppelle proposer_personnage avec son nom, sa motivation, son lien, son défaut et son allure. Une phrase chacun (deux pour l'allure), en français, sans chiffres de jeu. Son lien : un rival que le personnage respecte. Surprends : évite la première silhouette qui te vient pour ce métier. Son prénom commence par l'une de ces lettres, celle qui va le mieux au cadre : G, I, V."
+      }
+     ],
+     "outils": [
+      "proposer_personnage"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "b951258cacf480b00b9eadabee765e1491d5085bf9075485fcdf95d52cfb2f37",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Univers : Osaka 2091 (Cyberpunk). Cadre : Osaka sous la pluie.\nLe personnage du joueur : Yuki Sato, un homme, Agent de sécurité corpo. Garde d'élite d'une tour Arasaka ou d'un labo privé, équipé du meilleur matériel. Il obéit aux protocoles. Il est discipliné et bien armé, et il ne voit pas plus loin que son badge d'accès.\nMotivation : Racheter la dette de sa mère.\nLien : Sa mère, malade.\nDéfaut : Ne sait pas dire non à un job.\nAllure : Cheveux argentés, imper trop grand.\nObjets : uniforme de la corpo, menottes\nMétiers de cet univers : Agent d'infiltration, Agent de sécurité corpo, Cadre corpo, Charcudoc, Coursier, Ferrailleur, Fixer, Flic de la NeoPol, Ganger, Idol, Informateur, Journaliste, Kobun yakuza, Netrunner, Nomade, Rockerboy, Salaryman, Solo, Techie.\n\nLe plan de départ de la campagne : Le lieu où vit le personnage va être rasé, vendu ou saisi dans la semaine. Complication : Le personnage est en partie responsable de ce qui arrive.\nL'antagoniste de la campagne : la Police métropolitaine (autorités) ; derrière, un ancien allié du personnage. Il veut se venger d'un affront ancien. Le secret le concerne, et s'écrit en trois couches : soupcon (ce qui cloche), coupable (qui), secret (toute la vérité). Chacune en dit plus que la précédente.\n\nAppelle amorcer_campagne pour adapter ce plan au cadre et au personnage. Les PNJ sont des gens vivants, qu'il peut croiser ; si son lien est une personne vivante, elle en fait partie. Un fil vient de sa motivation. La situation se passe dans le lieu, lance le plan et laisse la décision au joueur, sans lui poser de question. Ne recopie pas la complication : incarne-la dans un PNJ ou dans un fait précis. Le passé, le lieu, la situation, les PNJ et les fils ne disent que ce que le personnage sait ; ce qu'il ignore (un mensonge, un commanditaire caché) va dans le secret, et nulle part ailleurs. En français, à la troisième personne (jamais « tu »), sans chiffres de jeu, sans rien décider à la place du joueur. Des phrases courtes : chaque champ a une longueur maximum, respecte-la."
+      }
+     ],
+     "outils": [
+      "amorcer_campagne"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "b951258cacf480b00b9eadabee765e1491d5085bf9075485fcdf95d52cfb2f37",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Univers : Osaka 2091 (Cyberpunk). Cadre : Osaka sous la pluie.\nLe personnage du joueur : Yuki Sato, un homme, Agent de sécurité corpo. Garde d'élite d'une tour Arasaka ou d'un labo privé, équipé du meilleur matériel. Il obéit aux protocoles. Il est discipliné et bien armé, et il ne voit pas plus loin que son badge d'accès.\nMotivation : Racheter la dette de sa mère.\nLien : Sa mère, malade.\nDéfaut : Ne sait pas dire non à un job.\nAllure : Cheveux argentés, imper trop grand.\nObjets : uniforme de la corpo, menottes\nMétiers de cet univers : Agent d'infiltration, Agent de sécurité corpo, Cadre corpo, Charcudoc, Coursier, Ferrailleur, Fixer, Flic de la NeoPol, Ganger, Idol, Informateur, Journaliste, Kobun yakuza, Netrunner, Nomade, Rockerboy, Salaryman, Solo, Techie.\n\nLe plan de départ de la campagne : Le personnage est accusé d'une faute qu'il n'a pas commise, et la preuve semble solide. Complication : Le personnage a déjà été payé, ou a déjà donné sa parole.\nL'antagoniste de la campagne : la Police métropolitaine (autorités) ; derrière, un ancien allié du personnage. Il veut se venger d'un affront ancien. Le secret le concerne, et s'écrit en trois couches : soupcon (ce qui cloche), coupable (qui), secret (toute la vérité). Chacune en dit plus que la précédente.\n\nAppelle amorcer_campagne pour adapter ce plan au cadre et au personnage. Les PNJ sont des gens vivants, qu'il peut croiser ; si son lien est une personne vivante, elle en fait partie. Un fil vient de sa motivation. La situation se passe dans le lieu, lance le plan et laisse la décision au joueur, sans lui poser de question. Ne recopie pas la complication : incarne-la dans un PNJ ou dans un fait précis. Le passé, le lieu, la situation, les PNJ et les fils ne disent que ce que le personnage sait ; ce qu'il ignore (un mensonge, un commanditaire caché) va dans le secret, et nulle part ailleurs. En français, à la troisième personne (jamais « tu »), sans chiffres de jeu, sans rien décider à la place du joueur. Des phrases courtes : chaque champ a une longueur maximum, respecte-la."
+      }
+     ],
+     "outils": [
+      "amorcer_campagne"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e31c04715bfad7e8dc328291553657862658dc3f3ddb5d68bfd5349ff10380b6",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      }
+     ],
+     "outils": [
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "soigner",
+      "repos",
+      "recuperer_sante_mentale",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "rejoindre_combat",
+      "action_combat",
+      "inventaire",
+      "attaquer",
+      "debut_poursuite",
+      "lancer_drone",
+      "poser_implant",
+      "stabiliser",
+      "voir_boutique",
+      "acheter",
+      "vendre",
+      "payer",
+      "commander",
+      "niveau_de_vie",
+      "ouvrir_mission",
+      "fouiller",
+      "semaine_de_travail",
+      "emprunter",
+      "monde",
+      "reputation",
+      "indice",
+      "fin_de_tour",
+      "fin_combat",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e31c04715bfad7e8dc328291553657862658dc3f3ddb5d68bfd5349ff10380b6",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur Osaka."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate le terminal."
+      }
+     ],
+     "outils": [
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "soigner",
+      "repos",
+      "recuperer_sante_mentale",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "rejoindre_combat",
+      "action_combat",
+      "inventaire",
+      "attaquer",
+      "debut_poursuite",
+      "lancer_drone",
+      "poser_implant",
+      "stabiliser",
+      "voir_boutique",
+      "acheter",
+      "vendre",
+      "payer",
+      "commander",
+      "niveau_de_vie",
+      "ouvrir_mission",
+      "fouiller",
+      "semaine_de_travail",
+      "emprunter",
+      "monde",
+      "reputation",
+      "indice",
+      "fin_de_tour",
+      "fin_combat",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e31c04715bfad7e8dc328291553657862658dc3f3ddb5d68bfd5349ff10380b6",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur Osaka."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate le terminal."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "test_competence",
+          "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"competence\": \"Piratage\", \"jet\": 5, \"valeur\": 5, \"degre\": \"réussite avec complication\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+      }
+     ],
+     "outils": [
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "soigner",
+      "repos",
+      "recuperer_sante_mentale",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "rejoindre_combat",
+      "action_combat",
+      "inventaire",
+      "attaquer",
+      "debut_poursuite",
+      "lancer_drone",
+      "poser_implant",
+      "stabiliser",
+      "voir_boutique",
+      "acheter",
+      "vendre",
+      "payer",
+      "commander",
+      "niveau_de_vie",
+      "ouvrir_mission",
+      "fouiller",
+      "semaine_de_travail",
+      "emprunter",
+      "monde",
+      "reputation",
+      "indice",
+      "fin_de_tour",
+      "fin_combat",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "e31c04715bfad7e8dc328291553657862658dc3f3ddb5d68bfd5349ff10380b6",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur Osaka."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate le terminal."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "test_competence",
+          "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"competence\": \"Piratage\", \"jet\": 5, \"valeur\": 5, \"degre\": \"réussite avec complication\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "Le terminal cède."
+      },
+      {
+       "role": "user",
+       "content": "[Fin de session] Le joueur s'arrête là. Si un combat est en cours, termine-le avec fin_combat. Sinon, si la scène en cours a compté, appelle fin_scene. Mets à jour les PNJ et les fils si besoin. Ne raconte rien."
+      }
+     ],
+     "outils": [
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "soigner",
+      "repos",
+      "recuperer_sante_mentale",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "rejoindre_combat",
+      "action_combat",
+      "inventaire",
+      "attaquer",
+      "debut_poursuite",
+      "lancer_drone",
+      "poser_implant",
+      "stabiliser",
+      "voir_boutique",
+      "acheter",
+      "vendre",
+      "payer",
+      "commander",
+      "niveau_de_vie",
+      "ouvrir_mission",
+      "fouiller",
+      "semaine_de_travail",
+      "emprunter",
+      "monde",
+      "reputation",
+      "indice",
+      "fin_de_tour",
+      "fin_combat",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    }
+   ],
+   "fichiers": {
+    "fils.md": {
+     "empreinte": "41a829ad372cad0a2b5c10ec750b19af9480f8dcb1826c73b2bbd10e73f6436a",
+     "texte": "# Fils de la campagne\n\n## dette_mere\n- Fil : Racheter la dette de sa mère avant la fin du mois.\n\n## secret_de_depart\n- Fil : Quelque chose cloche, que le personnage peut remarquer : La dette de sa mère a été rachetée trois fois en un an.\n"
+    },
+    "pnj.md": {
+     "empreinte": "6cff28ab03d04064825cabedcf949856afb729c76c264e552980e0bcccf531d6",
+     "texte": "# PNJ de la campagne\n\n## Emi Sato (mere_sato)\n- Rôle : Sa mère, malade\n- Attitude : L'aime, s'inquiète.\n- État : vivant\n\n## Tanaka (tanaka)\n- Rôle : Recouvreur de dettes\n- Attitude : Poli, sans pitié.\n- État : vivant\n"
+    },
+    "sauvegarde.json": {
+     "empreinte": "71e2f637e6b9d843d9fb229b414e2f191808500c5f94812710a427b13dd0899c"
+    },
+    "souvenirs.md": {
+     "empreinte": "23d36ddb1f8e48606a54d47e9ddccb8217389cb77a50adf1fff5b0ecb5bc81de",
+     "texte": "# Souvenirs de la campagne\n\n## Avant la campagne\n\nYuki a grandi dans les étages bas d'Osaka. Elle pirate pour payer les soins de sa mère.\n\nLa campagne commence ici, jour 1, après-midi : Un comptoir à nouilles sous la voie rapide, à la tombée de la nuit.\n"
+    },
+    "univers.json": {
+     "empreinte": "242891b634f0bb60ab0a3768153ed3ff2c9265e8c0aed5680b0e33db7d1563e9"
+    },
+    "plans_vus.json": {
+     "empreinte": "beb68796e71f44df70522e25b6048287f6cb690498be68cce0af6cffc2b74e59",
+     "texte": "[\n \"Le lieu où vit le personnage va être rasé, vendu ou saisi dans la semaine.\",\n \"Le personnage est accusé d'une faute qu'il n'a pas commise, et la preuve semble solide.\"\n]"
+    }
+   }
+  },
+  {
+   "script": [
+    "Tu reprends à Osaka."
+   ],
+   "entrees": [
+    "pistes",
+    "etat",
+    "quitter"
+   ],
+   "des": 12,
+   "hasard": null,
+   "guide": null,
+   "choix": null,
+   "creer": false,
+   "predefini": null,
+   "dits": [
+    "=== Osaka 2091 ===\nOsaka sous la pluie.",
+    "\nReprise de la campagne : jour 1, après-midi.",
+    "\nTu es Yuki Sato, agent de sécurité corpo. 23/23 PV, 38 en Santé mentale, 2 points de destin.",
+    "Motivation : Racheter la dette de sa mère.. Lien : Sa mère, malade.. Défaut : Ne sait pas dire non à un job..",
+    "Écris ce que fait Yuki Sato. « etat » : ta fiche ; « inventaire » : ce que tu portes ; « carte » : qui tient quoi ; « monde » : les nouvelles ; « pistes » : tes indices ; « quitter » : fin de la session.",
+    "\n… le MJ réfléchit",
+    "\nTu reprends à Osaka.",
+    "? \n> ",
+    "\nAucune piste pour l'instant.",
+    "? \n> ",
+    "\nYuki Sato — jour 1, après-midi",
+    "  23/23 PV (actif), Santé mentale 38/38, 2 points de destin, 0 XP",
+    "  2 000 crédits, niveau de vie modeste (prochaine échéance : jour 8)",
+    "  Pistolet-mitrailleur (30 balles), Gilet balistique",
+    "? \n> ",
+    "\n… le MJ range ses souvenirs",
+    "\n=== Fin de session ===",
+    "Aucune compétence réussie à faire progresser.",
+    "\nPartie sauvegardée : <campagne>\\sauvegarde.json",
+    "Yuki Sato : 23/23 PV, 38 en Santé mentale, 2 points de destin."
+   ],
+   "cartes": [
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241",
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241",
+    "e86da8258e6c7db7337e655044f62aa5d114bbae72b14421ed71793e8d6f8241"
+   ],
+   "requetes": [
+    {
+     "systeme": "ee63346dac124a289e7ac792c459ec81b67e685693a29deb0b1e5bc24bac99b6",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Reprise de la partie] Rappelle au joueur en deux phrases où on en était, d'après ta mémoire, puis rends-lui la main."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "monde",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "ee63346dac124a289e7ac792c459ec81b67e685693a29deb0b1e5bc24bac99b6",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Reprise de la partie] Rappelle au joueur en deux phrases où on en était, d'après ta mémoire, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "Tu reprends à Osaka."
+      },
+      {
+       "role": "user",
+       "content": "[Fin de session] Le joueur s'arrête là. Si un combat est en cours, termine-le avec fin_combat. Sinon, si la scène en cours a compté, appelle fin_scene. Mets à jour les PNJ et les fils si besoin. Ne raconte rien."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "monde",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    }
+   ],
+   "fichiers": {
+    "fils.md": {
+     "empreinte": "41a829ad372cad0a2b5c10ec750b19af9480f8dcb1826c73b2bbd10e73f6436a",
+     "texte": "# Fils de la campagne\n\n## dette_mere\n- Fil : Racheter la dette de sa mère avant la fin du mois.\n\n## secret_de_depart\n- Fil : Quelque chose cloche, que le personnage peut remarquer : La dette de sa mère a été rachetée trois fois en un an.\n"
+    },
+    "pnj.md": {
+     "empreinte": "6cff28ab03d04064825cabedcf949856afb729c76c264e552980e0bcccf531d6",
+     "texte": "# PNJ de la campagne\n\n## Emi Sato (mere_sato)\n- Rôle : Sa mère, malade\n- Attitude : L'aime, s'inquiète.\n- État : vivant\n\n## Tanaka (tanaka)\n- Rôle : Recouvreur de dettes\n- Attitude : Poli, sans pitié.\n- État : vivant\n"
+    },
+    "sauvegarde.json": {
+     "empreinte": "71e2f637e6b9d843d9fb229b414e2f191808500c5f94812710a427b13dd0899c"
+    },
+    "souvenirs.md": {
+     "empreinte": "23d36ddb1f8e48606a54d47e9ddccb8217389cb77a50adf1fff5b0ecb5bc81de",
+     "texte": "# Souvenirs de la campagne\n\n## Avant la campagne\n\nYuki a grandi dans les étages bas d'Osaka. Elle pirate pour payer les soins de sa mère.\n\nLa campagne commence ici, jour 1, après-midi : Un comptoir à nouilles sous la voie rapide, à la tombée de la nuit.\n"
+    },
+    "univers.json": {
+     "empreinte": "242891b634f0bb60ab0a3768153ed3ff2c9265e8c0aed5680b0e33db7d1563e9"
+    },
+    "plans_vus.json": {
+     "empreinte": "beb68796e71f44df70522e25b6048287f6cb690498be68cce0af6cffc2b74e59",
+     "texte": "[\n \"Le lieu où vit le personnage va être rasé, vendu ou saisi dans la semaine.\",\n \"Le personnage est accusé d'une faute qu'il n'a pas commise, et la preuve semble solide.\"\n]"
+    }
+   }
+  }
+ ]
+}
