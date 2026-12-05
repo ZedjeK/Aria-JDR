@@ -3,3 +3,37 @@
 //!
 //! Il est porté module par module depuis le moteur Python de la version 0.3 (`python\aria`), qui reste la
 //! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.
+
+pub mod campagne;
+pub mod carte;
+pub mod choix;
+pub mod console;
+pub mod des;
+pub mod equipement;
+pub mod familles;
+pub mod gguf;
+pub mod grille;
+pub mod hasard;
+pub mod implants;
+pub mod inventaire;
+pub mod lieux;
+pub mod llm;
+pub mod materiel;
+pub mod memoire;
+pub mod meteo;
+pub mod monde;
+pub mod noms;
+pub mod optimiseur;
+pub mod personnage;
+pub mod pnj;
+pub mod poursuite;
+pub mod progression;
+pub mod reglages;
+pub mod rencontres;
+pub mod resolution;
+pub mod ressources;
+pub mod sante_mentale;
+pub mod soins;
+pub mod temps;
+pub mod trame;
+pub mod vehicules;

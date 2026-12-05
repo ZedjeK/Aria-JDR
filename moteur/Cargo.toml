@@ -8,6 +8,15 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+# L'ordre des clés compte : il suit celui des fichiers et des sauvegardes de la 0.3, comme les dict de Python.
+indexmap = { version = "2.14.2", features = ["serde"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+# Les graines en texte du hasard de Python (SHA-512), comme le fait random.seed.
+sha2 = "0.11.1"
+thiserror = "2.0.21"
+# Le client du serveur llama, sur 127.0.0.1 seulement : sans TLS.
+ureq = { version = "3.5.2", default-features = false }
 
 [lints]
 workspace = true
