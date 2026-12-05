@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-taille-menu"
+description = "Enables the taille_menu command without any pre-configured scope."
+commands.allow = ["taille_menu"]
+
+[[permission]]
+identifier = "deny-taille-menu"
+description = "Denies the taille_menu command without any pre-configured scope."
+commands.deny = ["taille_menu"]

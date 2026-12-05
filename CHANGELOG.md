@@ -15,6 +15,8 @@ sont dans `docs/releases/`.
 
 ### Modifié
 
+- Début du portage vers la stack commune des applis Aria (Rust, Tauri 2, Svelte 5), au socle 2.3.0 du dépôt modèle : espace de travail Rust (`appli\` pour l'exe, `moteur\` pour le moteur du jeu), interface dans `interface\`, scripts du squelette (`build.ps1`, `tools\tester.ps1`, `tools\version.ps1`, `tools\icone.ps1`, `tools\licences-rust.ps1`), workflows et fichiers du socle commun. La version passe à 0.4.0, pas encore publiée.
+- Le moteur Python de la 0.3 passe dans `python\` (moteur, interface web, tests), où il reste la référence du portage ; ses tests tournent dans un workflow à part (`python.yml`). Les prompts du MJ passent dans `prompts\`, à la racine, à côté des univers et de la bibliothèque, communs aux deux moteurs.
 - La météo chiffre ce qui restait une consigne au MJ (REGLES.md 15.3) : suivre une piste −20 sous la pluie et +10 dans la neige (case `piste` de `test_competence`) ; 1 point de dégâts par période passée dehors sans armure sous la pluie acide (case `dehors` d'`avancer_temps`) ; −10 à chacun de ceux qui courent dans une poursuite à pied sous la neige (case `dehors` de `debut_poursuite`) ; un repos pris dehors pendant la canicule ne rend rien (case `dehors` de `repos`).
 - Un lieu caché ne se révèle plus sur n'importe quelle Investigation réussie : il faut que le personnage fouille le quartier pour y trouver un lieu, une personne ou une rumeur (case `fouille_quartier` de `test_competence`, REGLES.md 15.4).
 - Un véhicule tout-terrain ou blindé qui rate son test devant un barrage force le passage : il n'est pas bloqué, mais prend −20 au jet opposé (REGLES.md 12.3).

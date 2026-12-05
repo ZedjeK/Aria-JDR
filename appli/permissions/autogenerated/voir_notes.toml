@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-voir-notes"
+description = "Enables the voir_notes command without any pre-configured scope."
+commands.allow = ["voir_notes"]
+
+[[permission]]
+identifier = "deny-voir-notes"
+description = "Denies the voir_notes command without any pre-configured scope."
+commands.deny = ["voir_notes"]

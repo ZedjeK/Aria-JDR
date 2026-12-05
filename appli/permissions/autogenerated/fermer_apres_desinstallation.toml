@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-fermer-apres-desinstallation"
+description = "Enables the fermer_apres_desinstallation command without any pre-configured scope."
+commands.allow = ["fermer_apres_desinstallation"]
+
+[[permission]]
+identifier = "deny-fermer-apres-desinstallation"
+description = "Denies the fermer_apres_desinstallation command without any pre-configured scope."
+commands.deny = ["fermer_apres_desinstallation"]

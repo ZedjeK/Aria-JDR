@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lire-journal"
+description = "Enables the lire_journal command without any pre-configured scope."
+commands.allow = ["lire_journal"]
+
+[[permission]]
+identifier = "deny-lire-journal"
+description = "Denies the lire_journal command without any pre-configured scope."
+commands.deny = ["lire_journal"]

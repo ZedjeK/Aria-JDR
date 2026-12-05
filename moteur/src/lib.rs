@@ -1,0 +1,5 @@
+//! Le moteur d'Aria JDR : tout ce qui arbitre les règles (REGLES.md) et prépare le travail du MJ, sans fenêtre ni
+//! appel à Windows, pour être testé partout.
+//!
+//! Il est porté module par module depuis le moteur Python de la version 0.3 (`python\aria`), qui reste la
+//! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.

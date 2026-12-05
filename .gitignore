@@ -7,9 +7,13 @@
 node_modules/
 dist/
 
-# Python
+# Rust et Tauri
+target/
+appli/gen/
+
+# Python : le moteur de référence (python\), gardé jusqu'à la fin du portage en Rust
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-build/
+/build/

@@ -9,7 +9,7 @@ from aria.sante_mentale import Choc
 from aria.univers import UniversInvalide, charger_univers, univers_depuis_dict, univers_vers_dict
 from tests.test_personnage import netrunner
 
-CYBERPUNK = Path(__file__).parent.parent / "univers" / "cyberpunk.json"
+CYBERPUNK = Path(__file__).parent.parent.parent / "univers" / "cyberpunk.json"
 
 
 def donnees_cyberpunk() -> dict:

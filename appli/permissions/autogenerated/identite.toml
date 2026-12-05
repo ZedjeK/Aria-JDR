@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-identite"
+description = "Enables the identite command without any pre-configured scope."
+commands.allow = ["identite"]
+
+[[permission]]
+identifier = "deny-identite"
+description = "Denies the identite command without any pre-configured scope."
+commands.deny = ["identite"]

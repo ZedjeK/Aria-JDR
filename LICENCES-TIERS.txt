@@ -1,73 +1,59 @@
 Aria JDR : composants tiers embarqués
-=====================================
+=========================================
 
 Ce fichier liste tout ce que l'exe embarque et qui n'a pas été écrit pour
 Aria JDR. Il est mis à jour à chaque version et joint au zip.
 
 Pour chaque composant : nom, version, source officielle, licence, et la façon
-dont il a été vérifié.
-
-Interpréteur Python et ses bibliothèques natives
-------------------------------------------------
-
-Python (interpréteur, bibliothèque standard)
-  Version      : 3.11 (la version exacte de chaque zip est dans BUILDINFO.txt)
-  Source       : https://www.python.org
-  Licence      : Python Software Foundation License (PSF-2.0)
-  Vérification : installé par actions/setup-python, épinglée par SHA dans
-                 les workflows. L'empreinte de l'interpréteur n'est pas
-                 contrôlée par ce dépôt.
-
-Bibliothèques natives livrées avec Python 3.11 et copiées dans l'exe :
-OpenSSL (libssl, libcrypto), libffi, bzip2, liblzma, runtime Visual C++
-(VCRUNTIME140).
-  Version      : celle qui accompagne l'interpréteur ci-dessus
-  Source       : https://www.python.org, https://openssl-library.org,
-                 https://sourceware.org/libffi, https://sourceware.org/bzip2,
-                 https://tukaani.org/xz
-  Licence      : OpenSSL 3 : Apache-2.0 ; libffi : MIT ; bzip2 : licence BSD
-                 de bzip2 ; liblzma : domaine public ; VCRUNTIME140 :
-                 redistribuable Microsoft Visual C++
-  Vérification : voir Python ci-dessus. Les versions exactes ne sont pas
-                 relevées par ce dépôt.
-
-Interface web locale
----------------------
-
-FastAPI, uvicorn et leurs dépendances, copiés dans l'exe avec les modules Python qu'ils fournissent :
-  FastAPI 0.129 (MIT), Starlette 0.52 (BSD-3-Clause), uvicorn 0.41 (BSD-3-Clause), pydantic 2.12 et pydantic-core 2.41 (MIT),
-  annotated-types (MIT), annotated-doc (MIT), typing-extensions (PSF-2.0), typing-inspection (MIT), anyio (MIT),
-  idna (BSD-3-Clause), h11 (MIT), click (BSD-3-Clause), colorama (BSD-3-Clause)
-  Version      : celle installée à la construction ; FastAPI et uvicorn sont dans BUILDINFO.txt, les autres ne sont pas
-                 relevées. Les numéros ci-dessus sont ceux du poste de l'auteur au 2026-11-15.
-  Source       : PyPI, page de chaque projet
-  Licence      : celle indiquée à côté de chacun, lue dans les métadonnées des paquets installés
-  Vérification : exigences dans requirements.txt, installées par pip. Aucune empreinte n'est verrouillée.
+dont il a été vérifié (empreinte SHA-256 publiée, signature, ou compilation
+depuis le code source).
 
 Polices
 -------
 
-Space Grotesk (500, 600, 700) et IBM Plex Mono (400, 500, 600), alphabet latin
-  Version      : fichiers .woff2 au format Fontsource, copiés d'Aria Pilote ; la version n'est pas relevée
-  Source       : https://github.com/floriankarsten/space-grotesk et https://github.com/IBM/plex
-  Licence      : SIL Open Font License 1.1 (les textes sont dans appli/statique/polices)
-  Vérification : aucune empreinte publiée n'a été comparée
+Space Grotesk : Medium, SemiBold et Bold (latin), embarquées dans l'exe
+  Version      : paquet npm @fontsource/space-grotesk 5.3.0 (interface\package.json)
+  Source       : https://github.com/floriankarsten/space-grotesk, via https://fontsource.org
+  Licence      : SIL Open Font License 1.1
+  Vérification : à renseigner
 
-PyInstaller
------------
+IBM Plex Mono : Regular et Bold (latin), embarquées dans l'exe
+  Version      : paquet npm @fontsource/ibm-plex-mono 5.3.0 (interface\package.json)
+  Source       : https://github.com/IBM/plex, via https://fontsource.org
+  Licence      : SIL Open Font License 1.1
+  Vérification : à renseigner
 
-PyInstaller (outil de construction, dont le chargeur est copié dans l'exe)
-  Version      : 6.22.3
-  Source       : https://github.com/pyinstaller/pyinstaller
-  Licence      : GPL-2.0 ou plus récente, avec une exception qui autorise à
-                 distribuer les programmes construits avec PyInstaller sous
-                 une autre licence
-  Vérification : version épinglée dans build.ps1 et dans les workflows,
-                 installée depuis PyPI par pip. Aucune empreinte n'est
-                 verrouillée.
+Runtime et bibliothèques
+------------------------
+
+WebView2 : non embarqué. L'exe utilise le moteur WebView2 installé dans Windows.
+  Source       : https://developer.microsoft.com/microsoft-edge/webview2
+  Licence      : celle de Microsoft Edge WebView2, installé avec Windows
+
+Bibliothèque standard de Rust, compilée dans l'exe
+  Version      : à renseigner : celle de rust-toolchain.toml au moment de la version
+  Source       : https://github.com/rust-lang/rust
+  Licence      : MIT ou Apache-2.0
+  Vérification : à renseigner
+
+Paquets npm embarqués dans l'interface (@tauri-apps/api, Svelte)
+  Version      : à renseigner : celles de interface\package-lock.json au moment de la version
+  Source       : https://github.com/tauri-apps/tauri et https://github.com/sveltejs/svelte
+  Licence      : MIT ou Apache-2.0 (@tauri-apps/api), MIT (Svelte)
+  Vérification : à renseigner
+
+Crates Rust compilées dans l'exe (dont Tauri : tauri, wry, tao…)
+  Version      : celles de Cargo.lock, dans la liste ci-dessous
+  Source       : crates.io, une adresse par crate dans la liste
+  Licence      : une par crate, puis le texte de chaque licence
+  Vérification : compilées depuis leurs sources, dont Cargo.lock fixe l'empreinte ; licences, failles connues et
+                 origine contrôlées par cargo deny (deny.toml) à chaque passage des tests
+
+[généré par tools\licences-rust.ps1 : ne pas modifier à la main]
+à renseigner : lance .\tools\licences-rust.ps1 avant la version
+[fin de la partie générée]
 
 Autres composants
 -----------------
 
-Aucun autre. Le serveur llama (fork PrismML de llama.cpp) et les modèles ne sont pas
-embarqués : l'utilisateur les télécharge lui-même, et chacun a sa licence.
+(à compléter : un bloc par composant que l'appli ajoute, sur le même modèle ; supprime cette ligne s'il n'y en a pas)

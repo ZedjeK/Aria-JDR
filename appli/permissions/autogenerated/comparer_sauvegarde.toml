@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-comparer-sauvegarde"
+description = "Enables the comparer_sauvegarde command without any pre-configured scope."
+commands.allow = ["comparer_sauvegarde"]
+
+[[permission]]
+identifier = "deny-comparer-sauvegarde"
+description = "Denies the comparer_sauvegarde command without any pre-configured scope."
+commands.deny = ["comparer_sauvegarde"]

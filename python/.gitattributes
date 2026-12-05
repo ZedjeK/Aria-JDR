@@ -1,0 +1,2 @@
+# Le moteur Python de référence (version 0.3) : sources en LF, comme avant le passage à Rust.
+*.py text eol=lf
