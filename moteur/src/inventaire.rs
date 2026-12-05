@@ -608,6 +608,12 @@ impl<'a> Inventaire<'a> {
         self.perso
     }
 
+    /// Le personnage, pour changer sa fiche (son argent, ses commandes…) pendant que l'inventaire l'emprunte. Son
+    /// inventaire y est réécrit quand l'inventaire est rendu : il ne se change pas par là.
+    pub fn personnage_mut(&mut self) -> &mut Personnage {
+        self.perso
+    }
+
     pub fn contenu(&self) -> &Contenu {
         &self.contenu
     }

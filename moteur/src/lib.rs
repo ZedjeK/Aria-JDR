@@ -4,23 +4,32 @@
 //! Il est porté module par module depuis le moteur Python de la version 0.3 (`python\aria`), qui reste la
 //! référence tant que le portage n'est pas fini : chaque module porté reprend ses tests.
 
+pub mod bibliotheque;
 pub mod campagne;
 pub mod carte;
 pub mod choix;
+pub mod combat;
+pub mod commerce;
+pub mod compte_rendu;
 pub mod console;
 pub mod des;
+pub mod economie;
 pub mod equipement;
 pub mod familles;
+pub mod gains;
 pub mod gguf;
 pub mod grille;
+pub mod habillages;
 pub mod hasard;
 pub mod implants;
 pub mod inventaire;
 pub mod lieux;
 pub mod llm;
+pub mod magie;
 pub mod materiel;
 pub mod memoire;
 pub mod meteo;
+pub mod missions;
 pub mod monde;
 pub mod noms;
 pub mod optimiseur;
@@ -33,7 +42,9 @@ pub mod rencontres;
 pub mod resolution;
 pub mod ressources;
 pub mod sante_mentale;
+pub mod sauvegarde;
 pub mod soins;
 pub mod temps;
 pub mod trame;
+pub mod univers;
 pub mod vehicules;

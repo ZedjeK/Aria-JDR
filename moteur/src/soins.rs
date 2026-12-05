@@ -106,7 +106,7 @@ fn modifier_pv(patient: &mut Personnage, gain: i32) {
     }
 }
 
-/// Celui qui soigne : un personnage, ou la fiche d'un PNJ (`FichePnj`, quand le combat sera porté).
+/// Celui qui soigne : un personnage, ou la fiche d'un PNJ ([`crate::combat::FichePnj`]).
 pub trait Soigneur {
     fn nom(&self) -> &str;
     /// La compétence avec ses malus et bonus (blessure grave, implants).
@@ -341,6 +341,7 @@ fn guerir_pendant_la_nuit(perso: &mut Personnage, curseur: Curseur) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::combat::FichePnj;
     use crate::personnage::creer_personnage;
     use crate::progression::tests::netrunner;
 
@@ -367,17 +368,21 @@ mod tests {
         perso
     }
 
-    /// Le Python prend un PNJ (`FichePnj`, Médecine 70), pas encore porté : un autre personnage le remplace.
-    fn autre_soigneur() -> Personnage {
-        let mut doc = kaito(None);
-        doc.nom = "Doc Mori".into();
-        doc.competences.insert(MEDECINE.into(), 70);
-        doc
+    /// Un PNJ médecin : Médecine 70.
+    fn pnj_medecin(nom: &str) -> FichePnj {
+        FichePnj {
+            competences: [(MEDECINE.to_string(), 70)].into_iter().collect(),
+            ..FichePnj::nouvelle(nom, 30, 10)
+        }
+    }
+
+    fn autre_soigneur() -> FichePnj {
+        pnj_medecin("Doc Mori")
     }
 
     fn soigner_avec(
         des: &[u32],
-        soigneur: &mut Personnage,
+        soigneur: &mut dyn Soigneur,
         patient: &mut Personnage,
         moment: Moment,
     ) -> RapportSoin {
@@ -459,6 +464,16 @@ mod tests {
         soigner_avec(&[45, 2], &mut kaito(None), &mut patient, MATIN);
         assert_eq!(patient.pv, 2);
         assert_eq!(patient.etat, Etat::Actif);
+    }
+
+    #[test]
+    fn un_pnj_peut_soigner() {
+        let mut charcudoc = pnj_medecin("Charcudoc");
+        let mut patient = kaito(Some(2));
+        patient.blessure_grave = true;
+        let rapport = soigner_avec(&[40, 3], &mut charcudoc, &mut patient, MATIN); // 40 ≤ 70 : réussite
+        assert!(rapport.blessure_grave_soignee);
+        assert_eq!(patient.pv, 4); // PV max réduits à 4 par la blessure grave
     }
 
     #[test]
