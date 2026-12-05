@@ -1,4 +1,4 @@
-# CodeQL : GitHub relit le code à chaque changement et signale les failles connues (décision 9 du modèle).
+# CodeQL : GitHub relit le code à chaque changement et signale les failles connues.
 # Le langage « actions » relit les workflows eux-mêmes ; la stack ajoute le sien.
 name: CodeQL
 
@@ -9,6 +9,8 @@ on:
     branches: [main]
   schedule:
     - cron: "17 5 * * 1"
+  # Lancé par « Monter le socle » sur sa branche : une PR ouverte par le jeton d'un workflow ne déclenche rien.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,6 +29,13 @@ jobs:
         include:
           - language: actions
             build-mode: none
+          # Rust et TypeScript relus sans compiler.
+          - language: rust
+            build-mode: none
+          - language: javascript-typescript
+            build-mode: none
+          # Le moteur Python de la 0.3 (python\), gardé jusqu'à la fin du portage : à retirer avec lui, en
+          # supprimant aussi son analyse de code scanning, que la règle CodeQL du ruleset attend sur main.
           - language: python
             build-mode: none
     steps:

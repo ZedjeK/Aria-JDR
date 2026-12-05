@@ -1,0 +1,42 @@
+# Le moteur Python de la 0.3 (python\), référence du portage vers Rust : ses tests tournent sur chaque PR vers main
+# et sur chaque push sur main, jusqu'à ce que le portage soit fini et que python\ soit retiré.
+#
+# Ce n'est pas le check « tests » que le ruleset exige : il ne bloque pas la fusion, mais un échec se voit sur la PR.
+name: Moteur Python
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  reference:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11" # la version minimale de la 0.3 (requires-python)
+
+      - name: Installer les dépendances
+        run: python -m pip install -r python/requirements.txt
+
+      - name: Tests
+        working-directory: python
+        run: python -m pytest -q

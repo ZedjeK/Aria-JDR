@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-annuler-tache"
+description = "Enables the annuler_tache command without any pre-configured scope."
+commands.allow = ["annuler_tache"]
+
+[[permission]]
+identifier = "deny-annuler-tache"
+description = "Denies the annuler_tache command without any pre-configured scope."
+commands.deny = ["annuler_tache"]

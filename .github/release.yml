@@ -2,7 +2,8 @@
 # fusionnée est rangée sous la première catégorie dont elle porte un label. Une PR sans label de type tombe dans
 # « Autres changements ».
 #
-# Ces notes ne sont qu'une base : les notes publiées sont celles de docs/releases/<tag>.md, réécrites pour les joueurs.
+# Ces notes ne sont qu'une base : les notes publiées sont celles de docs/releases/<tag>.md, réécrites pour les
+# utilisateurs à partir de .github/release-notes.md.
 #
 # Labels de type, un par PR : feat, fix, securite, deps, docs, ci. Dependabot pose « dependencies » de lui-même.
 changelog:

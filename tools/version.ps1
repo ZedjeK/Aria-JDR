@@ -1,11 +1,22 @@
-﻿# Affiche la version sur sa dernière ligne, sans le « v ». Elle vit dans pyproject.toml, et nulle part ailleurs.
+﻿# Affiche la version sur sa dernière ligne, sans le « v ». Elle vit dans [workspace.package] de Cargo.toml, et nulle
+# part ailleurs. Forme : X.Y.Z, ou X.Y.Z-essai.N pour une version d'essai (préversion, décision 0014).
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$pyproject = Join-Path (Split-Path -Parent $PSScriptRoot) 'pyproject.toml'
-$texte = Get-Content -LiteralPath $pyproject -Raw -Encoding UTF8
-# La première ligne « version = "X.Y.Z" » : celle de la section [project]
-if ($texte -notmatch '(?m)^version\s*=\s*"(\d+\.\d+\.\d+)"\s*$') {
-    throw "Version introuvable ou mal formée dans pyproject.toml (attendu : X.Y.Z)."
+$cargo = Join-Path (Split-Path -Parent $PSScriptRoot) 'Cargo.toml'
+$dansLaSection = $false
+$version = $null
+foreach ($ligne in Get-Content -LiteralPath $cargo -Encoding UTF8) {
+    if ($ligne -match '^\s*\[([^\]]+)\]\s*$') {
+        $dansLaSection = ($Matches[1].Trim() -eq 'workspace.package')
+        continue
+    }
+    if ($dansLaSection -and $ligne -match '^\s*version\s*=\s*"([^"]*)"') {
+        $version = $Matches[1]
+        break
+    }
 }
-$Matches[1]
+if (-not $version -or $version -notmatch '^\d+\.\d+\.\d+(-essai\.[1-9]\d*)?$') {
+    throw "Version introuvable ou mal formée dans [workspace.package] de Cargo.toml (attendu : X.Y.Z, ou X.Y.Z-essai.N)."
+}
+$version

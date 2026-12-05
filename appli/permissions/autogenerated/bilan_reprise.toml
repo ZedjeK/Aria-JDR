@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bilan-reprise"
+description = "Enables the bilan_reprise command without any pre-configured scope."
+commands.allow = ["bilan_reprise"]
+
+[[permission]]
+identifier = "deny-bilan-reprise"
+description = "Denies the bilan_reprise command without any pre-configured scope."
+commands.deny = ["bilan_reprise"]

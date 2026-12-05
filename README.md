@@ -14,6 +14,8 @@ Application de jeu de rôle solo : on choisit son univers (fantasy, cyberpunk, p
 
 Les règles du jeu sont dans [REGLES.md](REGLES.md).
 
+> **Portage en cours.** La version publiée (0.3) est écrite en Python. Le dépôt passe à Rust et Tauri, la stack commune des applis Aria : le moteur Python reste dans `python\` comme référence jusqu'à la fin du portage. Tant qu'il n'est pas fini, la branche `main` ne produit pas de nouvelle version du jeu, et ce README décrit la 0.3 ; ses commandes depuis les sources se lancent dans `python\`.
+
 ## Avant de commencer
 
 Windows 10 ou 11, 64 bits, sans droits administrateur. Une carte graphique NVIDIA fait tourner le MJ : la seule essayée est une RTX 4080 SUPER (16 Gio), avec Qwen3.8 27B. Le serveur llama et les modèles ne sont pas dans l'exe (plusieurs Go) : voir « L'exe portable ». Hors des mises à jour (une requête vers GitHub au lancement, qu'une case des Réglages coupe), le jeu n'ouvre aucune connexion vers Internet : son interface s'ouvre dans ton navigateur, mais elle est servie par ton PC, sur `127.0.0.1:8420`.
@@ -30,24 +32,27 @@ Tout ce que le jeu écrit (campagnes, profil du MJ, journaux) va dans le dossier
 
 ## Principe
 
-- **Le code arbitre** : jets de dés, points de vie, Santé mentale, progression. C'est le moteur, dans le dossier `aria/`.
+- **Le code arbitre** : jets de dés, points de vie, Santé mentale, progression. C'est le moteur, dans le dossier `python/aria/` (porté en Rust dans `moteur/`).
 - **Le LLM raconte** : il décrit les scènes, fait parler les personnages et appelle le moteur quand une règle s'applique.
 - **Les univers** sont des fichiers JSON dans le dossier `univers/` : réglages, noms des compétences, parcours et armurerie. Le moteur les vérifie au chargement.
 - **La bibliothèque** (dossier `bibliotheque/`) range une seule fois tout ce qui peut exister dans une partie : les parcours des 8 genres, les armes, les armures, les modifications, les fabricants, les implants, les véhicules et les drones, les domaines de magie. Chaque entrée dit dans quels genres elle a sa place ; une campagne ne garde que ce qui a droit à son genre et à sa magie. Le moteur vérifie toute la bibliothèque au chargement, avec les règles du jeu.
 
 ## Depuis les sources
 
-```bash
+```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r python\requirements.txt
+Set-Location python
 ```
+
+Les commandes Python qui suivent se lancent depuis le dossier `python\`.
 
 ## Jouer la démo
 
 Une ruelle de Néo-Tokyo : tu joues Kaito, le Netrunner, contre deux gangers. Les dés sont vraiment aléatoires, chaque partie est différente.
 
-```bash
-.venv\Scripts\python.exe -m aria.demo
+```powershell
+..\.venv\Scripts\python.exe -m aria.demo
 ```
 
 La partie est sauvegardée dans `.Aria-JDR\demo_kaito.json`.
@@ -56,26 +61,26 @@ La partie est sauvegardée dans `.Aria-JDR\demo_kaito.json`.
 
 Dans l'interface : Réglages › « Qualifier le MJ ». Depuis les sources, en console :
 
-Le MJ tourne avec [le fork PrismML de llama.cpp](https://github.com/PrismML-Eng/llama.cpp), attendu par défaut dans `%USERPROFILE%\Aria-LLM\llama-prism\`, avec les modèles dans `%USERPROFILE%\Aria-LLM\modeles\` (la liste est dans `aria/optimiseur.py`).
+Le MJ tourne avec [le fork PrismML de llama.cpp](https://github.com/PrismML-Eng/llama.cpp), attendu par défaut dans `%USERPROFILE%\Aria-LLM\llama-prism\`, avec les modèles dans `%USERPROFILE%\Aria-LLM\modeles\` (la liste est dans `python/aria/optimiseur.py`).
 
-```bash
-.venv\Scripts\python.exe -m aria.banc
+```powershell
+..\.venv\Scripts\python.exe -m aria.banc
 ```
 
 Le banc lit la VRAM de la carte graphique, choisit le contexte et le cache qui tiennent, puis fait jouer au modèle 88 situations, dont 23 pièges où il serait tenté de trancher sans les dés, de jouer à la place du joueur, de croire un faux souvenir, de lancer un sort que le personnage ne connaît pas, d'accorder de l'argent et du butin que le moteur n'a pas tirés, ou de décider lui-même d'une réputation, d'un indice ou de l'issue d'une mêlée. Kaito y joue avec son inventaire et son argent : acheter, marchander, revendre, payer un service, accepter une mission, fouiller un adversaire ou une cache, travailler une semaine, emprunter. Onze situations se jouent dans un petit monde vivant, avec ses quartiers et ses factions : changer de quartier, prendre une offre de mission, préparer une mêlée ou s'y battre, trouver un indice, enquêter chez l'antagoniste. Huit autres s'y jouent avec l'aléatoire du monde : créer un PNJ par son rôle et sa menace, compter le temps qu'il fait dehors et pas à l'abri, suivre une piste sous la pluie, fouiller un quartier pour y trouver un lieu caché, indiquer un lieu de la carte, faire entrer en scène le tenancier d'un lieu ou le PNJ d'une rencontre de rue, refuser de changer le temps ou d'inventer une armurerie. Le combat à pied, que le code mène pendant que le MJ le raconte, a ses propres situations : déclencher le combat en donnant le lieu et le décor de la scène (un bar, un toit nu, un parking barricadé), raconter un round à partir des faits (sans chiffre, sans fait inventé, sans rien décider à la place du joueur), jouer « Parler » et « Autre action » avec de simples jets, ouvrir la poursuite d'une fuite. Le MJ n'a d'office qu'un socle de vingt outils ; les autres sont rangés par famille (combat, poursuite et véhicules, commerce, missions et trame, soins et santé mentale, magie). Le moteur ouvre seul les familles que la situation impose, et le MJ ouvre les autres quand il en a besoin, deux au plus par scène : trois situations vérifient qu'il n'en ouvre pas pour une simple conversation, qu'il en ouvre une troisième quand il le faut, et qu'il ne raconte pas un paiement sans son outil. Les situations de magie se jouent avec Elara, une mage, dans un univers de Fantasy étalon (`univers/fantasy.json`), avec les domaines de l'annexe C des règles. Il garde le plus petit budget de réflexion qui passe : au moins 90 % des situations normales et tous les pièges, chacune réussie deux fois. Le résultat va dans `.Aria-JDR\profil_mj.json`. Si aucun modèle ne passe, il n'y a pas de MJ sur ce PC. `--tous` qualifie tous les modèles présents, pour comparer, et `--budgets 128 256 512` limite les budgets essayés, pour gagner du temps.
 
 Le générateur d'univers a son propre banc, avec le modèle retenu : cinq cadres de référence (Osaka 2091, Arkham 1925, le Mékong en 1968, un royaume médiéval, Lyon en 2061), joués deux fois. Le code vérifie que rien d'anachronique ne reste, que les noms ne sont ni anglais ni fautifs, et que l'univers a de 15 à 30 parcours. Il garde le plus petit budget qui réussit au moins 9 essais sur 10 (`budget_generateur` dans le profil). Le menu « qualifier » enchaîne les deux bancs. Requalifier le MJ seul garde ce budget tant que le modèle et la carte graphique ne changent pas ; sinon, le jeu crée les univers avec le budget du MJ jusqu'au prochain banc du générateur.
 
-```bash
-.venv\Scripts\python.exe -m aria.banc_generateur --budgets 512
+```powershell
+..\.venv\Scripts\python.exe -m aria.banc_generateur --budgets 512
 ```
 
 ## Jouer avec le MJ
 
 La même ruelle, mais en texte libre : tu écris ce que fait Kaito, et le MJ retenu par le banc appelle le moteur puis raconte. Chaque jet s'affiche avant la narration, pour que tu voies toujours ce que disent les dés.
 
-```bash
-.venv\Scripts\python.exe -m aria.jeu
+```powershell
+..\.venv\Scripts\python.exe -m aria.jeu
 ```
 
 En combat à pied (à mains nues, au couteau, au pistolet, au fusil), c'est le code qui mène : à chaque tour, il joue les ennemis avec une petite IA (un bretteur fonce, un tireur s'abrite et vise ; chacun tient compte de son moral, de son arme et du couvert), et à ton tour il t'offre un menu de boutons : attaquer, viser, recharger, débloquer, changer d'arme, te mettre à couvert, lancer un sort à une cible, stabiliser un blessé, parler, tenter autre chose, fuir, terminer le tour. Les options impossibles sont grisées, avec la raison. Le combat se joue sur une carte en cases hexagonales (REGLES.md 7.11) que le code dessine d'après le lieu choisi par le MJ (ruelle, entrepôt, bar, toit, parking, couloir) : chacun a une position, une arme de mêlée exige le contact, une arme de tir a sa portée en cases, et le couvert vient des obstacles entre le tireur et sa cible. Le menu propose de se déplacer (au contact d'un ennemi, à couvert de lui, loin de lui, près d'un allié) et l'écran donne les positions en mots. Dans l'interface, la carte du combat s'affiche au-dessus du journal : les obstacles, les pions de chaque camp, celui dont c'est le tour, et en cyan les cases que tu peux atteindre ; dans « Se déplacer… », les destinations du menu sont numérotées sur la carte et un clic sur l'une d'elles la choisit. Les deux cartes, celle de la campagne et celle du combat, prennent l'habillage du genre : Néon (Cyberpunk, Science-fiction), Parchemin (Fantasy), Gothique (Dark fantasy, Horreur), État-major (Militaire, Contemporain), Rouille (Post-apo). Les Réglages permettent d'en imposer un. Le MJ ne tire plus les dés des ennemis : il raconte chaque round à partir des faits que le code lui donne, sans chiffre et sans rien décider à ta place. « Parler », « Autre action » et « Fuir » lui rendent la main pour cette action seulement. Dans les Réglages, tu choisis quand il raconte (à chaque round, à la fin seulement, ou jamais), si tu vois les PV exacts des ennemis et si tu choisis ta défense à chaque attaque. Un essai est éteint par défaut : laisser le MJ choisir les actions des ennemis (le code garde toujours une IA de repli). Les combats avec un drone, une arme de zone, un lanceur de sorts ou un véhicule se jouent comme avant, avec le MJ aux commandes : le moteur tient le tour de parole, écrit à chaque fin de round la fiche du combat (`combat.md`) et la donne au MJ pour qu'il raconte avec les vrais PV. Dans les deux cas, quand le combat se termine, ses moments forts et son résultat rejoignent les souvenirs de la campagne (`souvenirs.md`), puis la fiche est effacée.
@@ -88,8 +93,8 @@ Dans ce monde, le hasard est tiré par le moteur et non inventé par le MJ (REGL
 
 Pour une autre campagne, dans un univers généré depuis la bibliothèque, donne-lui un nom et un genre ; les réglages sont préremplis selon le genre (REGLES.md 1.2). L'univers est écrit une seule fois dans le dossier de la campagne (`univers.json`) et ne change plus ensuite. Une nouvelle campagne commence par la création de ton personnage, guidée : réponds « tout » pour que tout soit proposé d'un coup (les chiffres par le code, le nom et la personnalité par le LLM), ou avance pas à pas en gardant, relançant ou saisissant chaque étape. Vient ensuite l'amorce de la campagne : donne ton idée de départ en une phrase, ou laisse le jeu piocher un plan dans la bibliothèque ; le MJ en tire le passé de ton personnage, le lieu, les gens qu'il connaît et ce qui l'occupe, rangés dans la mémoire de la campagne (REGLES.md 5).
 
-```bash
-.venv\Scripts\python.exe -m aria.jeu --campagne osaka --genre Cyberpunk --nom "Osaka 2091" --cadre "Osaka sous la pluie acide" --annee 2091
+```powershell
+..\.venv\Scripts\python.exe -m aria.jeu --campagne osaka --genre Cyberpunk --nom "Osaka 2091" --cadre "Osaka sous la pluie acide" --annee 2091
 ```
 
 Le MJ adapte l'univers au cadre : tout ce qui apparaît après l'année du cadre est retiré par le code (sans `--annee`, le MJ la déduit du cadre), puis il retire ce qui n'a pas sa place, renomme ce qui jure et ajoute des parcours propres au cadre. `--surprends-moi` lui laisse proposer le nom et le cadre.
@@ -186,14 +191,9 @@ L'exe embarque l'interpréteur Python et ses bibliothèques natives, le chargeur
 
 ## Compiler soi-même
 
-Il faut Python 3.11 ou plus. Une fois, depuis la racine du dépôt :
+L'exe de la 0.3 se construit depuis le tag `v0.3.0` (Python et PyInstaller, voir le README de ce tag). Sur `main`, `.\build.ps1` construit l'appli Rust en cours de portage, qui ne joue pas encore.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Puis :
+Il faut Rust (installé par rustup, à la version de `rust-toolchain.toml`), les Build Tools de Visual Studio (compilateur MSVC et SDK Windows 11) et Node.js (version de `.node-version`). Puis :
 
 ```powershell
 .\build.ps1
@@ -204,21 +204,32 @@ L'exe est dans `.work\sortie\Aria-JDR.exe`. `.\tools\empaqueter.ps1` en fait le 
 ## Structure
 
 ```
-aria/           le moteur, le MJ, la table, les bancs ; aria/prompts/ : les prompts du MJ
-appli/          l'interface web locale : serveur FastAPI, données, coffre, instance unique, mises à jour ; appli/statique/ : la page
+moteur/         le moteur en Rust (règles, dés, combat, monde, MJ), en cours de portage
+appli/          l'exe Windows : fenêtre Tauri, posée sur le socle commun des applis Aria
+interface/      l'interface (Svelte 5, TypeScript)
+python/         la version 0.3 en Python, référence du portage : moteur (aria/), interface web (appli/), tests (tests/)
+prompts/        les prompts du MJ
 univers/        les univers en JSON
 bibliotheque/   parcours, armes, armures, implants, véhicules, magie
-tests/          les tests (pytest)
-tools/          version, tests, empaquetage, vérification de release, protections du dépôt
-docs/           la fiche projet (FICHE.md) et les notes de version
+tools/          version, tests, icône, licences, empaquetage, vérification de release, protections du dépôt
+docs/           la fiche projet (FICHE.md), le contrat et les décisions communes, les notes de version
 REGLES.md       le livre de règles
-build.ps1       construit l'exe portable dans .work\sortie
+build.ps1       construit l'exe dans .work\sortie
 ```
 
 ## Lancer les tests
 
+L'appli Rust et son interface :
+
 ```powershell
 .\tools\tester.ps1
+```
+
+Le moteur Python de référence :
+
+```powershell
+Set-Location python
+..\.venv\Scripts\python.exe -m pytest
 ```
 
 ## Licence

@@ -16,10 +16,11 @@ if EMBARQUE:
     RESSOURCES = Path(sys._MEIPASS)
     RACINE = Path(sys.executable).resolve().parent
 else:
-    RESSOURCES = RACINE = Path(__file__).resolve().parent.parent
+    # Sources : le moteur est dans pythonria, les ressources communes (univers, bibliothèque, prompts) à la racine.
+    RESSOURCES = RACINE = Path(__file__).resolve().parent.parent.parent
 
 UNIVERS = RESSOURCES / "univers"
-PROMPTS = RESSOURCES / "aria" / "prompts"
+PROMPTS = RESSOURCES / "prompts"
 DONNEES = Path.home() / ".Aria-JDR"
 
 

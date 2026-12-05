@@ -15,6 +15,13 @@
 *.woff2 binary
 *.zip   binary
 
-# Python : sources en LF, lus tels quels par l'exe
-*.py   text eol=lf
-*.toml text eol=lf
+# Rust, Svelte et TypeScript : fins de ligne LF, comme les écrivent leurs outils
+*.rs              text eol=lf
+*.toml            text eol=lf
+*.svelte          text eol=lf
+*.ts              text eol=lf
+*.js              text eol=lf
+*.css             text eol=lf
+*.html            text eol=lf
+Cargo.lock        text eol=lf
+package-lock.json text eol=lf

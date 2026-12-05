@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-essayer-tache-longue"
+description = "Enables the essayer_tache_longue command without any pre-configured scope."
+commands.allow = ["essayer_tache_longue"]
+
+[[permission]]
+identifier = "deny-essayer-tache-longue"
+description = "Denies the essayer_tache_longue command without any pre-configured scope."
+commands.deny = ["essayer_tache_longue"]

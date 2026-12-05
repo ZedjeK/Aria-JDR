@@ -9,6 +9,8 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Lancé par « Monter le socle » sur sa branche : une PR ouverte par le jeton d'un workflow ne déclenche rien.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,12 +33,38 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          python-version: "3.11" # la version minimale du projet (requires-python)
+          # Version exacte de Node.js dans .node-version : à monter à la main, par une PR, comme rust-toolchain.toml
+          # (Dependabot ne le suit pas).
+          node-version-file: .node-version
 
-      - name: Installer les dépendances
-        run: python -m pip install -r requirements.txt
+      - name: Rust (la version de rust-toolchain.toml)
+        run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # Seule main enregistre le cache ; les PR et les tags le lisent sans pouvoir le remplacer.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # cargo-deny (tools\tester.ps1, deny.toml) et cargo-about (tools\licences-rust.ps1), à des versions exactes,
+      # binaires vérifiés par l'action : à monter à la main, par une PR (Dependabot ne suit que l'action).
+      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
+        with:
+          tool: cargo-deny@0.20.2,cargo-about@0.9.3
+
+      # Règles et exceptions dans PSScriptAnalyzerSettings.psd1. Le module est installé à une version exacte :
+      # à monter à la main, par une PR, comme les autres outils (Dependabot ne le suit pas).
+      - name: Analyse des scripts PowerShell
+        run: |
+          Install-PSResource -Name PSScriptAnalyzer -Version '[1.25.0]' -Repository PSGallery -TrustRepository -Quiet
+          Import-Module PSScriptAnalyzer -RequiredVersion 1.25.0
+          $remarques = @(Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1)
+          if ($remarques.Count -gt 0) {
+            $remarques | Format-Table Severity, RuleName, ScriptName, Line, Message -AutoSize -Wrap | Out-String -Width 220 | Write-Host
+            throw "PSScriptAnalyzer : $($remarques.Count) remarque(s) à corriger."
+          }
+          Write-Host 'PSScriptAnalyzer : aucune remarque.'
 
       - name: Tests
         run: ./tools/tester.ps1

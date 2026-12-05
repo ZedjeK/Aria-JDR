@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lister-sauvegardes"
+description = "Enables the lister_sauvegardes command without any pre-configured scope."
+commands.allow = ["lister_sauvegardes"]
+
+[[permission]]
+identifier = "deny-lister-sauvegardes"
+description = "Denies the lister_sauvegardes command without any pre-configured scope."
+commands.deny = ["lister_sauvegardes"]

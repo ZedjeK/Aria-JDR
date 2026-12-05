@@ -164,7 +164,7 @@ def creer_app(jeton: str, port: int, racine: Path | None = None, arreter: Callab
 
     @app.get("/logo.svg", include_in_schema=False)
     def logo():
-        return FileResponse(identite.racine() / "docs" / "logo.svg", media_type="image/svg+xml")
+        return FileResponse(identite.racine().parent / "docs" / "logo.svg", media_type="image/svg+xml")
 
     app.mount("/", StaticFiles(directory=identite.racine() / "appli" / "statique", html=True), name="statique")
     return app

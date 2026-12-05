@@ -1,0 +1,13 @@
+[package]
+name = "aria-moteur"
+description = "Le moteur du jeu : règles, dés, personnages, combat, monde, MJ. Sans fenêtre ni appel à Windows."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
