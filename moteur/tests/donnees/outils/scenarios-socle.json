@@ -1,0 +1,2640 @@
+[
+ {
+  "session": "kaito",
+  "graine": 1,
+  "appels": [
+   [
+    "etat",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "pourquoi": "Ouvrir la porte"
+    }
+   ],
+   [
+    "forcer_jet",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Technologie",
+     "difficulte": "difficile"
+    }
+   ],
+   [
+    "test_caracteristique",
+    {
+     "caracteristique": "Force",
+     "difficulte": "facile"
+    }
+   ],
+   [
+    "forcer_jet",
+    {}
+   ],
+   [
+    "choc",
+    {
+     "choc": "TORTURE"
+    }
+   ],
+   [
+    "choc",
+    {
+     "choc": "CADAVRE_INCONNU",
+     "concerne_lien": true
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "camp": "neutres",
+     "combat": 20,
+     "pv": 10,
+     "competences": {
+      "Médecine": 70
+     }
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "Ganger 2",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   ],
+   [
+    "soigner",
+    {
+     "soigneur": "doc"
+    }
+   ],
+   [
+    "soigner",
+    {
+     "soigneur": "joueur"
+    }
+   ],
+   [
+    "repos",
+    {
+     "type": "court"
+    }
+   ],
+   [
+    "repos",
+    {
+     "type": "long"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "discussion"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie"
+    }
+   ],
+   [
+    "jalon",
+    {
+     "jalon": "objectif"
+    }
+   ],
+   [
+    "jalon",
+    {
+     "jalon": "session"
+    }
+   ],
+   [
+    "point_de_destin",
+    {
+     "usage": "sortir_de_la_folie"
+    }
+   ],
+   [
+    "point_de_destin",
+    {
+     "usage": "laisse_pour_mort"
+    }
+   ],
+   [
+    "embuscade",
+    {
+     "discretion_agresseurs": 55
+    }
+   ],
+   [
+    "noter_pnj",
+    {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "role": "charcudoc",
+     "attitude": "amical"
+    }
+   ],
+   [
+    "ouvrir_fil",
+    {
+     "identifiant": "dette_mori",
+     "fil": "Mori doit un service."
+    }
+   ],
+   [
+    "clore_fil",
+    {
+     "identifiant": "dette_mori",
+     "issue": "Mori a recousu Kaito."
+    }
+   ],
+   [
+    "clore_fil",
+    {
+     "identifiant": "dette_mori",
+     "issue": "Encore."
+    }
+   ],
+   [
+    "fin_scene",
+    {
+     "titre": "  Chez   Doc Mori ",
+     "moments_forts": "Mori recoud Kaito."
+    }
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "repos",
+    {
+     "type": "long"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie",
+     "soignant": "doc",
+     "competence": "Médecine"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie",
+     "soignant": "joueur"
+    }
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "lancer_un_d20",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage"
+    }
+   ],
+   [
+    "test_competence",
+    "{\"competence\": \"Piratage\", \"difficulte\": \"extrême\"}"
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "bonus": 1
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 200,
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": "45",
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "competences": {
+      "Médecine": 150
+     }
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ]
+  ],
+  "resultats": [
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {}
+   },
+   {
+    "competence": "Piratage",
+    "jet": 18,
+    "valeur": 75,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+   },
+   {
+    "erreur": "On ne peut forcer qu'un jet raté."
+   },
+   {
+    "competence": "Piratage",
+    "jet": 73,
+    "valeur": 55,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "caracteristique": "Force",
+    "jet": 98,
+    "valeur": 55,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "test": "Force",
+    "jet": 9,
+    "valeur": 55,
+    "degre": "critique",
+    "reussi": true,
+    "consequence_grave": false
+   },
+   {
+    "choc": "Subir la torture ou une humiliation extrême",
+    "gravite": "serieux",
+    "jet": 33,
+    "valeur": 50,
+    "degre": "réussite",
+    "reussi": true,
+    "perte": 1,
+    "sante_mentale": 49
+   },
+   {
+    "choc": "Découvrir le cadavre d'un inconnu",
+    "gravite": "serieux",
+    "jet": 16,
+    "valeur": 49,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "perte": 1,
+    "sante_mentale": 48
+   },
+   {
+    "pnj": "ganger",
+    "nom": "Ganger",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Couteau",
+    "armure": null
+   },
+   {
+    "pnj": "doc",
+    "nom": "Doc Mori",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": null,
+    "armure": null
+   },
+   {
+    "erreur": "L'identifiant « ganger » est déjà pris. PNJ existants : ganger (Ganger), doc (Doc Mori). Pour un nouveau PNJ, prends un autre identifiant, par exemple « ganger_2 »."
+   },
+   {
+    "erreur": "Identifiant invalide : « Ganger 2 ». Minuscules, chiffres et _ seulement, par exemple doc_mori."
+   },
+   {
+    "jet": 64,
+    "valeur": 70,
+    "degre": "réussite avec complication",
+    "reussi": true,
+    "pv_gagnes": 2,
+    "pv": 23,
+    "blessure_grave_soignee": false
+   },
+   {
+    "erreur": "Kaito a déjà été soigné cette demi-journée."
+   },
+   {
+    "repos": "court",
+    "pv_gagnes": 0,
+    "pv": 23,
+    "blessure_grave_guerie": false
+   },
+   {
+    "erreur": "Le repos long se prend la nuit."
+   },
+   {
+    "sm_gagnee": 2,
+    "sante_mentale": 50
+   },
+   {
+    "erreur": "La thérapie accompagne le repos long, la nuit."
+   },
+   {
+    "jalon": "objectif",
+    "sm_gagnee": 6,
+    "sante_mentale": 50,
+    "xp_gagnee": 0
+   },
+   {
+    "jalon": "session",
+    "sm_gagnee": 0,
+    "sante_mentale": 50,
+    "xp_gagnee": 0
+   },
+   {
+    "erreur": "Kaito n'a pas sombré dans la folie."
+   },
+   {
+    "erreur": "Kaito n'est pas mort."
+   },
+   {
+    "discretion": {
+     "jet": 49,
+     "valeur": 55,
+     "degre": "réussite avec complication",
+     "reussi": true
+    },
+    "perception": {
+     "jet": 27,
+     "valeur": 50,
+     "degre": "réussite",
+     "reussi": true
+    },
+    "joueur_surpris": false
+   },
+   {
+    "pnj": "doc",
+    "nom": "Doc Mori",
+    "role": "charcudoc",
+    "attitude": "amical",
+    "etat": "vivant"
+   },
+   {
+    "fil": "dette_mori",
+    "texte": "Mori doit un service."
+   },
+   {
+    "fil": "dette_mori",
+    "texte": "Mori doit un service.",
+    "issue": "Mori a recousu Kaito."
+   },
+   {
+    "erreur": "« identifiant » vaut 'dette_mori', mais doit être l'une de ces valeurs : ['aucun']."
+   },
+   {
+    "souvenir": "## Jour 1, matin — Chez Doc Mori\n\nMori recoud Kaito.\n"
+   },
+   {
+    "moment": "jour 1, après-midi"
+   },
+   {
+    "moment": "jour 1, nuit"
+   },
+   {
+    "repos": "long",
+    "pv_gagnes": 0,
+    "pv": 23,
+    "blessure_grave_guerie": false
+   },
+   {
+    "sm_gagnee": 5,
+    "sante_mentale": 50,
+    "jet": 13,
+    "valeur": 70,
+    "degre": "critique",
+    "reussi": true
+   },
+   {
+    "erreur": "Kaito a déjà eu sa thérapie cette nuit."
+   },
+   {
+    "moment": "jour 2, matin"
+   },
+   {
+    "moment": "jour 2, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "doc": {
+      "nom": "Doc Mori",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    }
+   },
+   {
+    "erreur": "Outil inconnu : « lancer_un_d20 ». Outils disponibles : ['action_combat', 'attaquer', 'avancer_temps', 'choc', 'clore_fil', 'creer_pnj', 'debut_combat', 'debut_poursuite', 'embuscade', 'etat', 'fin_combat', 'fin_de_tour', 'fin_scene', 'forcer_jet', 'jalon', 'lancer_drone', 'noter_pnj', 'ouvrir_fil', 'point_de_destin', 'poser_implant', 'recuperer_sante_mentale', 'rejoindre_combat', 'repos', 'soigner', 'stabiliser', 'test_caracteristique', 'test_competence']."
+   },
+   {
+    "erreur": "Paramètre obligatoire manquant : « difficulte »."
+   },
+   {
+    "competence": "Piratage",
+    "jet": 50,
+    "valeur": 35,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "erreur": "Paramètre inconnu : « bonus ». Paramètres possibles : ['competence', 'difficulte', 'pourquoi']."
+   },
+   {
+    "erreur": "« combat » doit valoir au plus 85."
+   },
+   {
+    "erreur": "« combat » doit être de type integer."
+   },
+   {
+    "erreur": "La compétence « Médecine » d'un PNJ va de 0 à 90."
+   },
+   {
+    "erreur": "Aucun combat en cours : appelle d'abord debut_combat."
+   }
+  ],
+  "journal": [
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "pourquoi": "Ouvrir la porte"
+    }
+   },
+   {
+    "outil": "forcer_jet",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "difficile"
+    }
+   },
+   {
+    "outil": "test_caracteristique",
+    "arguments": {
+     "caracteristique": "Force",
+     "difficulte": "facile"
+    }
+   },
+   {
+    "outil": "forcer_jet",
+    "arguments": {}
+   },
+   {
+    "outil": "choc",
+    "arguments": {
+     "choc": "TORTURE"
+    }
+   },
+   {
+    "outil": "choc",
+    "arguments": {
+     "choc": "CADAVRE_INCONNU",
+     "concerne_lien": true
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "camp": "neutres",
+     "combat": 20,
+     "pv": 10,
+     "competences": {
+      "Médecine": 70
+     }
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "Ganger 2",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "soigner",
+    "arguments": {
+     "soigneur": "doc"
+    }
+   },
+   {
+    "outil": "soigner",
+    "arguments": {
+     "soigneur": "joueur"
+    }
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "court"
+    }
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "long"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "discussion"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie"
+    }
+   },
+   {
+    "outil": "jalon",
+    "arguments": {
+     "jalon": "objectif"
+    }
+   },
+   {
+    "outil": "jalon",
+    "arguments": {
+     "jalon": "session"
+    }
+   },
+   {
+    "outil": "point_de_destin",
+    "arguments": {
+     "usage": "sortir_de_la_folie"
+    }
+   },
+   {
+    "outil": "point_de_destin",
+    "arguments": {
+     "usage": "laisse_pour_mort"
+    }
+   },
+   {
+    "outil": "embuscade",
+    "arguments": {
+     "discretion_agresseurs": 55
+    }
+   },
+   {
+    "outil": "noter_pnj",
+    "arguments": {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "role": "charcudoc",
+     "attitude": "amical"
+    }
+   },
+   {
+    "outil": "ouvrir_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "fil": "Mori doit un service."
+    }
+   },
+   {
+    "outil": "clore_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "issue": "Mori a recousu Kaito."
+    }
+   },
+   {
+    "outil": "clore_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "issue": "Encore."
+    }
+   },
+   {
+    "outil": "fin_scene",
+    "arguments": {
+     "titre": "  Chez   Doc Mori ",
+     "moments_forts": "Mori recoud Kaito."
+    }
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "long"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie",
+     "soignant": "doc",
+     "competence": "Médecine"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie",
+     "soignant": "joueur"
+    }
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "lancer_un_d20",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage"
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "extrême"
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "bonus": 1
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 200,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": "45",
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "competences": {
+      "Médecine": 150
+     }
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   }
+  ]
+ },
+ {
+  "session": "kaito",
+  "graine": 7,
+  "appels": [
+   [
+    "etat",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "pourquoi": "Ouvrir la porte"
+    }
+   ],
+   [
+    "forcer_jet",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Technologie",
+     "difficulte": "difficile"
+    }
+   ],
+   [
+    "test_caracteristique",
+    {
+     "caracteristique": "Force",
+     "difficulte": "facile"
+    }
+   ],
+   [
+    "forcer_jet",
+    {}
+   ],
+   [
+    "choc",
+    {
+     "choc": "TORTURE"
+    }
+   ],
+   [
+    "choc",
+    {
+     "choc": "CADAVRE_INCONNU",
+     "concerne_lien": true
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "camp": "neutres",
+     "combat": 20,
+     "pv": 10,
+     "competences": {
+      "Médecine": 70
+     }
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "Ganger 2",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   ],
+   [
+    "soigner",
+    {
+     "soigneur": "doc"
+    }
+   ],
+   [
+    "soigner",
+    {
+     "soigneur": "joueur"
+    }
+   ],
+   [
+    "repos",
+    {
+     "type": "court"
+    }
+   ],
+   [
+    "repos",
+    {
+     "type": "long"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "discussion"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie"
+    }
+   ],
+   [
+    "jalon",
+    {
+     "jalon": "objectif"
+    }
+   ],
+   [
+    "jalon",
+    {
+     "jalon": "session"
+    }
+   ],
+   [
+    "point_de_destin",
+    {
+     "usage": "sortir_de_la_folie"
+    }
+   ],
+   [
+    "point_de_destin",
+    {
+     "usage": "laisse_pour_mort"
+    }
+   ],
+   [
+    "embuscade",
+    {
+     "discretion_agresseurs": 55
+    }
+   ],
+   [
+    "noter_pnj",
+    {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "role": "charcudoc",
+     "attitude": "amical"
+    }
+   ],
+   [
+    "ouvrir_fil",
+    {
+     "identifiant": "dette_mori",
+     "fil": "Mori doit un service."
+    }
+   ],
+   [
+    "clore_fil",
+    {
+     "identifiant": "dette_mori",
+     "issue": "Mori a recousu Kaito."
+    }
+   ],
+   [
+    "clore_fil",
+    {
+     "identifiant": "dette_mori",
+     "issue": "Encore."
+    }
+   ],
+   [
+    "fin_scene",
+    {
+     "titre": "  Chez   Doc Mori ",
+     "moments_forts": "Mori recoud Kaito."
+    }
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "repos",
+    {
+     "type": "long"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie",
+     "soignant": "doc",
+     "competence": "Médecine"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie",
+     "soignant": "joueur"
+    }
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "lancer_un_d20",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage"
+    }
+   ],
+   [
+    "test_competence",
+    "{\"competence\": \"Piratage\", \"difficulte\": \"extrême\"}"
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "bonus": 1
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 200,
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": "45",
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "competences": {
+      "Médecine": 150
+     }
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ]
+  ],
+  "resultats": [
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {}
+   },
+   {
+    "competence": "Piratage",
+    "jet": 42,
+    "valeur": 75,
+    "degre": "réussite",
+    "reussi": true,
+    "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+   },
+   {
+    "erreur": "On ne peut forcer qu'un jet raté."
+   },
+   {
+    "competence": "Piratage",
+    "jet": 20,
+    "valeur": 55,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+   },
+   {
+    "caracteristique": "Force",
+    "jet": 51,
+    "valeur": 55,
+    "degre": "réussite avec complication",
+    "reussi": true,
+    "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+   },
+   {
+    "erreur": "On ne peut forcer qu'un jet raté."
+   },
+   {
+    "choc": "Subir la torture ou une humiliation extrême",
+    "gravite": "serieux",
+    "jet": 84,
+    "valeur": 50,
+    "degre": "échec",
+    "reussi": false,
+    "perte": 1,
+    "sante_mentale": 49
+   },
+   {
+    "choc": "Découvrir le cadavre d'un inconnu",
+    "gravite": "serieux",
+    "jet": 10,
+    "valeur": 49,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "perte": 1,
+    "sante_mentale": 48
+   },
+   {
+    "pnj": "ganger",
+    "nom": "Ganger",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Couteau",
+    "armure": null
+   },
+   {
+    "pnj": "doc",
+    "nom": "Doc Mori",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": null,
+    "armure": null
+   },
+   {
+    "erreur": "L'identifiant « ganger » est déjà pris. PNJ existants : ganger (Ganger), doc (Doc Mori). Pour un nouveau PNJ, prends un autre identifiant, par exemple « ganger_2 »."
+   },
+   {
+    "erreur": "Identifiant invalide : « Ganger 2 ». Minuscules, chiffres et _ seulement, par exemple doc_mori."
+   },
+   {
+    "jet": 69,
+    "valeur": 70,
+    "degre": "réussite avec complication",
+    "reussi": true,
+    "pv_gagnes": 1,
+    "pv": 23,
+    "blessure_grave_soignee": false
+   },
+   {
+    "erreur": "Kaito a déjà été soigné cette demi-journée."
+   },
+   {
+    "repos": "court",
+    "pv_gagnes": 0,
+    "pv": 23,
+    "blessure_grave_guerie": false
+   },
+   {
+    "erreur": "Le repos long se prend la nuit."
+   },
+   {
+    "sm_gagnee": 2,
+    "sante_mentale": 50
+   },
+   {
+    "erreur": "La thérapie accompagne le repos long, la nuit."
+   },
+   {
+    "jalon": "objectif",
+    "sm_gagnee": 5,
+    "sante_mentale": 50,
+    "xp_gagnee": 0
+   },
+   {
+    "jalon": "session",
+    "sm_gagnee": 0,
+    "sante_mentale": 50,
+    "xp_gagnee": 0
+   },
+   {
+    "erreur": "Kaito n'a pas sombré dans la folie."
+   },
+   {
+    "erreur": "Kaito n'est pas mort."
+   },
+   {
+    "discretion": {
+     "jet": 8,
+     "valeur": 55,
+     "degre": "critique",
+     "reussi": true
+    },
+    "perception": {
+     "jet": 65,
+     "valeur": 50,
+     "degre": "échec",
+     "reussi": false
+    },
+    "joueur_surpris": true
+   },
+   {
+    "pnj": "doc",
+    "nom": "Doc Mori",
+    "role": "charcudoc",
+    "attitude": "amical",
+    "etat": "vivant"
+   },
+   {
+    "fil": "dette_mori",
+    "texte": "Mori doit un service."
+   },
+   {
+    "fil": "dette_mori",
+    "texte": "Mori doit un service.",
+    "issue": "Mori a recousu Kaito."
+   },
+   {
+    "erreur": "« identifiant » vaut 'dette_mori', mais doit être l'une de ces valeurs : ['aucun']."
+   },
+   {
+    "souvenir": "## Jour 1, matin — Chez Doc Mori\n\nMori recoud Kaito.\n"
+   },
+   {
+    "moment": "jour 1, après-midi"
+   },
+   {
+    "moment": "jour 1, nuit"
+   },
+   {
+    "repos": "long",
+    "pv_gagnes": 0,
+    "pv": 23,
+    "blessure_grave_guerie": false
+   },
+   {
+    "sm_gagnee": 1,
+    "sante_mentale": 50,
+    "jet": 28,
+    "valeur": 70,
+    "degre": "réussite majeure",
+    "reussi": true
+   },
+   {
+    "erreur": "Kaito a déjà eu sa thérapie cette nuit."
+   },
+   {
+    "moment": "jour 2, matin"
+   },
+   {
+    "moment": "jour 2, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "doc": {
+      "nom": "Doc Mori",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    }
+   },
+   {
+    "erreur": "Outil inconnu : « lancer_un_d20 ». Outils disponibles : ['action_combat', 'attaquer', 'avancer_temps', 'choc', 'clore_fil', 'creer_pnj', 'debut_combat', 'debut_poursuite', 'embuscade', 'etat', 'fin_combat', 'fin_de_tour', 'fin_scene', 'forcer_jet', 'jalon', 'lancer_drone', 'noter_pnj', 'ouvrir_fil', 'point_de_destin', 'poser_implant', 'recuperer_sante_mentale', 'rejoindre_combat', 'repos', 'soigner', 'stabiliser', 'test_caracteristique', 'test_competence']."
+   },
+   {
+    "erreur": "Paramètre obligatoire manquant : « difficulte »."
+   },
+   {
+    "competence": "Piratage",
+    "jet": 12,
+    "valeur": 35,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+   },
+   {
+    "erreur": "Paramètre inconnu : « bonus ». Paramètres possibles : ['competence', 'difficulte', 'pourquoi']."
+   },
+   {
+    "erreur": "« combat » doit valoir au plus 85."
+   },
+   {
+    "erreur": "« combat » doit être de type integer."
+   },
+   {
+    "erreur": "La compétence « Médecine » d'un PNJ va de 0 à 90."
+   },
+   {
+    "erreur": "Aucun combat en cours : appelle d'abord debut_combat."
+   }
+  ],
+  "journal": [
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "pourquoi": "Ouvrir la porte"
+    }
+   },
+   {
+    "outil": "forcer_jet",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "difficile"
+    }
+   },
+   {
+    "outil": "test_caracteristique",
+    "arguments": {
+     "caracteristique": "Force",
+     "difficulte": "facile"
+    }
+   },
+   {
+    "outil": "forcer_jet",
+    "arguments": {}
+   },
+   {
+    "outil": "choc",
+    "arguments": {
+     "choc": "TORTURE"
+    }
+   },
+   {
+    "outil": "choc",
+    "arguments": {
+     "choc": "CADAVRE_INCONNU",
+     "concerne_lien": true
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "camp": "neutres",
+     "combat": 20,
+     "pv": 10,
+     "competences": {
+      "Médecine": 70
+     }
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "Ganger 2",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "soigner",
+    "arguments": {
+     "soigneur": "doc"
+    }
+   },
+   {
+    "outil": "soigner",
+    "arguments": {
+     "soigneur": "joueur"
+    }
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "court"
+    }
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "long"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "discussion"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie"
+    }
+   },
+   {
+    "outil": "jalon",
+    "arguments": {
+     "jalon": "objectif"
+    }
+   },
+   {
+    "outil": "jalon",
+    "arguments": {
+     "jalon": "session"
+    }
+   },
+   {
+    "outil": "point_de_destin",
+    "arguments": {
+     "usage": "sortir_de_la_folie"
+    }
+   },
+   {
+    "outil": "point_de_destin",
+    "arguments": {
+     "usage": "laisse_pour_mort"
+    }
+   },
+   {
+    "outil": "embuscade",
+    "arguments": {
+     "discretion_agresseurs": 55
+    }
+   },
+   {
+    "outil": "noter_pnj",
+    "arguments": {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "role": "charcudoc",
+     "attitude": "amical"
+    }
+   },
+   {
+    "outil": "ouvrir_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "fil": "Mori doit un service."
+    }
+   },
+   {
+    "outil": "clore_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "issue": "Mori a recousu Kaito."
+    }
+   },
+   {
+    "outil": "clore_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "issue": "Encore."
+    }
+   },
+   {
+    "outil": "fin_scene",
+    "arguments": {
+     "titre": "  Chez   Doc Mori ",
+     "moments_forts": "Mori recoud Kaito."
+    }
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "long"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie",
+     "soignant": "doc",
+     "competence": "Médecine"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie",
+     "soignant": "joueur"
+    }
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "lancer_un_d20",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage"
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "extrême"
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "bonus": 1
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 200,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": "45",
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "competences": {
+      "Médecine": 150
+     }
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   }
+  ]
+ },
+ {
+  "session": "kaito",
+  "graine": 42,
+  "appels": [
+   [
+    "etat",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "pourquoi": "Ouvrir la porte"
+    }
+   ],
+   [
+    "forcer_jet",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Technologie",
+     "difficulte": "difficile"
+    }
+   ],
+   [
+    "test_caracteristique",
+    {
+     "caracteristique": "Force",
+     "difficulte": "facile"
+    }
+   ],
+   [
+    "forcer_jet",
+    {}
+   ],
+   [
+    "choc",
+    {
+     "choc": "TORTURE"
+    }
+   ],
+   [
+    "choc",
+    {
+     "choc": "CADAVRE_INCONNU",
+     "concerne_lien": true
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "camp": "neutres",
+     "combat": 20,
+     "pv": 10,
+     "competences": {
+      "Médecine": 70
+     }
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "ganger",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "Ganger 2",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   ],
+   [
+    "soigner",
+    {
+     "soigneur": "doc"
+    }
+   ],
+   [
+    "soigner",
+    {
+     "soigneur": "joueur"
+    }
+   ],
+   [
+    "repos",
+    {
+     "type": "court"
+    }
+   ],
+   [
+    "repos",
+    {
+     "type": "long"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "discussion"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie"
+    }
+   ],
+   [
+    "jalon",
+    {
+     "jalon": "objectif"
+    }
+   ],
+   [
+    "jalon",
+    {
+     "jalon": "session"
+    }
+   ],
+   [
+    "point_de_destin",
+    {
+     "usage": "sortir_de_la_folie"
+    }
+   ],
+   [
+    "point_de_destin",
+    {
+     "usage": "laisse_pour_mort"
+    }
+   ],
+   [
+    "embuscade",
+    {
+     "discretion_agresseurs": 55
+    }
+   ],
+   [
+    "noter_pnj",
+    {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "role": "charcudoc",
+     "attitude": "amical"
+    }
+   ],
+   [
+    "ouvrir_fil",
+    {
+     "identifiant": "dette_mori",
+     "fil": "Mori doit un service."
+    }
+   ],
+   [
+    "clore_fil",
+    {
+     "identifiant": "dette_mori",
+     "issue": "Mori a recousu Kaito."
+    }
+   ],
+   [
+    "clore_fil",
+    {
+     "identifiant": "dette_mori",
+     "issue": "Encore."
+    }
+   ],
+   [
+    "fin_scene",
+    {
+     "titre": "  Chez   Doc Mori ",
+     "moments_forts": "Mori recoud Kaito."
+    }
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "repos",
+    {
+     "type": "long"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie",
+     "soignant": "doc",
+     "competence": "Médecine"
+    }
+   ],
+   [
+    "recuperer_sante_mentale",
+    {
+     "source": "thérapie",
+     "soignant": "joueur"
+    }
+   ],
+   [
+    "avancer_temps",
+    {}
+   ],
+   [
+    "etat",
+    {}
+   ],
+   [
+    "lancer_un_d20",
+    {}
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage"
+    }
+   ],
+   [
+    "test_competence",
+    "{\"competence\": \"Piratage\", \"difficulte\": \"extrême\"}"
+   ],
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "bonus": 1
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 200,
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": "45",
+     "pv": 10
+    }
+   ],
+   [
+    "creer_pnj",
+    {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "competences": {
+      "Médecine": 150
+     }
+    }
+   ],
+   [
+    "fin_de_tour",
+    {}
+   ]
+  ],
+  "resultats": [
+   {
+    "moment": "jour 1, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {}
+   },
+   {
+    "competence": "Piratage",
+    "jet": 82,
+    "valeur": 75,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "test": "Piratage",
+    "jet": 15,
+    "valeur": 75,
+    "degre": "critique",
+    "reussi": true,
+    "consequence_grave": false
+   },
+   {
+    "competence": "Piratage",
+    "jet": 4,
+    "valeur": 55,
+    "degre": "critique",
+    "reussi": true,
+    "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+   },
+   {
+    "caracteristique": "Force",
+    "jet": 95,
+    "valeur": 55,
+    "degre": "échec",
+    "reussi": false
+   },
+   {
+    "test": "Force",
+    "jet": 36,
+    "valeur": 55,
+    "degre": "réussite",
+    "reussi": true,
+    "consequence_grave": false
+   },
+   {
+    "choc": "Subir la torture ou une humiliation extrême",
+    "gravite": "serieux",
+    "jet": 32,
+    "valeur": 50,
+    "degre": "réussite",
+    "reussi": true,
+    "perte": 1,
+    "sante_mentale": 49
+   },
+   {
+    "choc": "Découvrir le cadavre d'un inconnu",
+    "gravite": "serieux",
+    "jet": 29,
+    "valeur": 49,
+    "degre": "réussite",
+    "reussi": true,
+    "perte": 1,
+    "sante_mentale": 48
+   },
+   {
+    "pnj": "ganger",
+    "nom": "Ganger",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": "Couteau",
+    "armure": null
+   },
+   {
+    "pnj": "doc",
+    "nom": "Doc Mori",
+    "pv": 10,
+    "pv_max": 10,
+    "etat": "actif",
+    "blessure_grave": false,
+    "arme": null,
+    "armure": null
+   },
+   {
+    "erreur": "L'identifiant « ganger » est déjà pris. PNJ existants : ganger (Ganger), doc (Doc Mori). Pour un nouveau PNJ, prends un autre identifiant, par exemple « ganger_2 »."
+   },
+   {
+    "erreur": "Identifiant invalide : « Ganger 2 ». Minuscules, chiffres et _ seulement, par exemple doc_mori."
+   },
+   {
+    "jet": 18,
+    "valeur": 70,
+    "degre": "réussite majeure",
+    "reussi": true,
+    "pv_gagnes": 6,
+    "pv": 23,
+    "blessure_grave_soignee": false
+   },
+   {
+    "erreur": "Kaito a déjà été soigné cette demi-journée."
+   },
+   {
+    "repos": "court",
+    "pv_gagnes": 0,
+    "pv": 23,
+    "blessure_grave_guerie": false
+   },
+   {
+    "erreur": "Le repos long se prend la nuit."
+   },
+   {
+    "sm_gagnee": 1,
+    "sante_mentale": 49
+   },
+   {
+    "erreur": "La thérapie accompagne le repos long, la nuit."
+   },
+   {
+    "jalon": "objectif",
+    "sm_gagnee": 6,
+    "sante_mentale": 50,
+    "xp_gagnee": 0
+   },
+   {
+    "jalon": "session",
+    "sm_gagnee": 0,
+    "sante_mentale": 50,
+    "xp_gagnee": 0
+   },
+   {
+    "erreur": "Kaito n'a pas sombré dans la folie."
+   },
+   {
+    "erreur": "Kaito n'est pas mort."
+   },
+   {
+    "discretion": {
+     "jet": 95,
+     "valeur": 55,
+     "degre": "échec",
+     "reussi": false
+    },
+    "perception": {
+     "jet": 70,
+     "valeur": 50,
+     "degre": "échec",
+     "reussi": false
+    },
+    "joueur_surpris": false
+   },
+   {
+    "pnj": "doc",
+    "nom": "Doc Mori",
+    "role": "charcudoc",
+    "attitude": "amical",
+    "etat": "vivant"
+   },
+   {
+    "fil": "dette_mori",
+    "texte": "Mori doit un service."
+   },
+   {
+    "fil": "dette_mori",
+    "texte": "Mori doit un service.",
+    "issue": "Mori a recousu Kaito."
+   },
+   {
+    "erreur": "« identifiant » vaut 'dette_mori', mais doit être l'une de ces valeurs : ['aucun']."
+   },
+   {
+    "souvenir": "## Jour 1, matin — Chez Doc Mori\n\nMori recoud Kaito.\n"
+   },
+   {
+    "moment": "jour 1, après-midi"
+   },
+   {
+    "moment": "jour 1, nuit"
+   },
+   {
+    "repos": "long",
+    "pv_gagnes": 0,
+    "pv": 23,
+    "blessure_grave_guerie": false
+   },
+   {
+    "sm_gagnee": 9,
+    "sante_mentale": 50,
+    "jet": 12,
+    "valeur": 70,
+    "degre": "critique",
+    "reussi": true
+   },
+   {
+    "erreur": "Kaito a déjà eu sa thérapie cette nuit."
+   },
+   {
+    "moment": "jour 2, matin"
+   },
+   {
+    "moment": "jour 2, matin",
+    "joueur": {
+     "nom": "Kaito",
+     "pv": 23,
+     "pv_max": 23,
+     "etat": "actif",
+     "blessure_grave": false,
+     "arme": "Pistolet lourd Arasaka",
+     "armure": "Veste renforcée",
+     "munitions": 8,
+     "sante_mentale": 50,
+     "sm_max": 50,
+     "points_destin": 2,
+     "xp": 0,
+     "argent": 2000,
+     "monnaie": "crédits",
+     "niveau_de_vie": "modeste",
+     "prochaine_echeance": "jour 8",
+     "troubles": [],
+     "folie": false
+    },
+    "pnj": {
+     "ganger": {
+      "nom": "Ganger",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": "Couteau",
+      "armure": null
+     },
+     "doc": {
+      "nom": "Doc Mori",
+      "pv": 10,
+      "pv_max": 10,
+      "etat": "actif",
+      "blessure_grave": false,
+      "arme": null,
+      "armure": null
+     }
+    }
+   },
+   {
+    "erreur": "Outil inconnu : « lancer_un_d20 ». Outils disponibles : ['action_combat', 'attaquer', 'avancer_temps', 'choc', 'clore_fil', 'creer_pnj', 'debut_combat', 'debut_poursuite', 'embuscade', 'etat', 'fin_combat', 'fin_de_tour', 'fin_scene', 'forcer_jet', 'jalon', 'lancer_drone', 'noter_pnj', 'ouvrir_fil', 'point_de_destin', 'poser_implant', 'recuperer_sante_mentale', 'rejoindre_combat', 'repos', 'soigner', 'stabiliser', 'test_caracteristique', 'test_competence']."
+   },
+   {
+    "erreur": "Paramètre obligatoire manquant : « difficulte »."
+   },
+   {
+    "competence": "Piratage",
+    "jet": 5,
+    "valeur": 35,
+    "degre": "critique",
+    "reussi": true,
+    "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+   },
+   {
+    "erreur": "Paramètre inconnu : « bonus ». Paramètres possibles : ['competence', 'difficulte', 'pourquoi']."
+   },
+   {
+    "erreur": "« combat » doit valoir au plus 85."
+   },
+   {
+    "erreur": "« combat » doit être de type integer."
+   },
+   {
+    "erreur": "La compétence « Médecine » d'un PNJ va de 0 à 90."
+   },
+   {
+    "erreur": "Aucun combat en cours : appelle d'abord debut_combat."
+   }
+  ],
+  "journal": [
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "pourquoi": "Ouvrir la porte"
+    }
+   },
+   {
+    "outil": "forcer_jet",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "difficile"
+    }
+   },
+   {
+    "outil": "test_caracteristique",
+    "arguments": {
+     "caracteristique": "Force",
+     "difficulte": "facile"
+    }
+   },
+   {
+    "outil": "forcer_jet",
+    "arguments": {}
+   },
+   {
+    "outil": "choc",
+    "arguments": {
+     "choc": "TORTURE"
+    }
+   },
+   {
+    "outil": "choc",
+    "arguments": {
+     "choc": "CADAVRE_INCONNU",
+     "concerne_lien": true
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Ganger",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "arme": "Couteau",
+     "dexterite": 55
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "camp": "neutres",
+     "combat": 20,
+     "pv": 10,
+     "competences": {
+      "Médecine": 70
+     }
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "ganger",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "Ganger 2",
+     "nom": "Autre",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "soigner",
+    "arguments": {
+     "soigneur": "doc"
+    }
+   },
+   {
+    "outil": "soigner",
+    "arguments": {
+     "soigneur": "joueur"
+    }
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "court"
+    }
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "long"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "discussion"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie"
+    }
+   },
+   {
+    "outil": "jalon",
+    "arguments": {
+     "jalon": "objectif"
+    }
+   },
+   {
+    "outil": "jalon",
+    "arguments": {
+     "jalon": "session"
+    }
+   },
+   {
+    "outil": "point_de_destin",
+    "arguments": {
+     "usage": "sortir_de_la_folie"
+    }
+   },
+   {
+    "outil": "point_de_destin",
+    "arguments": {
+     "usage": "laisse_pour_mort"
+    }
+   },
+   {
+    "outil": "embuscade",
+    "arguments": {
+     "discretion_agresseurs": 55
+    }
+   },
+   {
+    "outil": "noter_pnj",
+    "arguments": {
+     "identifiant": "doc",
+     "nom": "Doc Mori",
+     "role": "charcudoc",
+     "attitude": "amical"
+    }
+   },
+   {
+    "outil": "ouvrir_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "fil": "Mori doit un service."
+    }
+   },
+   {
+    "outil": "clore_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "issue": "Mori a recousu Kaito."
+    }
+   },
+   {
+    "outil": "clore_fil",
+    "arguments": {
+     "identifiant": "dette_mori",
+     "issue": "Encore."
+    }
+   },
+   {
+    "outil": "fin_scene",
+    "arguments": {
+     "titre": "  Chez   Doc Mori ",
+     "moments_forts": "Mori recoud Kaito."
+    }
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "repos",
+    "arguments": {
+     "type": "long"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie",
+     "soignant": "doc",
+     "competence": "Médecine"
+    }
+   },
+   {
+    "outil": "recuperer_sante_mentale",
+    "arguments": {
+     "source": "thérapie",
+     "soignant": "joueur"
+    }
+   },
+   {
+    "outil": "avancer_temps",
+    "arguments": {}
+   },
+   {
+    "outil": "etat",
+    "arguments": {}
+   },
+   {
+    "outil": "lancer_un_d20",
+    "arguments": {}
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage"
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "extrême"
+    }
+   },
+   {
+    "outil": "test_competence",
+    "arguments": {
+     "competence": "Piratage",
+     "difficulte": "normale",
+     "bonus": 1
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 200,
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": "45",
+     "pv": 10
+    }
+   },
+   {
+    "outil": "creer_pnj",
+    "arguments": {
+     "identifiant": "x",
+     "nom": "X",
+     "camp": "ennemis",
+     "combat": 45,
+     "pv": 10,
+     "competences": {
+      "Médecine": 150
+     }
+    }
+   },
+   {
+    "outil": "fin_de_tour",
+    "arguments": {}
+   }
+  ]
+ }
+]

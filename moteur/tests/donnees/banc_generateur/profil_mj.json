@@ -1,0 +1,10 @@
+{
+  "modele": "Qwen",
+  "fichier": "qwen.gguf",
+  "budget_reflexion": 512,
+  "reglages": {
+    "contexte": 16384
+  },
+  "budget_generateur": 256,
+  "date_generateur": "2026-12-05T10:11:12"
+}

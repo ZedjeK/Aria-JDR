@@ -9,11 +9,12 @@
 //! refusée au chargement. La bibliothèque chargée est gardée en mémoire ([`charger`]).
 //!
 //! Les entrées restent sous leur forme JSON (`Dict`), comme les `dict` de Python : la composition d'un univers les
-//! recopie telles quelles, dans l'ordre de leurs clés. Le module `univers` n'est pas encore porté :
-//! [`Bibliotheque::composer`] rend le JSON de l'univers (exactement celui de la 0.3), que l'univers relira.
+//! recopie telles quelles, dans l'ordre de leurs clés. [`Bibliotheque::composer`] rend le JSON de l'univers
+//! (exactement celui de la 0.3), que [`crate::univers::Univers::depuis_json`] relit et vérifie ; les domaines de
+//! magie se lisent comme ceux d'un univers ([`crate::univers::domaine_depuis_json`]).
 //!
 //! Le tri par époque ([`calibres_par_epoque`], [`retraits_par_epoque`]) vient du générateur de la 0.3
-//! (`generateur.py`) : il travaille sur le JSON composé, et le générateur le reprendra.
+//! (`generateur.py`) : il travaille sur le JSON composé, et [`crate::generateur`] s'en sert.
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::OnceLock;
@@ -26,11 +27,12 @@ use thiserror::Error;
 use crate::economie;
 use crate::equipement::{Arme, Armure, verifier_arme, verifier_armure};
 use crate::implants::{Implant, Systeme, verifier_catalogue};
-use crate::magie::{Domaine, Effet, ProprieteSort, Puissance, Sort, verifier_domaines};
+use crate::magie::verifier_domaines;
 use crate::personnage::{Dict, MAGIE, NB_COMPETENCES_PARCOURS, noms_du_socle};
 use crate::reglages::Curseur;
 use crate::ressources;
 use crate::sante_mentale::Choc;
+use crate::univers::domaine_depuis_json;
 use crate::vehicules::{vehicule_depuis_json, verifier_armement, verifier_vehicule};
 
 /// Les huit genres, dans l'ordre de REGLES.md 1.2.
@@ -299,56 +301,6 @@ fn portees(vehicule: &Dict) -> Vec<String> {
         armes.push(texte_python(vehicule.get("arme_integree")));
     }
     armes
-}
-
-/// Le domaine tel que le moteur le connaît (`univers._domaine_depuis_dict`).
-fn domaine_depuis_json(d: &Dict) -> Result<Domaine, String> {
-    let nom = d
-        .get("nom")
-        .and_then(Value::as_str)
-        .ok_or_else(|| "un domaine sans nom".to_string())?;
-    let mut effets = BTreeSet::new();
-    for effet in d.get("effets").and_then(Value::as_array).into_iter().flatten() {
-        let valeur = effet.as_str().unwrap_or("");
-        effets.insert(
-            Effet::depuis_valeur(valeur).ok_or_else(|| format!("effet inconnu {}", repr_texte(valeur)))?,
-        );
-    }
-    let sorts = |cle: &str, improvisation: bool| -> Result<Vec<Sort>, String> {
-        let mut sorts = Vec::new();
-        for s in d.get(cle).and_then(Value::as_array).into_iter().flatten() {
-            let champ = |c: &str| s.get(c).and_then(Value::as_str).unwrap_or("");
-            let effet = Effet::depuis_valeur(champ("effet"))
-                .ok_or_else(|| format!("effet inconnu {}", repr_texte(champ("effet"))))?;
-            let puissance = Puissance::depuis_valeur(champ("puissance"))
-                .ok_or_else(|| format!("puissance inconnue {}", repr_texte(champ("puissance"))))?;
-            let propriete = if vrai(s.get("propriete")) {
-                Some(
-                    ProprieteSort::depuis_valeur(champ("propriete"))
-                        .ok_or_else(|| format!("propriété inconnue {}", repr_texte(champ("propriete"))))?,
-                )
-            } else {
-                None
-            };
-            sorts.push(Sort {
-                nom: champ("nom").to_string(),
-                effet,
-                puissance,
-                propriete,
-                description: champ("description").to_string(),
-                improvisation,
-                domaine: nom.to_string(),
-            });
-        }
-        Ok(sorts)
-    };
-    Ok(Domaine {
-        nom: nom.to_string(),
-        effets,
-        sorts: sorts("sorts", false)?,
-        improvisations: sorts("improvisations", true)?,
-        description: texte(d, "description").to_string(),
-    })
 }
 
 // --- La bibliothèque --------------------------------------------------------------------------------------
@@ -817,7 +769,8 @@ impl Bibliotheque {
             let mut domaines = Vec::new();
             let mut lisibles = true;
             for d in &self.domaines {
-                match domaine_depuis_json(d) {
+                // le domaine tel que le moteur le connaît (`univers._domaine_depuis_dict`)
+                match domaine_depuis_json(&Value::Object(d.clone())) {
                     Ok(domaine) => domaines.push(domaine),
                     Err(erreur) => {
                         lisibles = false;
@@ -1767,7 +1720,7 @@ mod tests {
         assert!(contient(&erreurs, "curseur inconnu") && contient(&erreurs, "choc inconnu"));
     }
 
-    // --- test_depart.py et test_economie.py (la partie qui ne relit pas l'univers) ---
+    // --- test_depart.py et test_economie.py (la composition, relue par l'univers) ---
 
     #[test]
     fn neo_tokyo_est_compose_depuis_la_bibliotheque() {
@@ -1813,6 +1766,15 @@ mod tests {
             .find(|a| a["nom"] == "Pistolet lourd Arasaka")
             .unwrap();
         assert_eq!(arasaka["fabricant"], "Arasaka"); // les modèles de marque sont là
+        // le moteur relit l'univers composé
+        let u = crate::univers::Univers::depuis_json(&Value::Object(compose), false).unwrap();
+        assert!(u.parcours.len() == 19 && u.parcours["Netrunner"].last().unwrap() == "Esquive");
+        assert!(u.descriptions["Solo"].starts_with("Mercenaire augmenté"));
+        assert!(!u.implants.is_empty() && !u.vehicules.is_empty() && u.domaines.is_empty());
+        assert_eq!(
+            u.arme("Pistolet lourd Arasaka").unwrap().fabricant.as_deref(),
+            Some("Arasaka")
+        );
     }
 
     #[test]
@@ -1828,6 +1790,10 @@ mod tests {
         let parcours = |d: &Dict| d["parcours"].as_object().unwrap().len();
         assert!(parcours(&avec) > parcours(&sans)); // les parcours de lanceurs de sorts disparaissent
         assert!(!avec.contains_key("implants"));
+        // le moteur relit les deux univers composés
+        let relu = |d: Dict| crate::univers::Univers::depuis_json(&Value::Object(d), false).unwrap();
+        let (avec, sans) = (relu(avec), relu(sans));
+        assert!(!avec.domaines.is_empty() && sans.domaines.is_empty() && avec.implants.is_empty());
     }
 
     #[test]

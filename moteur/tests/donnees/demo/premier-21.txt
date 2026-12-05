@@ -1,0 +1,262 @@
+=== Néo-Tokyo 2087 ===
+Tokyo, 2087 : mégacorporations, néons sous la pluie et implants au marché noir
+
+Tu es Kaito, netrunner. 23 PV, 50 en Santé mentale, 2 points de destin.
+Motivation : Effacer sa dette envers une corpo. Lien : Sa petite sœur Yuna, sa seule famille. Défaut : Fait trop confiance aux machines.
+
+Fin d'après-midi. La pluie fait grésiller les néons. Tu coupes par une ruelle pour rentrer à ta planque, ton pistolet Arasaka sous la veste…
+
+Deux silhouettes t'attendaient. Leur discrétion : 22 pour 45 : réussite majeure. Ta Vigilance : 54 pour 50 : échec.
+Ils te tombent dessus par surprise ! Tu perds ton premier round.
+
+— Round 1 — Kaito : 23/23 PV, 8 balles
+
+Tu es pris par surprise et ne peux rien faire ce round.
+
+Le ganger au couteau fonce sur toi, lame en avant !
+  Le ganger au couteau attaque : 89 pour 65 : échec.
+  → Raté.
+
+Le tireur fait feu !
+  Le tireur attaque : 54 pour 60 : réussite.
+  → Kaito est touché : 5 dégâts, l'armure en arrête 1. PV 23 → 19.
+
+— Round 2 — Kaito : 19/23 PV, 8 balles
+
+C'est ton tour. Rappel : 1 déplacement + 1 action simple + 1 action mineure, ou 2 déplacements + 1 action mineure.
+
+Il te reste : 2 déplacements, 1 action mineure, 1 action simple
+  [Déplacement]
+  1. Plonger à couvert derrière une benne (le tireur aura −20)
+  [Action mineure]
+  2. Viser (+20 au tir de ce round, mais tu ne pourras plus bouger)
+  [Action simple]
+  3. Tirer sur le ganger au couteau
+  4. Tirer sur le tireur, il est à couvert : −20
+  5. Finir ton tour
+  Tu plonges derrière une benne. Le tireur aura du mal à t'atteindre.
+
+Il te reste : 1 déplacement, 1 action mineure, 1 action simple
+  [Déplacement]
+     (tu es déjà à couvert derrière la benne)
+  [Action mineure]
+     (viser est impossible : tu t'es déplacé ce round)
+  [Action simple]
+  1. Tirer sur le ganger au couteau
+  2. Tirer sur le tireur, il est à couvert : −20
+  3. Finir ton tour
+  Kaito attaque : 62 pour 50 : échec.
+  → Raté.
+
+Il te reste : 0 déplacement, 1 action mineure, 0 action simple
+  [Déplacement]
+     (plus de déplacement possible ce round)
+  [Action mineure]
+  1. Recharger (7 balles restantes)
+  [Action simple]
+     (action simple déjà utilisée)
+  2. Finir ton tour
+  Tu enclenches un chargeur neuf (8 balles).
+
+Il te reste : 0 déplacement, 0 action mineure, 0 action simple
+  [Déplacement]
+     (plus de déplacement possible ce round)
+  [Action mineure]
+     (action mineure déjà utilisée)
+  [Action simple]
+     (action simple déjà utilisée)
+  Plus rien à faire : ton tour se termine.
+
+Le ganger au couteau frappe encore !
+Comment réagis-tu ?
+  1. Esquiver (50 %)
+  2. Riposter (25 %)
+  Le ganger au couteau attaque : 28 pour 45 : réussite.
+  Kaito se défend : 61 pour 50 : échec.
+  → Kaito est touché : 2 dégâts, l'armure en arrête 1. PV 19 → 18.
+
+Le tireur fait feu sur ta benne !
+  Le tireur attaque : 65 pour 20 : échec.
+  → Raté.
+
+— Round 3 — Kaito : 18/23 PV, 8 balles, à couvert
+
+C'est ton tour. Rappel : 1 déplacement + 1 action simple + 1 action mineure, ou 2 déplacements + 1 action mineure.
+
+Il te reste : 2 déplacements, 1 action mineure, 1 action simple
+  [Déplacement]
+     (tu es déjà à couvert derrière la benne)
+  [Action mineure]
+  1. Viser (+20 au tir de ce round, mais tu ne pourras plus bouger)
+  [Action simple]
+  2. Tirer sur le ganger au couteau
+  3. Tirer sur le tireur, il est à couvert : −20
+  4. Finir ton tour
+
+Il te reste : 2 déplacements, 0 action mineure, 1 action simple
+  [Déplacement]
+     (tu as visé : tu ne peux plus bouger ce round)
+  [Action mineure]
+     (action mineure déjà utilisée)
+  [Action simple]
+  1. Tirer sur le ganger au couteau (+20, tu as visé)
+  2. Tirer sur le tireur (+20, tu as visé), il est à couvert : −20
+  3. Finir ton tour
+  Kaito attaque : 68 pour 70 : réussite.
+  → Le ganger au couteau est touché : 5 dégâts. PV 10 → 5.
+  → BLESSURE GRAVE !
+  → Test de Constitution : 01 pour 50 : critique.
+
+Il te reste : 1 déplacement, 0 action mineure, 0 action simple
+  [Déplacement]
+     (tu as visé : tu ne peux plus bouger ce round)
+  [Action mineure]
+     (action mineure déjà utilisée)
+  [Action simple]
+     (action simple déjà utilisée)
+  Plus rien à faire : ton tour se termine.
+
+Le ganger au couteau frappe encore !
+Comment réagis-tu ?
+  1. Esquiver (50 %)
+  2. Riposter (25 %)
+  Le ganger au couteau attaque : 02 pour 25 : critique.
+  Kaito se défend : 48 pour 50 : réussite.
+  → Kaito est touché : 4 dégâts. PV 18 → 14.
+  → Critique : dégâts maximum, armure à moitié.
+
+Le tireur fait feu sur ta benne !
+  Le tireur attaque : 75 pour 20 : échec.
+  → Raté.
+
+— Round 4 — Kaito : 14/23 PV, 7 balles, à couvert
+
+C'est ton tour. Rappel : 1 déplacement + 1 action simple + 1 action mineure, ou 2 déplacements + 1 action mineure.
+
+Il te reste : 2 déplacements, 1 action mineure, 1 action simple
+  [Déplacement]
+     (tu es déjà à couvert derrière la benne)
+  [Action mineure]
+  1. Viser (+20 au tir de ce round, mais tu ne pourras plus bouger)
+  2. Recharger (7 balles restantes)
+  [Action simple]
+  3. Tirer sur le ganger au couteau
+  4. Tirer sur le tireur, il est à couvert : −20
+  5. Finir ton tour
+
+Il te reste : 2 déplacements, 0 action mineure, 1 action simple
+  [Déplacement]
+     (tu as visé : tu ne peux plus bouger ce round)
+  [Action mineure]
+     (action mineure déjà utilisée)
+  [Action simple]
+  1. Tirer sur le ganger au couteau (+20, tu as visé)
+  2. Tirer sur le tireur (+20, tu as visé), il est à couvert : −20
+  3. Finir ton tour
+  Kaito attaque : 55 pour 70 : réussite.
+  → Le ganger au couteau est touché : 3 dégâts. PV 5 → 2.
+
+Il te reste : 1 déplacement, 0 action mineure, 0 action simple
+  [Déplacement]
+     (tu as visé : tu ne peux plus bouger ce round)
+  [Action mineure]
+     (action mineure déjà utilisée)
+  [Action simple]
+     (action simple déjà utilisée)
+  Plus rien à faire : ton tour se termine.
+
+Le ganger au couteau frappe encore !
+Comment réagis-tu ?
+  1. Esquiver (50 %)
+  2. Riposter (25 %)
+  Le ganger au couteau attaque : 19 pour 25 : réussite.
+  Kaito se défend : 97 pour 50 : échec.
+  → Kaito est touché : 2 dégâts, l'armure en arrête 1. PV 14 → 13.
+
+Le tireur fait feu sur ta benne !
+  Le tireur attaque : 30 pour 20 : échec.
+  → Raté.
+
+— Round 5 — Kaito : 13/23 PV, 6 balles, à couvert
+
+C'est ton tour. Rappel : 1 déplacement + 1 action simple + 1 action mineure, ou 2 déplacements + 1 action mineure.
+
+Il te reste : 2 déplacements, 1 action mineure, 1 action simple
+  [Déplacement]
+     (tu es déjà à couvert derrière la benne)
+  [Action mineure]
+  1. Viser (+20 au tir de ce round, mais tu ne pourras plus bouger)
+  2. Recharger (6 balles restantes)
+  [Action simple]
+  3. Tirer sur le ganger au couteau
+  4. Tirer sur le tireur, il est à couvert : −20
+  5. Finir ton tour
+
+Il te reste : 2 déplacements, 0 action mineure, 1 action simple
+  [Déplacement]
+     (tu as visé : tu ne peux plus bouger ce round)
+  [Action mineure]
+     (action mineure déjà utilisée)
+  [Action simple]
+  1. Tirer sur le ganger au couteau (+20, tu as visé)
+  2. Tirer sur le tireur (+20, tu as visé), il est à couvert : −20
+  3. Finir ton tour
+  Kaito attaque : 89 pour 70 : échec.
+  → Raté.
+
+Il te reste : 1 déplacement, 0 action mineure, 0 action simple
+  [Déplacement]
+     (tu as visé : tu ne peux plus bouger ce round)
+  [Action mineure]
+     (action mineure déjà utilisée)
+  [Action simple]
+     (action simple déjà utilisée)
+  Plus rien à faire : ton tour se termine.
+
+Le ganger au couteau frappe encore !
+Comment réagis-tu ?
+  1. Esquiver (50 %)
+  2. Riposter (25 %)
+  Le ganger au couteau attaque : 06 pour 25 : réussite majeure.
+  Kaito se défend : 56 pour 50 : échec.
+  → Kaito est touché : 8 dégâts, l'armure en arrête 1. PV 13 → 6.
+  → Réussite majeure : +1 dé de dégâts.
+
+Le tireur fait feu sur ta benne !
+  Le tireur attaque : 05 pour 20 : réussite majeure.
+  → Kaito est touché : 15 dégâts, l'armure en arrête 1. PV 6 → 0.
+  → BLESSURE GRAVE !
+  → Kaito est mourant.
+  → Réussite majeure : +1 dé de dégâts.
+
+Tu t'effondres. Les gangers te fouillent, prennent ton pistolet et filent.
+Une vendeuse de ramen accourt et tente d'arrêter l'hémorragie…
+  Médecine : 64 pour 40 : échec.
+  Kaito agonise. Constitution : 89 pour 45 : échec.
+
+Kaito est mort… Dépenser un point de destin (2 restants) ?
+  1. Oui : il est laissé pour mort
+  2. Non : c'est la fin
+  Le destin s'en mêle : Kaito respire encore, à peine. Il est laissé pour mort.
+Tu reprends connaissance une demi-heure plus tard, sous la pluie (+2 PV).
+
+Frôler la mort (tomber à 0 PV)… Santé mentale : 15 pour 50 : réussite majeure. Tu perds 1 (SM 49).
+
+Ta blessure est grave. Que fais-tu ?
+  1. Aller voir Doc Mori, le charcudoc du quartier (Médecine 70)
+  2. Te recoudre toi-même (-15 %)
+  Médecine : 84 pour 70 : échec. +0 PV (2/11).
+
+La nuit tombe sur Néo-Tokyo. Tu rentres à ta planque.
+Avant de dormir :
+  1. Appeler Yuna, ta petite sœur
+  2. Dormir directement
+  Sa voix te fait du bien : +2 SM (50).
+  Une nuit de sommeil : PV 11/11.
+
+=== Fin de session ===
+  Armes à distance 50 : jet 03 → pas de progrès.
+  Esquive 50 : jet 20 → pas de progrès.
+
+Partie sauvegardée : <chemin>
+Kaito : 11/11 PV, 50 en Santé mentale, 1 points de destin.

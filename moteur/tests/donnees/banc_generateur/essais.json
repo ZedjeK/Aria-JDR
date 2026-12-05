@@ -1,0 +1,115 @@
+[
+  {
+    "cadre": "arkham",
+    "budget": 128,
+    "reussi": true,
+    "raisons": [],
+    "duree": 0.0,
+    "resume": {
+      "annee": 1925,
+      "retraits_epoque": {
+        "vehicules": [
+          "Scooter électrique",
+          "Moto sportive",
+          "Moto lourde",
+          "Jet-ski",
+          "Blindé de transport"
+        ],
+        "armes": [
+          "Matraque télescopique",
+          "Tonfa",
+          "Matraque électrique",
+          "Tronçonneuse",
+          "Mitraillette compacte",
+          "Arbalète à poulies",
+          "Fusil d'assaut",
+          "Grenade flash",
+          "Lance-grenades",
+          "Lance-roquettes",
+          "Minigun"
+        ],
+        "armures": [
+          "Combinaison de motard",
+          "Gilet pare-balles léger",
+          "Manteau blindé",
+          "Gilet balistique",
+          "Armure de garde corpo",
+          "Armure tactique"
+        ]
+      },
+      "retraits": {},
+      "renommages": {},
+      "parcours_retires": [],
+      "parcours_renommes": {},
+      "parcours_ajoutes": [
+        "Métier du cadre"
+      ],
+      "refus": []
+    }
+  },
+  {
+    "cadre": "arkham",
+    "budget": 128,
+    "reussi": false,
+    "raisons": [
+      "aucun parcours propre au cadre"
+    ],
+    "duree": 0.0,
+    "resume": {
+      "annee": 1925,
+      "retraits_epoque": {
+        "vehicules": [
+          "Scooter électrique",
+          "Moto sportive",
+          "Moto lourde",
+          "Jet-ski",
+          "Blindé de transport"
+        ],
+        "armes": [
+          "Matraque télescopique",
+          "Tonfa",
+          "Matraque électrique",
+          "Tronçonneuse",
+          "Mitraillette compacte",
+          "Arbalète à poulies",
+          "Fusil d'assaut",
+          "Grenade flash",
+          "Lance-grenades",
+          "Lance-roquettes",
+          "Minigun"
+        ],
+        "armures": [
+          "Combinaison de motard",
+          "Gilet pare-balles léger",
+          "Manteau blindé",
+          "Gilet balistique",
+          "Armure de garde corpo",
+          "Armure tactique"
+        ]
+      },
+      "retraits": {},
+      "renommages": {},
+      "parcours_retires": [],
+      "parcours_renommes": {},
+      "parcours_ajoutes": [],
+      "refus": [
+        "retrait, les véhicules : Tu n'as pas appelé l'outil retirer.",
+        "retrait, les armes : Tu n'as pas appelé l'outil retirer.",
+        "retrait, les armures : Tu n'as pas appelé l'outil retirer.",
+        "renommage, les armes : Tu n'as pas appelé l'outil renommer.",
+        "renommage, les armures : Tu n'as pas appelé l'outil renommer.",
+        "renommage, les véhicules : Tu n'as pas appelé l'outil renommer.",
+        "parcours : Tu n'as pas appelé l'outil trier_parcours.",
+        "ajout de parcours : Tu n'as pas appelé l'outil ajouter_parcours."
+      ]
+    }
+  },
+  {
+    "cadre": "arkham",
+    "budget": 256,
+    "reussi": true,
+    "raisons": [],
+    "duree": 12.3,
+    "resume": {}
+  }
+]

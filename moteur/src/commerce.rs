@@ -710,7 +710,7 @@ pub struct LigneDeStock {
 }
 
 /// `random.sample` de Python 3.11 : `k` éléments distincts, tirés dans l'ordre.
-fn echantillon<T: Clone>(hasard: &mut Hasard, population: &[T], k: usize) -> Vec<T> {
+pub(crate) fn echantillon<T: Clone>(hasard: &mut Hasard, population: &[T], k: usize) -> Vec<T> {
     let n = population.len();
     let k = k.min(n);
     let mut taille_d_ensemble = 21;

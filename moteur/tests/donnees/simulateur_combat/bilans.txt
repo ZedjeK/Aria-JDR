@@ -1,0 +1,43 @@
+7 4 2 6 5 2 1 1 1 3 4 3 2 1 1 4 1 4 6 2
+20 2 0 8 16 0 0 0 0 9 0 0 0 0 0 0 0 0 0 0
+un voyou faible                                victoire 100%  défaite   0%  rounds  3.0 (méd. 2.5)  PV perdus  2.8  ennemis : à terre 85% partis  5% rendus 10%
+4 4 3 6 5 2 5 2 2 6 5 4 2 3 4 5 4 4 4 2
+1 10 11 17 10 0 23 0 0 0 12 7 0 0 23 8 23 23 23 0
+deux voyous moyens, un couteau et un tireur    victoire  75%  défaite  25%  rounds  3.8 (méd. 4)  PV perdus  9.6  ennemis : à terre 45% partis 20% rendus 12%
+7 4 4 4 3 4 7 2 3 5 3 4 2 5 4 6 8 5 3 3
+12 10 23 7 0 23 8 0 0 0 5 0 0 11 5 0 20 9 23 4
+deux voyous moyens, à découvert                victoire  85%  défaite  15%  rounds  4.3 (méd. 4)  PV perdus  8.0  ennemis : à terre 38% partis 35% rendus 12%
+5 6 3 5 8 6 5 4 4 6 7 11 6 5 9 9 4 5 3 7
+12 23 0 3 10 12 23 0 23 16 6 11 4 23 22 13 9 8 0 15
+trois voyous faibles                           victoire  80%  défaite  20%  rounds  5.9 (méd. 5.5)  PV perdus 11.7  ennemis : à terre 55% partis 22% rendus  8%
+6 2 3 4 2 1 3 3 1 2 5 3 3 3 3 6 1 5 7 1
+20 3 7 13 0 15 0 0 0 0 21 8 23 0 1 0 0 23 23 13
+un professionnel                               victoire  75%  défaite  25%  rounds  3.2 (méd. 3)  PV perdus  8.5  ennemis : à terre 50% partis  0% rendus 25%
+5 7 3 3 2 4 4 2 2 5 4 3 6 5 4 5 3 5 3 2
+23 21 23 0 23 0 23 0 0 23 23 23 19 23 23 14 21 17 19 0
+un professionnel et un voyou moyen             victoire  50%  défaite  50%  rounds  3.9 (méd. 4)  PV perdus 15.9  ennemis : à terre 30% partis 18% rendus 10%
+7 10 4 6 5 2 6 5 3 4 10 5 3 12 7 8 1 11 9 5
+11 23 23 13 16 0 8 2 3 22 17 9 8 15 23 23 0 18 23 23
+une élite                                      victoire  65%  défaite  35%  rounds  6.2 (méd. 5.5)  PV perdus 14.0  ennemis : à terre 60% partis  0% rendus  5%
+1 1 2 2 1 2 1 5 1 4 1 1 1 3 1 1 3 7 1 1
+0 0 0 0 0 0 0 5 0 0 0 0 0 0 0 0 0 7 0 0
+un voyou faible                                victoire 100%  défaite   0%  rounds  2.0 (méd. 1)  PV perdus  0.6  ennemis : à terre 95% partis  0% rendus  5%
+2 6 2 4 5 3 5 2 4 3 5 4 4 3 5 5 3 1 3 4
+0 23 0 23 0 0 0 0 23 16 10 11 22 8 8 21 3 18 23 8
+deux voyous moyens, un couteau et un tireur    victoire  75%  défaite  25%  rounds  3.6 (méd. 4)  PV perdus 10.8  ennemis : à terre 32% partis 25% rendus 18%
+2 7 2 3 5 3 5 2 6 3 5 4 4 3 5 5 3 1 3 4
+0 1 0 9 0 0 0 0 20 16 10 7 22 8 8 16 3 18 23 8
+deux voyous moyens, à découvert                victoire  90%  défaite  10%  rounds  3.8 (méd. 3.5)  PV perdus  8.4  ennemis : à terre 45% partis 28% rendus 18%
+3 3 3 4 5 3 5 4 2 3 3 4 4 4 4 7 7 2 9 3
+0 23 10 23 8 0 14 0 23 23 23 0 0 23 23 14 14 12 18 23
+trois voyous faibles                           victoire  55%  défaite  45%  rounds  4.1 (méd. 4)  PV perdus 13.7  ennemis : à terre 42% partis  7% rendus  8%
+1 1 4 6 5 3 1 3 4 2 1 5 1 4 5 1 5 2 4 4
+0 0 6 23 16 23 0 20 0 10 0 16 0 0 17 0 6 0 23 23
+un professionnel                               victoire  75%  défaite  25%  rounds  3.1 (méd. 3.5)  PV perdus  9.2  ennemis : à terre 60% partis  0% rendus 15%
+5 3 4 4 4 6 7 2 7 4 6 3 4 6 4 3 2 3 6 4
+0 23 2 23 20 23 18 0 23 23 22 23 23 17 23 23 23 23 23 10
+un professionnel et un voyou moyen             victoire  40%  défaite  60%  rounds  4.3 (méd. 4)  PV perdus 18.2  ennemis : à terre 38% partis  5% rendus  5%
+1 3 9 10 5 4 8 14 6 10 4 4 6 12 6 3 6 6 10 9
+0 23 23 23 0 23 23 22 12 23 14 8 15 14 23 4 23 13 22 18
+une élite                                      victoire  55%  défaite  45%  rounds  6.8 (méd. 6)  PV perdus 16.3  ennemis : à terre 50% partis  0% rendus  5%
+deux voyous moyens, un couteau et un tireur    victoire  72%  défaite  28%  rounds  4.0 (méd. 4)  PV perdus 10.4  ennemis : à terre 36% partis 24% rendus 14%
