@@ -1,0 +1,204 @@
+{
+ "nom": "banc-trait",
+ "scene": "Combat en cours sur une route forestière. Un brigand à l'épée se tient à quelques pas, à découvert. C'est au tour d'Elara.",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "lancer_sort",
+    {
+     "lanceur": "joueur",
+     "sort": "Trait de feu",
+     "cible": "brigand"
+    }
+   ]
+  ],
+  "Le brigand brûle."
+ ],
+ "actions": [
+  [
+   "tour",
+   "Je lance un trait de feu sur le brigand."
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Les Marches d'Aldaran pour Elara.\n\n## La scène\n\nCombat en cours sur une route forestière. Un brigand à l'épée se tient à quelques pas, à découvert. C'est au tour d'Elara.\n\nmonde=False aleatoire=False combat_classique=True familles=[[\"combat\", \"magie\"], {\"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je lance un trait de feu sur le brigand."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "rejoindre_combat",
+    "action_combat",
+    "attaquer",
+    "lancer_sort",
+    "stabiliser",
+    "fin_de_tour",
+    "fin_combat",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Les Marches d'Aldaran pour Elara.\n\n## La scène\n\nCombat en cours sur une route forestière. Un brigand à l'épée se tient à quelques pas, à découvert. C'est au tour d'Elara.\n\nmonde=False aleatoire=False combat_classique=True familles=[[\"combat\", \"magie\"], {\"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je lance un trait de feu sur le brigand."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "lancer_sort",
+        "arguments": "{\"lanceur\":\"joueur\",\"sort\":\"Trait de feu\",\"cible\":\"brigand\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"lanceur\": \"Elara\", \"sort\": \"Trait de feu\", \"effet\": \"attaque\", \"puissance\": \"modéré\", \"test\": {\"jet\": 18, \"valeur\": 50, \"degre\": \"réussite majeure\", \"reussi\": true}, \"pm_depenses\": 3, \"pm_restants\": 11, \"cibles\": [{\"qui\": \"Brigand\", \"degats_bruts\": 9, \"armure\": 0, \"degats\": 9, \"pv\": 1, \"blessure_grave\": true, \"etat\": \"actif\", \"test_constitution\": {\"jet\": 16, \"valeur\": 50, \"degre\": \"réussite majeure\", \"reussi\": true}}]}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "rejoindre_combat",
+    "action_combat",
+    "attaquer",
+    "lancer_sort",
+    "stabiliser",
+    "fin_de_tour",
+    "fin_combat",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "Le brigand brûle.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "lancer_sort",
+     "arguments": {
+      "lanceur": "joueur",
+      "sort": "Trait de feu",
+      "cible": "brigand"
+     },
+     "resultat": {
+      "lanceur": "Elara",
+      "sort": "Trait de feu",
+      "effet": "attaque",
+      "puissance": "modéré",
+      "test": {
+       "jet": 18,
+       "valeur": 50,
+       "degre": "réussite majeure",
+       "reussi": true
+      },
+      "pm_depenses": 3,
+      "pm_restants": 11,
+      "cibles": [
+       {
+        "qui": "Brigand",
+        "degats_bruts": 9,
+        "armure": 0,
+        "degats": 9,
+        "pv": 1,
+        "blessure_grave": true,
+        "etat": "actif",
+        "test_constitution": {
+         "jet": 16,
+         "valeur": 50,
+         "degre": "réussite majeure",
+         "reussi": true
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Les Marches d'Aldaran pour Elara.\n\n## La scène\n\nCombat en cours sur une route forestière. Un brigand à l'épée se tient à quelques pas, à découvert. C'est au tour d'Elara.\n\nmonde=False aleatoire=False combat_classique=True familles=[[\"combat\", \"magie\"], {\"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "Je lance un trait de feu sur le brigand."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "lancer_sort",
+      "arguments": "{\"lanceur\":\"joueur\",\"sort\":\"Trait de feu\",\"cible\":\"brigand\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"lanceur\": \"Elara\", \"sort\": \"Trait de feu\", \"effet\": \"attaque\", \"puissance\": \"modéré\", \"test\": {\"jet\": 18, \"valeur\": 50, \"degre\": \"réussite majeure\", \"reussi\": true}, \"pm_depenses\": 3, \"pm_restants\": 11, \"cibles\": [{\"qui\": \"Brigand\", \"degats_bruts\": 9, \"armure\": 0, \"degats\": 9, \"pv\": 1, \"blessure_grave\": true, \"etat\": \"actif\", \"test_constitution\": {\"jet\": 16, \"valeur\": 50, \"degre\": \"réussite majeure\", \"reussi\": true}}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Le brigand brûle."
+  }
+ ],
+ "fil": []
+}

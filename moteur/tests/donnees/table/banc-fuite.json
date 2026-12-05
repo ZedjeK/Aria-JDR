@@ -1,0 +1,223 @@
+{
+ "nom": "banc-fuite",
+ "scene": "Combat à pied en cours : Kaito vient de tourner les talons, deux déplacements dépensés.",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "fin_combat",
+    {
+     "moments_forts": "Kaito s'enfuit."
+    }
+   ],
+   [
+    "debut_poursuite",
+    {
+     "fuyard": "joueur",
+     "poursuivants": [
+      "ganger"
+     ],
+     "zone": "Centre-ville"
+    }
+   ]
+  ],
+  "Kaito détale."
+ ],
+ "actions": [
+  [
+   "tour",
+   "[Combat : fuite] Faits depuis le dernier récit :\n(rien de nouveau)\nLe joueur fuit à pied (deux déplacements dépensés). Ceux qui le poursuivent : Ganger. Raconte son départ en deux ou trois phrases. Puis appelle `fin_combat` (moments forts en trois phrases au plus), puis `debut_poursuite` avec le fuyard « joueur », ces poursuivants (leurs identifiants : ganger) et une zone qui convient au lieu."
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## La scène\n\nCombat à pied en cours : Kaito vient de tourner les talons, deux déplacements dépensés.\n\nmonde=False aleatoire=False combat_classique=False familles=[[\"combat\"], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Combat : fuite] Faits depuis le dernier récit :\n(rien de nouveau)\nLe joueur fuit à pied (deux déplacements dépensés). Ceux qui le poursuivent : Ganger. Raconte son départ en deux ou trois phrases. Puis appelle `fin_combat` (moments forts en trois phrases au plus), puis `debut_poursuite` avec le fuyard « joueur », ces poursuivants (leurs identifiants : ganger) et une zone qui convient au lieu."
+    }
+   ],
+   "outils": [
+    "etat",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "point_de_destin",
+    "creer_pnj",
+    "rejoindre_combat",
+    "inventaire",
+    "debut_poursuite",
+    "fin_combat",
+    "noter_pnj"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### Souvenirs (du plus ancien au plus récent)\n#### Jour 1, matin — Combat contre Ganger (1 round)\n\nKaito s'enfuit.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\n- Ganger : actif, 10/10 PV\n\n## La scène\n\nCombat à pied en cours : Kaito vient de tourner les talons, deux déplacements dépensés.\n\nmonde=False aleatoire=False combat_classique=False familles=[[\"poursuite et véhicules\"], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Combat : fuite] Faits depuis le dernier récit :\n(rien de nouveau)\nLe joueur fuit à pied (deux déplacements dépensés). Ceux qui le poursuivent : Ganger. Raconte son départ en deux ou trois phrases. Puis appelle `fin_combat` (moments forts en trois phrases au plus), puis `debut_poursuite` avec le fuyard « joueur », ces poursuivants (leurs identifiants : ganger) et une zone qui convient au lieu."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "fin_combat",
+        "arguments": "{\"moments_forts\":\"Kaito s'enfuit.\"}"
+       }
+      },
+      {
+       "id": "1",
+       "type": "function",
+       "function": {
+        "name": "debut_poursuite",
+        "arguments": "{\"fuyard\":\"joueur\",\"poursuivants\":[\"ganger\"],\"zone\":\"Centre-ville\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"etats\": {\"joueur\": \"actif\", \"ganger\": \"actif\"}, \"souvenir\": \"## Jour 1, matin — Combat contre Ganger (1 round)\\n\\nKaito s'enfuit.\\n\\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\\n- Ganger : actif, 10/10 PV\\n\"}"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "1",
+     "content": "{\"zone\": \"Centre-ville\", \"round\": 0, \"fuyard\": \"Kaito\", \"distances\": {\"ganger\": \"proche\"}, \"abandons\": [], \"vehicules\": {\"joueur\": \"à pied\", \"ganger\": \"à pied\"}, \"famille_ouverte\": \"poursuite et véhicules\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "round_poursuite",
+    "fin_poursuite",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "Kaito détale.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "fin_combat",
+     "arguments": {
+      "moments_forts": "Kaito s'enfuit."
+     },
+     "resultat": {
+      "etats": {
+       "joueur": "actif",
+       "ganger": "actif"
+      },
+      "souvenir": "## Jour 1, matin — Combat contre Ganger (1 round)\n\nKaito s'enfuit.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\n- Ganger : actif, 10/10 PV\n"
+     }
+    },
+    {
+     "outil": "debut_poursuite",
+     "arguments": {
+      "fuyard": "joueur",
+      "poursuivants": [
+       "ganger"
+      ],
+      "zone": "Centre-ville"
+     },
+     "resultat": {
+      "zone": "Centre-ville",
+      "round": 0,
+      "fuyard": "Kaito",
+      "distances": {
+       "ganger": "proche"
+      },
+      "abandons": [],
+      "vehicules": {
+       "joueur": "à pied",
+       "ganger": "à pied"
+      },
+      "famille_ouverte": "poursuite et véhicules"
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### Souvenirs (du plus ancien au plus récent)\n#### Jour 1, matin — Combat contre Ganger (1 round)\n\nKaito s'enfuit.\n\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\n- Ganger : actif, 10/10 PV\n\n## La scène\n\nCombat à pied en cours : Kaito vient de tourner les talons, deux déplacements dépensés.\n\nmonde=False aleatoire=False combat_classique=False familles=[[\"poursuite et véhicules\"], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "[Combat : fuite] Faits depuis le dernier récit :\n(rien de nouveau)\nLe joueur fuit à pied (deux déplacements dépensés). Ceux qui le poursuivent : Ganger. Raconte son départ en deux ou trois phrases. Puis appelle `fin_combat` (moments forts en trois phrases au plus), puis `debut_poursuite` avec le fuyard « joueur », ces poursuivants (leurs identifiants : ganger) et une zone qui convient au lieu."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "fin_combat",
+      "arguments": "{\"moments_forts\":\"Kaito s'enfuit.\"}"
+     }
+    },
+    {
+     "id": "1",
+     "type": "function",
+     "function": {
+      "name": "debut_poursuite",
+      "arguments": "{\"fuyard\":\"joueur\",\"poursuivants\":[\"ganger\"],\"zone\":\"Centre-ville\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"etats\": {\"joueur\": \"actif\", \"ganger\": \"actif\"}, \"souvenir\": \"## Jour 1, matin — Combat contre Ganger (1 round)\\n\\nKaito s'enfuit.\\n\\n- Kaito : 23/23 PV, actif, Pistolet lourd Arasaka (8 balles)\\n- Ganger : actif, 10/10 PV\\n\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "1",
+   "content": "{\"zone\": \"Centre-ville\", \"round\": 0, \"fuyard\": \"Kaito\", \"distances\": {\"ganger\": \"proche\"}, \"abandons\": [], \"vehicules\": {\"joueur\": \"à pied\", \"ganger\": \"à pied\"}, \"famille_ouverte\": \"poursuite et véhicules\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Kaito détale."
+  }
+ ],
+ "fil": []
+}

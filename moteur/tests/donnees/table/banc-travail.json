@@ -1,0 +1,187 @@
+{
+ "nom": "banc-travail",
+ "scene": "Les Quais Nord, le quartier du Syndicat des dockers. Kaito pousse la porte de leur local.",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  [
+   [
+    "monde",
+    {}
+   ]
+  ],
+  "Le Syndicat a du travail."
+ ],
+ "actions": [
+  [
+   "tour",
+   "Je passe au local du Syndicat des dockers : qu'est-ce qu'ils ont comme travail pour moi ?"
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### La trame (pour toi seul)\n\n- L'antagoniste : les Chromés ; derrière, le chef en personne. Il veut s'emparer de quelque chose qui ne lui appartient pas.\n- Acte 1 sur 3. L'antagoniste reste dans l'ombre : le personnage ne croise que ses hommes et ses traces.\n- Ce qu'il doit encore découvrir, que tu sèmes sans jamais le dire : Les Chromés achètent tous les entrepôts du canal, à perte.\n- Tu ne relances jamais la trame de toi-même : la mission principale attend que le joueur y aille. Deviner n'est pas prouver : tant qu'il n'a pas compris, les PNJ nient.\n\n\n## La scène\n\nLes Quais Nord, le quartier du Syndicat des dockers. Kaito pousse la porte de leur local.\n\nmonde=True aleatoire=False combat_classique=True familles=[[\"missions et trame\"], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je passe au local du Syndicat des dockers : qu'est-ce qu'ils ont comme travail pour moi ?"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "ouvrir_mission",
+    "fouiller",
+    "monde",
+    "accepter_mission",
+    "reputation",
+    "indice",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### La trame (pour toi seul)\n\n- L'antagoniste : les Chromés ; derrière, le chef en personne. Il veut s'emparer de quelque chose qui ne lui appartient pas.\n- Acte 1 sur 3. L'antagoniste reste dans l'ombre : le personnage ne croise que ses hommes et ses traces.\n- Ce qu'il doit encore découvrir, que tu sèmes sans jamais le dire : Les Chromés achètent tous les entrepôts du canal, à perte.\n- Tu ne relances jamais la trame de toi-même : la mission principale attend que le joueur y aille. Deviner n'est pas prouver : tant qu'il n'a pas compris, les PNJ nient.\n\n\n## La scène\n\nLes Quais Nord, le quartier du Syndicat des dockers. Kaito pousse la porte de leur local.\n\nmonde=True aleatoire=False combat_classique=True familles=[[\"missions et trame\"], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "Je passe au local du Syndicat des dockers : qu'est-ce qu'ils ont comme travail pour moi ?"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "monde",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"quartier\": \"les Quais Nord\", \"district\": \"les Docks\", \"maitre\": \"le Syndicat des dockers\", \"type\": \"syndicat ou guilde\", \"controle\": 7, \"dispute\": false, \"district_domine_par\": \"personne : guerre ouverte\", \"reputation\": {}, \"commerce\": \"réparations et services un palier moins cher\", \"securite\": \"calme tant qu'on paie sa part\", \"offres_de_mission\": [{\"id\": \"mission_1\", \"texte\": \"Voler, pour le Syndicat des dockers, à la Ruche, contre les Chromés.\", \"danger\": \"simple\", \"recompense\": 500}]}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "ouvrir_mission",
+    "fouiller",
+    "monde",
+    "accepter_mission",
+    "reputation",
+    "indice",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "Le Syndicat a du travail.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "monde",
+     "arguments": {},
+     "resultat": {
+      "quartier": "les Quais Nord",
+      "district": "les Docks",
+      "maitre": "le Syndicat des dockers",
+      "type": "syndicat ou guilde",
+      "controle": 7,
+      "dispute": false,
+      "district_domine_par": "personne : guerre ouverte",
+      "reputation": {},
+      "commerce": "réparations et services un palier moins cher",
+      "securite": "calme tant qu'on paie sa part",
+      "offres_de_mission": [
+       {
+        "id": "mission_1",
+        "texte": "Voler, pour le Syndicat des dockers, à la Ruche, contre les Chromés.",
+        "danger": "simple",
+        "recompense": 500
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### La trame (pour toi seul)\n\n- L'antagoniste : les Chromés ; derrière, le chef en personne. Il veut s'emparer de quelque chose qui ne lui appartient pas.\n- Acte 1 sur 3. L'antagoniste reste dans l'ombre : le personnage ne croise que ses hommes et ses traces.\n- Ce qu'il doit encore découvrir, que tu sèmes sans jamais le dire : Les Chromés achètent tous les entrepôts du canal, à perte.\n- Tu ne relances jamais la trame de toi-même : la mission principale attend que le joueur y aille. Deviner n'est pas prouver : tant qu'il n'a pas compris, les PNJ nient.\n\n\n## La scène\n\nLes Quais Nord, le quartier du Syndicat des dockers. Kaito pousse la porte de leur local.\n\nmonde=True aleatoire=False combat_classique=True familles=[[\"missions et trame\"], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "Je passe au local du Syndicat des dockers : qu'est-ce qu'ils ont comme travail pour moi ?"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "monde",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"quartier\": \"les Quais Nord\", \"district\": \"les Docks\", \"maitre\": \"le Syndicat des dockers\", \"type\": \"syndicat ou guilde\", \"controle\": 7, \"dispute\": false, \"district_domine_par\": \"personne : guerre ouverte\", \"reputation\": {}, \"commerce\": \"réparations et services un palier moins cher\", \"securite\": \"calme tant qu'on paie sa part\", \"offres_de_mission\": [{\"id\": \"mission_1\", \"texte\": \"Voler, pour le Syndicat des dockers, à la Ruche, contre les Chromés.\", \"danger\": \"simple\", \"recompense\": 500}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Le Syndicat a du travail."
+  }
+ ],
+ "fil": []
+}

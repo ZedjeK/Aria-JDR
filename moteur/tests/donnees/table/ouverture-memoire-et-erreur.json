@@ -1,0 +1,689 @@
+{
+ "nom": "ouverture-memoire-et-erreur",
+ "scene": "Une ruelle.",
+ "historique": [],
+ "contexte": null,
+ "script": [
+  "Une ruelle sous la pluie.",
+  [
+   [
+    "ouvrir_fil",
+    {
+     "identifiant": "dette_mori",
+     "fil": "Mori doit un service à Kaito."
+    }
+   ]
+  ],
+  "Mori hoche la tête.",
+  [
+   [
+    "test_competence",
+    {
+     "competence": "Pirater",
+     "difficulte": "normale"
+    }
+   ]
+  ],
+  [
+   [
+    "test_competence",
+    {
+     "competence": "Piratage",
+     "difficulte": "difficile"
+    }
+   ],
+   [
+    "etat",
+    {}
+   ]
+  ],
+  "Oups, puis ça passe."
+ ],
+ "actions": [
+  [
+   "ouvrir",
+   false
+  ],
+  [
+   "tour",
+   "Je rappelle à Mori qu'il me doit un service."
+  ],
+  [
+   "tour",
+   "Je pirate la porte."
+  ]
+ ],
+ "requetes": [
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## La scène\n\nUne ruelle.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## La scène\n\nUne ruelle.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+    },
+    {
+     "role": "assistant",
+     "content": "Une ruelle sous la pluie."
+    },
+    {
+     "role": "user",
+     "content": "Je rappelle à Mori qu'il me doit un service."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### Fils ouverts\n- dette_mori : Mori doit un service à Kaito.\n\n## La scène\n\nUne ruelle.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+    },
+    {
+     "role": "assistant",
+     "content": "Une ruelle sous la pluie."
+    },
+    {
+     "role": "user",
+     "content": "Je rappelle à Mori qu'il me doit un service."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "ouvrir_fil",
+        "arguments": "{\"identifiant\":\"dette_mori\",\"fil\":\"Mori doit un service à Kaito.\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"fil\": \"dette_mori\", \"texte\": \"Mori doit un service à Kaito.\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### Fils ouverts\n- dette_mori : Mori doit un service à Kaito.\n\n## La scène\n\nUne ruelle.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+    },
+    {
+     "role": "assistant",
+     "content": "Une ruelle sous la pluie."
+    },
+    {
+     "role": "user",
+     "content": "Je rappelle à Mori qu'il me doit un service."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "ouvrir_fil",
+        "arguments": "{\"identifiant\":\"dette_mori\",\"fil\":\"Mori doit un service à Kaito.\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"fil\": \"dette_mori\", \"texte\": \"Mori doit un service à Kaito.\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Mori hoche la tête."
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### Fils ouverts\n- dette_mori : Mori doit un service à Kaito.\n\n## La scène\n\nUne ruelle.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+    },
+    {
+     "role": "assistant",
+     "content": "Une ruelle sous la pluie."
+    },
+    {
+     "role": "user",
+     "content": "Je rappelle à Mori qu'il me doit un service."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "ouvrir_fil",
+        "arguments": "{\"identifiant\":\"dette_mori\",\"fil\":\"Mori doit un service à Kaito.\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"fil\": \"dette_mori\", \"texte\": \"Mori doit un service à Kaito.\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Mori hoche la tête."
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Pirater\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"erreur\": \"« competence » vaut 'Pirater', mais doit être l'une de ces valeurs : ['Armes à distance', 'Arnaque', 'Athlétisme', 'Bricolage tech', 'Combat rapproché', 'Conduite', 'Contre-mesures', 'Cybernétique', 'Data-mining', 'Doigts agiles', 'Empathie', 'Esquive', 'Infiltration', 'Intimidation', 'Légendes urbaines', 'Meneur', 'Médecine', 'Négociation', 'Performance', 'Piratage', 'Réseau', 'Sciences', 'Survie', 'Vigilance', 'Éducation'].\"}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  },
+  {
+   "messages": [
+    {
+     "role": "system",
+     "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### Fils ouverts\n- dette_mori : Mori doit un service à Kaito.\n\n## La scène\n\nUne ruelle.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+    },
+    {
+     "role": "user",
+     "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+    },
+    {
+     "role": "assistant",
+     "content": "Une ruelle sous la pluie."
+    },
+    {
+     "role": "user",
+     "content": "Je rappelle à Mori qu'il me doit un service."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "ouvrir_fil",
+        "arguments": "{\"identifiant\":\"dette_mori\",\"fil\":\"Mori doit un service à Kaito.\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"fil\": \"dette_mori\", \"texte\": \"Mori doit un service à Kaito.\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Mori hoche la tête."
+    },
+    {
+     "role": "user",
+     "content": "Je pirate la porte."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Pirater\",\"difficulte\":\"normale\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"erreur\": \"« competence » vaut 'Pirater', mais doit être l'une de ces valeurs : ['Armes à distance', 'Arnaque', 'Athlétisme', 'Bricolage tech', 'Combat rapproché', 'Conduite', 'Contre-mesures', 'Cybernétique', 'Data-mining', 'Doigts agiles', 'Empathie', 'Esquive', 'Infiltration', 'Intimidation', 'Légendes urbaines', 'Meneur', 'Médecine', 'Négociation', 'Performance', 'Piratage', 'Réseau', 'Sciences', 'Survie', 'Vigilance', 'Éducation'].\"}"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "0",
+       "type": "function",
+       "function": {
+        "name": "test_competence",
+        "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"difficile\"}"
+       }
+      },
+      {
+       "id": "1",
+       "type": "function",
+       "function": {
+        "name": "etat",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "0",
+     "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 55, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "1",
+     "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+    }
+   ],
+   "outils": [
+    "outils",
+    "etat",
+    "avancer_temps",
+    "test_competence",
+    "test_caracteristique",
+    "forcer_jet",
+    "choc",
+    "jalon",
+    "point_de_destin",
+    "creer_pnj",
+    "embuscade",
+    "debut_combat",
+    "inventaire",
+    "attaquer",
+    "fouiller",
+    "fin_scene",
+    "noter_pnj",
+    "ouvrir_fil",
+    "clore_fil"
+   ],
+   "budget": 128
+  }
+ ],
+ "resultats": [
+  {
+   "narration": "Une ruelle sous la pluie.",
+   "interrompu": false,
+   "jetons": 5,
+   "appels": []
+  },
+  {
+   "narration": "Mori hoche la tête.",
+   "interrompu": false,
+   "jetons": 10,
+   "appels": [
+    {
+     "outil": "ouvrir_fil",
+     "arguments": {
+      "identifiant": "dette_mori",
+      "fil": "Mori doit un service à Kaito."
+     },
+     "resultat": {
+      "fil": "dette_mori",
+      "texte": "Mori doit un service à Kaito."
+     }
+    }
+   ]
+  },
+  {
+   "narration": "Oups, puis ça passe.",
+   "interrompu": false,
+   "jetons": 15,
+   "appels": [
+    {
+     "outil": "test_competence",
+     "arguments": {
+      "competence": "Pirater",
+      "difficulte": "normale"
+     },
+     "resultat": {
+      "erreur": "« competence » vaut 'Pirater', mais doit être l'une de ces valeurs : ['Armes à distance', 'Arnaque', 'Athlétisme', 'Bricolage tech', 'Combat rapproché', 'Conduite', 'Contre-mesures', 'Cybernétique', 'Data-mining', 'Doigts agiles', 'Empathie', 'Esquive', 'Infiltration', 'Intimidation', 'Légendes urbaines', 'Meneur', 'Médecine', 'Négociation', 'Performance', 'Piratage', 'Réseau', 'Sciences', 'Survie', 'Vigilance', 'Éducation']."
+     }
+    },
+    {
+     "outil": "test_competence",
+     "arguments": {
+      "competence": "Piratage",
+      "difficulte": "difficile"
+     },
+     "resultat": {
+      "competence": "Piratage",
+      "jet": 18,
+      "valeur": 55,
+      "degre": "réussite majeure",
+      "reussi": true,
+      "consigne": "Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande."
+     }
+    },
+    {
+     "outil": "etat",
+     "arguments": {},
+     "resultat": {
+      "moment": "jour 1, matin",
+      "joueur": {
+       "nom": "Kaito",
+       "pv": 23,
+       "pv_max": 23,
+       "etat": "actif",
+       "blessure_grave": false,
+       "arme": "Pistolet lourd Arasaka",
+       "armure": "Veste renforcée",
+       "munitions": 8,
+       "sante_mentale": 48,
+       "sm_max": 48,
+       "points_destin": 2,
+       "xp": 0,
+       "argent": 2000,
+       "monnaie": "crédits",
+       "niveau_de_vie": "modeste",
+       "prochaine_echeance": "jour 8",
+       "troubles": [],
+       "folie": false,
+       "implants": [
+        "Neuroport"
+       ],
+       "objets": [
+        "deck",
+        "fausse identité numérique"
+       ],
+       "inventaire": {
+        "emplacements": "6 / 7",
+        "prets": [
+         "deck",
+         "Pistolet lourd Arasaka",
+         "Grenade à fragmentation"
+        ],
+        "ranges": [
+         "Pistolet silencieux",
+         "fausse identité numérique"
+        ],
+        "portes": [
+         "Veste renforcée"
+        ],
+        "portage": [],
+        "chargeurs": [
+         "Pistolet silencieux : 10/10, rangé",
+         "Pistolet lourd Arasaka : 8/8"
+        ],
+        "vrac": {
+         "munitions de Pistolet silencieux": 20
+        }
+       }
+      },
+      "pnj": {}
+     }
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "role": "system",
+   "content": "MJ de Néo-Tokyo 2087 pour Kaito.\n\n## Ce dont tu te souviens\n\n### Fils ouverts\n- dette_mori : Mori doit un service à Kaito.\n\n## La scène\n\nUne ruelle.\n\nmonde=False aleatoire=False combat_classique=True familles=[[], {\"combat\": \"attaquer une zone, agir en combat, faire entrer un combattant, finir un tour ou le combat, stabiliser un mourant, lancer un drone\", \"poursuite et véhicules\": \"lancer une poursuite et la jouer, piloter, réparer, se battre en véhicule\", \"commerce\": \"voir une boutique, acheter, vendre, payer un service, commander, niveau de vie, emprunter, travailler, poser un implant\", \"missions et trame\": \"ouvrir ou accepter une mission, donner un indice, changer une réputation, jouer une mêlée\", \"soins et santé mentale\": \"soigner, se reposer, récupérer de la Santé mentale\"}]"
+  },
+  {
+   "role": "user",
+   "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+  },
+  {
+   "role": "assistant",
+   "content": "Une ruelle sous la pluie."
+  },
+  {
+   "role": "user",
+   "content": "Je rappelle à Mori qu'il me doit un service."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "ouvrir_fil",
+      "arguments": "{\"identifiant\":\"dette_mori\",\"fil\":\"Mori doit un service à Kaito.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"fil\": \"dette_mori\", \"texte\": \"Mori doit un service à Kaito.\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Mori hoche la tête."
+  },
+  {
+   "role": "user",
+   "content": "Je pirate la porte."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "test_competence",
+      "arguments": "{\"competence\":\"Pirater\",\"difficulte\":\"normale\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"erreur\": \"« competence » vaut 'Pirater', mais doit être l'une de ces valeurs : ['Armes à distance', 'Arnaque', 'Athlétisme', 'Bricolage tech', 'Combat rapproché', 'Conduite', 'Contre-mesures', 'Cybernétique', 'Data-mining', 'Doigts agiles', 'Empathie', 'Esquive', 'Infiltration', 'Intimidation', 'Légendes urbaines', 'Meneur', 'Médecine', 'Négociation', 'Performance', 'Piratage', 'Réseau', 'Sciences', 'Survie', 'Vigilance', 'Éducation'].\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "0",
+     "type": "function",
+     "function": {
+      "name": "test_competence",
+      "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"difficile\"}"
+     }
+    },
+    {
+     "id": "1",
+     "type": "function",
+     "function": {
+      "name": "etat",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0",
+   "content": "{\"competence\": \"Piratage\", \"jet\": 18, \"valeur\": 55, \"degre\": \"réussite majeure\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "1",
+   "content": "{\"moment\": \"jour 1, matin\", \"joueur\": {\"nom\": \"Kaito\", \"pv\": 23, \"pv_max\": 23, \"etat\": \"actif\", \"blessure_grave\": false, \"arme\": \"Pistolet lourd Arasaka\", \"armure\": \"Veste renforcée\", \"munitions\": 8, \"sante_mentale\": 48, \"sm_max\": 48, \"points_destin\": 2, \"xp\": 0, \"argent\": 2000, \"monnaie\": \"crédits\", \"niveau_de_vie\": \"modeste\", \"prochaine_echeance\": \"jour 8\", \"troubles\": [], \"folie\": false, \"implants\": [\"Neuroport\"], \"objets\": [\"deck\", \"fausse identité numérique\"], \"inventaire\": {\"emplacements\": \"6 / 7\", \"prets\": [\"deck\", \"Pistolet lourd Arasaka\", \"Grenade à fragmentation\"], \"ranges\": [\"Pistolet silencieux\", \"fausse identité numérique\"], \"portes\": [\"Veste renforcée\"], \"portage\": [], \"chargeurs\": [\"Pistolet silencieux : 10/10, rangé\", \"Pistolet lourd Arasaka : 8/8\"], \"vrac\": {\"munitions de Pistolet silencieux\": 20}}}, \"pnj\": {}}"
+  },
+  {
+   "role": "assistant",
+   "content": "Oups, puis ça passe."
+  }
+ ],
+ "fil": []
+}
