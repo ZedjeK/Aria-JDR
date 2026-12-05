@@ -12,6 +12,7 @@ pub mod equipement;
 pub mod familles;
 pub mod gguf;
 pub mod hasard;
+pub mod implants;
 pub mod llm;
 pub mod materiel;
 pub mod memoire;
