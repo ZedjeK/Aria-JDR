@@ -37,6 +37,7 @@ pub mod habillages;
 pub mod hasard;
 pub mod implants;
 pub mod inventaire;
+pub mod jeu;
 pub mod lieux;
 pub mod llm;
 pub mod magie;

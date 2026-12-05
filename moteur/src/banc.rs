@@ -2499,7 +2499,7 @@ pub fn qualifier_avec(
                 ))?;
             } else {
                 console.sortie(
-                    "Générateur : pas encore mesuré avec ce modèle ; lance son banc (python -m aria.banc_generateur).",
+                    "Générateur : pas encore mesuré avec ce modèle ; lance son banc (requalifier le MJ le relance).",
                 )?;
             }
         }

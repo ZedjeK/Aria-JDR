@@ -588,8 +588,8 @@ pub(crate) mod tests {
     use crate::banc::nouvelle_session;
     use crate::llm::{Replique, ServeurScripte};
 
-    /// Le prompt de test, celui des relevés : il écrit ce que la table lui donne (le vrai prompt du MJ est porté à
-    /// part, dans `mj`).
+    /// Le prompt de test, celui des relevés : il écrit ce que la table lui donne (le vrai prompt du MJ est
+    /// `jeu::prompt_du_mj`).
     pub(crate) fn prompt_de_test(a: &ArgumentsDuPrompt<'_>) -> String {
         let section = |titre: &str, texte: &str| {
             if texte.is_empty() {

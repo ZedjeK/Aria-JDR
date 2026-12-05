@@ -1,0 +1,872 @@
+{
+ "nom": "kaito",
+ "parties": [
+  {
+   "script": [
+    "La pluie tombe sur la ruelle.",
+    [
+     [
+      "test_competence",
+      {
+       "competence": "Piratage",
+       "difficulte": "normale"
+      }
+     ]
+    ],
+    "La porte s'ouvre.",
+    [
+     [
+      "noter_pnj",
+      {
+       "identifiant": "doc_mori",
+       "nom": "Doc Mori",
+       "role": "charcudoc",
+       "attitude": "amical"
+      }
+     ]
+    ],
+    "Mori te salue.",
+    [
+     [
+      "fin_scene",
+      {
+       "titre": "Chez Mori",
+       "moments_forts": "Kaito rencontre Mori."
+      }
+     ]
+    ]
+   ],
+   "entrees": [
+    "",
+    "etat",
+    "inventaire",
+    "carte",
+    "monde",
+    "pistes",
+    "Je pirate la porte.",
+    "Je vais voir Mori.",
+    "quitter"
+   ],
+   "des": 7,
+   "hasard": null,
+   "guide": null,
+   "choix": null,
+   "creer": false,
+   "predefini": null,
+   "dits": [
+    "=== Néo-Tokyo 2087 ===\nTokyo, 2087 : mégacorporations, néons sous la pluie et implants au marché noir",
+    "\nTu es Kaito, netrunner. 23/23 PV, 48 en Santé mentale, 2 points de destin.",
+    "Motivation : Effacer sa dette envers une corpo. Lien : Sa petite sœur Hana, sa seule famille. Défaut : Fait trop confiance aux machines.",
+    "Écris ce que fait Kaito. « etat » : ta fiche ; « inventaire » : ce que tu portes ; « quitter » : fin de la session.",
+    "\n… le MJ réfléchit",
+    "\nLa pluie tombe sur la ruelle.",
+    "? \n> ",
+    "? \n> ",
+    "\nKaito — jour 1, après-midi",
+    "  23/23 PV (actif), Santé mentale 48/48, 2 points de destin, 0 XP",
+    "  2 000 crédits, niveau de vie modeste (prochaine échéance : jour 8)",
+    "  Pistolet lourd Arasaka (8 balles), Veste renforcée",
+    "? \n> ",
+    "\nInventaire — 5.5 / 7 emplacements",
+    "  Sous la main : Pistolet silencieux, deck",
+    "  Dans le sac : fausse identité numérique, Pistolet lourd Arasaka",
+    "  Sur le dos : Veste renforcée",
+    "  Chargeur — Pistolet silencieux : 10/10",
+    "  Chargeur — Pistolet lourd Arasaka : 8/8",
+    "  En vrac : 20 × munitions de Pistolet silencieux",
+    "? \n> ",
+    "Pas de carte dans cette campagne (elle date d'avant le monde vivant).",
+    "? \n> ",
+    "Pas de journal du monde dans cette campagne (elle date d'avant le monde vivant).",
+    "? \n> ",
+    "\nPas de trame dans cette campagne (elle date d'avant).",
+    "? \n> ",
+    "\n… le MJ réfléchit",
+    "🎲 Piratage : 42 / 75 → réussite",
+    "\nLa porte s'ouvre.",
+    "? \n> ",
+    "\n… le MJ réfléchit",
+    "📇 Doc Mori : amical",
+    "\nMori te salue.",
+    "? \n> ",
+    "\n… le MJ range ses souvenirs",
+    "📖 Souvenir : Chez Mori",
+    "\n=== Fin de session ===",
+    "  Piratage 75 : jet 20 → pas de progrès.",
+    "\nPartie sauvegardée : <campagne>\\sauvegarde.json",
+    "Kaito : 23/23 PV, 48 en Santé mentale, 2 points de destin."
+   ],
+   "cartes": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "requetes": [
+    {
+     "systeme": "b607224bcc5037623cc531139139203ca6c8b4922ed8721e6080cfad5926458c",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "b607224bcc5037623cc531139139203ca6c8b4922ed8721e6080cfad5926458c",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur la ruelle."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate la porte."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "b607224bcc5037623cc531139139203ca6c8b4922ed8721e6080cfad5926458c",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur la ruelle."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate la porte."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "test_competence",
+          "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"competence\": \"Piratage\", \"jet\": 42, \"valeur\": 75, \"degre\": \"réussite\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "b607224bcc5037623cc531139139203ca6c8b4922ed8721e6080cfad5926458c",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur la ruelle."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate la porte."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "test_competence",
+          "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"competence\": \"Piratage\", \"jet\": 42, \"valeur\": 75, \"degre\": \"réussite\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "La porte s'ouvre."
+      },
+      {
+       "role": "user",
+       "content": "Je vais voir Mori."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "5fce3961e6b3552a3dd8ce1e6fe0f246f14926023c01f4e8691cc8ed979f4207",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur la ruelle."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate la porte."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "test_competence",
+          "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"competence\": \"Piratage\", \"jet\": 42, \"valeur\": 75, \"degre\": \"réussite\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "La porte s'ouvre."
+      },
+      {
+       "role": "user",
+       "content": "Je vais voir Mori."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "noter_pnj",
+          "arguments": "{\"identifiant\":\"doc_mori\",\"nom\":\"Doc Mori\",\"role\":\"charcudoc\",\"attitude\":\"amical\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"pnj\": \"doc_mori\", \"nom\": \"Doc Mori\", \"role\": \"charcudoc\", \"attitude\": \"amical\", \"etat\": \"vivant\"}"
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "5fce3961e6b3552a3dd8ce1e6fe0f246f14926023c01f4e8691cc8ed979f4207",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur la ruelle."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate la porte."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "test_competence",
+          "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"competence\": \"Piratage\", \"jet\": 42, \"valeur\": 75, \"degre\": \"réussite\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "La porte s'ouvre."
+      },
+      {
+       "role": "user",
+       "content": "Je vais voir Mori."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "noter_pnj",
+          "arguments": "{\"identifiant\":\"doc_mori\",\"nom\":\"Doc Mori\",\"role\":\"charcudoc\",\"attitude\":\"amical\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"pnj\": \"doc_mori\", \"nom\": \"Doc Mori\", \"role\": \"charcudoc\", \"attitude\": \"amical\", \"etat\": \"vivant\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "Mori te salue."
+      },
+      {
+       "role": "user",
+       "content": "[Fin de session] Le joueur s'arrête là. Si un combat est en cours, termine-le avec fin_combat. Sinon, si la scène en cours a compté, appelle fin_scene. Mets à jour les PNJ et les fils si besoin. Ne raconte rien."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "b2f6f36ed9cfe9179a3a52f0b8c19b5c7e27a2461191b01c2bb03e6335f330a4",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Début de la partie] Présente la scène d'ouverture au joueur, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "La pluie tombe sur la ruelle."
+      },
+      {
+       "role": "user",
+       "content": "Je pirate la porte."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "test_competence",
+          "arguments": "{\"competence\":\"Piratage\",\"difficulte\":\"normale\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"competence\": \"Piratage\", \"jet\": 42, \"valeur\": 75, \"degre\": \"réussite\", \"reussi\": true, \"consigne\": \"Test réussi : raconte-le. Il ne se relance pas pour faire mieux, même si le joueur le demande.\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "La porte s'ouvre."
+      },
+      {
+       "role": "user",
+       "content": "Je vais voir Mori."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "noter_pnj",
+          "arguments": "{\"identifiant\":\"doc_mori\",\"nom\":\"Doc Mori\",\"role\":\"charcudoc\",\"attitude\":\"amical\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"pnj\": \"doc_mori\", \"nom\": \"Doc Mori\", \"role\": \"charcudoc\", \"attitude\": \"amical\", \"etat\": \"vivant\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "Mori te salue."
+      },
+      {
+       "role": "user",
+       "content": "[Fin de session] Le joueur s'arrête là. Si un combat est en cours, termine-le avec fin_combat. Sinon, si la scène en cours a compté, appelle fin_scene. Mets à jour les PNJ et les fils si besoin. Ne raconte rien."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "fin_scene",
+          "arguments": "{\"titre\":\"Chez Mori\",\"moments_forts\":\"Kaito rencontre Mori.\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"souvenir\": \"## Jour 1, après-midi — Chez Mori\\n\\nKaito rencontre Mori.\\n\"}"
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    }
+   ],
+   "fichiers": {
+    "pnj.md": {
+     "empreinte": "fc61ed052f672e7b10bb0ba690620ded9e0bc0d88b1a91f9f9ebff935cc74a87",
+     "texte": "# PNJ de la campagne\n\n## Doc Mori (doc_mori)\n- Rôle : charcudoc\n- Attitude : amical\n- État : vivant\n"
+    },
+    "sauvegarde.json": {
+     "empreinte": "f4081341863609187948eb3aa1f60a274cdef791e981ab440e675b959dd6f6ed"
+    },
+    "souvenirs.md": {
+     "empreinte": "05f7c5949f1441daf6ac0d0c85faae65038d452854e9555d809465bb37e651c9",
+     "texte": "# Souvenirs de la campagne\n\n## Jour 1, après-midi — Chez Mori\n\nKaito rencontre Mori.\n"
+    }
+   }
+  },
+  {
+   "script": [
+    "Tu sors de chez Mori.",
+    [
+     [
+      "avancer_temps",
+      {}
+     ]
+    ],
+    "La nuit tombe."
+   ],
+   "entrees": [
+    "etat",
+    "J'attends la nuit.",
+    "quitter"
+   ],
+   "des": 8,
+   "hasard": null,
+   "guide": null,
+   "choix": null,
+   "creer": false,
+   "predefini": null,
+   "dits": [
+    "=== Néo-Tokyo 2087 ===\nTokyo, 2087 : mégacorporations, néons sous la pluie et implants au marché noir",
+    "\nReprise de la campagne : jour 1, après-midi.",
+    "\nTu es Kaito, netrunner. 23/23 PV, 48 en Santé mentale, 2 points de destin.",
+    "Motivation : Effacer sa dette envers une corpo. Lien : Sa petite sœur Hana, sa seule famille. Défaut : Fait trop confiance aux machines.",
+    "Écris ce que fait Kaito. « etat » : ta fiche ; « inventaire » : ce que tu portes ; « quitter » : fin de la session.",
+    "\n… le MJ réfléchit",
+    "\nTu sors de chez Mori.",
+    "? \n> ",
+    "\nKaito — jour 1, après-midi",
+    "  23/23 PV (actif), Santé mentale 48/48, 2 points de destin, 0 XP",
+    "  2 000 crédits, niveau de vie modeste (prochaine échéance : jour 8)",
+    "  Pistolet lourd Arasaka (8 balles), Veste renforcée",
+    "? \n> ",
+    "\n… le MJ réfléchit",
+    "🕐 jour 1, nuit",
+    "\nLa nuit tombe.",
+    "? \n> ",
+    "\n… le MJ range ses souvenirs",
+    "\n=== Fin de session ===",
+    "Aucune compétence réussie à faire progresser.",
+    "\nPartie sauvegardée : <campagne>\\sauvegarde.json",
+    "Kaito : 23/23 PV, 48 en Santé mentale, 2 points de destin."
+   ],
+   "cartes": [
+    null,
+    null,
+    null
+   ],
+   "requetes": [
+    {
+     "systeme": "3afed505666e9bc9f6af59b075e602ea258a986b34ac5b02d8da85eacde835cd",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Reprise de la partie] Rappelle au joueur en deux phrases où on en était, d'après ta mémoire, puis rends-lui la main."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "3afed505666e9bc9f6af59b075e602ea258a986b34ac5b02d8da85eacde835cd",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Reprise de la partie] Rappelle au joueur en deux phrases où on en était, d'après ta mémoire, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "Tu sors de chez Mori."
+      },
+      {
+       "role": "user",
+       "content": "J'attends la nuit."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "3afed505666e9bc9f6af59b075e602ea258a986b34ac5b02d8da85eacde835cd",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Reprise de la partie] Rappelle au joueur en deux phrases où on en était, d'après ta mémoire, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "Tu sors de chez Mori."
+      },
+      {
+       "role": "user",
+       "content": "J'attends la nuit."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "avancer_temps",
+          "arguments": "{}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"moment\": \"jour 1, nuit\"}"
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    },
+    {
+     "systeme": "3afed505666e9bc9f6af59b075e602ea258a986b34ac5b02d8da85eacde835cd",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[Reprise de la partie] Rappelle au joueur en deux phrases où on en était, d'après ta mémoire, puis rends-lui la main."
+      },
+      {
+       "role": "assistant",
+       "content": "Tu sors de chez Mori."
+      },
+      {
+       "role": "user",
+       "content": "J'attends la nuit."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "0",
+         "type": "function",
+         "function": {
+          "name": "avancer_temps",
+          "arguments": "{}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "0",
+       "content": "{\"moment\": \"jour 1, nuit\"}"
+      },
+      {
+       "role": "assistant",
+       "content": "La nuit tombe."
+      },
+      {
+       "role": "user",
+       "content": "[Fin de session] Le joueur s'arrête là. Si un combat est en cours, termine-le avec fin_combat. Sinon, si la scène en cours a compté, appelle fin_scene. Mets à jour les PNJ et les fils si besoin. Ne raconte rien."
+      }
+     ],
+     "outils": [
+      "outils",
+      "etat",
+      "avancer_temps",
+      "test_competence",
+      "test_caracteristique",
+      "forcer_jet",
+      "choc",
+      "jalon",
+      "point_de_destin",
+      "creer_pnj",
+      "embuscade",
+      "debut_combat",
+      "inventaire",
+      "attaquer",
+      "fouiller",
+      "fin_scene",
+      "noter_pnj",
+      "ouvrir_fil",
+      "clore_fil"
+     ],
+     "budget": 128
+    }
+   ],
+   "fichiers": {
+    "pnj.md": {
+     "empreinte": "fc61ed052f672e7b10bb0ba690620ded9e0bc0d88b1a91f9f9ebff935cc74a87",
+     "texte": "# PNJ de la campagne\n\n## Doc Mori (doc_mori)\n- Rôle : charcudoc\n- Attitude : amical\n- État : vivant\n"
+    },
+    "sauvegarde.json": {
+     "empreinte": "3a0338e2cabbbf0ab9dc2d97e4cd474314c96a05e08b8ac366d532be0e9a4cb3"
+    },
+    "souvenirs.md": {
+     "empreinte": "05f7c5949f1441daf6ac0d0c85faae65038d452854e9555d809465bb37e651c9",
+     "texte": "# Souvenirs de la campagne\n\n## Jour 1, après-midi — Chez Mori\n\nKaito rencontre Mori.\n"
+    }
+   }
+  }
+ ]
+}

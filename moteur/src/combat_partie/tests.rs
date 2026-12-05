@@ -1,8 +1,8 @@
 //! `test_combat_partie.py` : le MJ qui raconte, ses outils réduits, le passage de main, la fin (REGLES.md 7.8).
 //!
 //! Le serveur du MJ suit un script ; les dés sont truqués ; les choix du joueur sont scriptés (le `Script` de
-//! `combat_joueur`). Le jeu (`jeu.py`) n'est pas encore porté : ce qu'il fait autour du combat est ici la fonction
-//! `raconter` des tests de la 0.3, qui écrit sur la même console que le combat.
+//! `combat_joueur`). Ce que le jeu fait autour du combat est ici la fonction `raconter` des tests de la 0.3, qui
+//! écrit sur la même console que le combat.
 
 use std::cell::RefCell;
 use std::rc::Rc;
