@@ -79,14 +79,11 @@ jobs:
           # Version exacte de Node.js dans .node-version : à monter à la main, par une PR, comme rust-toolchain.toml
           # (Dependabot ne le suit pas).
           node-version-file: .node-version
+          # Aucun cache dans une release : elle se construit à partir d'un état propre.
+          package-manager-cache: false
 
       - name: Rust (la version de rust-toolchain.toml)
         run: rustup toolchain install
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          # Seule main enregistre le cache ; les PR et les tags le lisent sans pouvoir le remplacer.
-          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       # cargo-deny (tools\tester.ps1, deny.toml) et cargo-about (tools\licences-rust.ps1), à des versions exactes,
       # binaires vérifiés par l'action : à monter à la main, par une PR (Dependabot ne suit que l'action).
