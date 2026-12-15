@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-fenetre-affichee"
+description = "Enables the socle_fenetre_affichee command without any pre-configured scope."
+commands.allow = ["socle_fenetre_affichee"]
+
+[[permission]]
+identifier = "deny-socle-fenetre-affichee"
+description = "Denies the socle_fenetre_affichee command without any pre-configured scope."
+commands.deny = ["socle_fenetre_affichee"]

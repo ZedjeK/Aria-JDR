@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-enregistrer-reglages"
+description = "Enables the socle_enregistrer_reglages command without any pre-configured scope."
+commands.allow = ["socle_enregistrer_reglages"]
+
+[[permission]]
+identifier = "deny-socle-enregistrer-reglages"
+description = "Denies the socle_enregistrer_reglages command without any pre-configured scope."
+commands.deny = ["socle_enregistrer_reglages"]

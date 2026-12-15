@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-erreur-interface"
+description = "Enables the socle_erreur_interface command without any pre-configured scope."
+commands.allow = ["socle_erreur_interface"]
+
+[[permission]]
+identifier = "deny-socle-erreur-interface"
+description = "Denies the socle_erreur_interface command without any pre-configured scope."
+commands.deny = ["socle_erreur_interface"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-lire-reglages"
+description = "Enables the socle_lire_reglages command without any pre-configured scope."
+commands.allow = ["socle_lire_reglages"]
+
+[[permission]]
+identifier = "deny-socle-lire-reglages"
+description = "Denies the socle_lire_reglages command without any pre-configured scope."
+commands.deny = ["socle_lire_reglages"]

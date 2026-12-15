@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-annuler-tache"
+description = "Enables the socle_annuler_tache command without any pre-configured scope."
+commands.allow = ["socle_annuler_tache"]
+
+[[permission]]
+identifier = "deny-socle-annuler-tache"
+description = "Denies the socle_annuler_tache command without any pre-configured scope."
+commands.deny = ["socle_annuler_tache"]

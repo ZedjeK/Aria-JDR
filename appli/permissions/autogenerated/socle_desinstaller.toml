@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-desinstaller"
+description = "Enables the socle_desinstaller command without any pre-configured scope."
+commands.allow = ["socle_desinstaller"]
+
+[[permission]]
+identifier = "deny-socle-desinstaller"
+description = "Denies the socle_desinstaller command without any pre-configured scope."
+commands.deny = ["socle_desinstaller"]

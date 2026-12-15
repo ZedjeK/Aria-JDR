@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-quitter"
+description = "Enables the socle_quitter command without any pre-configured scope."
+commands.allow = ["socle_quitter"]
+
+[[permission]]
+identifier = "deny-socle-quitter"
+description = "Denies the socle_quitter command without any pre-configured scope."
+commands.deny = ["socle_quitter"]

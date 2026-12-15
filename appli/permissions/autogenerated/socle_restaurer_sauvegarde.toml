@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-restaurer-sauvegarde"
+description = "Enables the socle_restaurer_sauvegarde command without any pre-configured scope."
+commands.allow = ["socle_restaurer_sauvegarde"]
+
+[[permission]]
+identifier = "deny-socle-restaurer-sauvegarde"
+description = "Denies the socle_restaurer_sauvegarde command without any pre-configured scope."
+commands.deny = ["socle_restaurer_sauvegarde"]

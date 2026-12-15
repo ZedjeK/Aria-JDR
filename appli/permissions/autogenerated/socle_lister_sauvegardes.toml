@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-lister-sauvegardes"
+description = "Enables the socle_lister_sauvegardes command without any pre-configured scope."
+commands.allow = ["socle_lister_sauvegardes"]
+
+[[permission]]
+identifier = "deny-socle-lister-sauvegardes"
+description = "Denies the socle_lister_sauvegardes command without any pre-configured scope."
+commands.deny = ["socle_lister_sauvegardes"]

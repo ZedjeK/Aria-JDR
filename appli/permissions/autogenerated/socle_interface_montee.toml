@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-interface-montee"
+description = "Enables the socle_interface_montee command without any pre-configured scope."
+commands.allow = ["socle_interface_montee"]
+
+[[permission]]
+identifier = "deny-socle-interface-montee"
+description = "Denies the socle_interface_montee command without any pre-configured scope."
+commands.deny = ["socle_interface_montee"]

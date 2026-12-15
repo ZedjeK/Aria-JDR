@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-voir-notes"
+description = "Enables the socle_voir_notes command without any pre-configured scope."
+commands.allow = ["socle_voir_notes"]
+
+[[permission]]
+identifier = "deny-socle-voir-notes"
+description = "Denies the socle_voir_notes command without any pre-configured scope."
+commands.deny = ["socle_voir_notes"]

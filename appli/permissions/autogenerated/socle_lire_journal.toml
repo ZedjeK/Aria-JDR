@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-lire-journal"
+description = "Enables the socle_lire_journal command without any pre-configured scope."
+commands.allow = ["socle_lire_journal"]
+
+[[permission]]
+identifier = "deny-socle-lire-journal"
+description = "Denies the socle_lire_journal command without any pre-configured scope."
+commands.deny = ["socle_lire_journal"]
