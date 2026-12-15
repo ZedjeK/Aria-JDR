@@ -28,7 +28,8 @@ double clic l'agrandit ou la rend à sa taille. Elle se réduit jusqu'à 900 × 
 
 Au lancement, l'appli regarde s'il existe une nouvelle version, si la case des Paramètres le permet. Un bandeau le dit ;
 rien ne s'installe sans ton clic. La version remplacée est gardée dans `sauvegardes\versions\`. Une version d'essai
-(son numéro finit par `-essai.N`) ne te propose que la version publiée qui la remplace.
+(son numéro finit par `-essai.N`) ne te propose que la version publiée qui la remplace. Si l'appli est occupée (une
+partie, un calcul en cours), elle refuse de s'installer et te dit pourquoi : réessaie une fois qu'elle a fini.
 
 ## Où sont tes données
 
@@ -90,7 +91,9 @@ pas : choisis-en une autre.
 
 Une appli Aria tourne avec tes droits. Si une opération précise exige ceux d'administrateur (régler le pare-feu, par
 exemple), Windows te demande ton accord dans sa propre fenêtre, pour cette seule opération ; refuser ne casse rien,
-l'opération n'est simplement pas faite. Le Journal note chaque demande.
+l'opération n'est simplement pas faite. Le Journal note chaque demande. Une appli qui en a besoin en permanence (sa
+fiche le dit) demande ton accord à chaque lancement, et s'installe dans `Program Files` plutôt que dans ton dossier : un
+programme sans droits ne peut pas y remplacer son exe.
 
 ## Échanges entre applis
 

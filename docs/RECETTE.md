@@ -1,11 +1,27 @@
 # Recette d'une version
 
-La liste à cocher sur la prerelease, avant de la rendre version courante. Copie-la dans une issue « Recette
-vX.Y.Z » et coche au fur et à mesure ; une case qui ne se coche pas bloque la publication, ou se dit dans les notes
-de la version.
+La liste à cocher sur la prerelease, avant de la rendre version courante ; seule la première section se coche avant le
+tag. Copie-la dans une issue « Recette vX.Y.Z » et coche au fur et à mesure ; une case qui ne se coche pas bloque la
+publication, ou se dit dans les notes de la version.
 
 Fais-la de préférence sur un Windows neuf, sans outils de développement : Windows Sandbox (Windows Pro) ou une machine
 virtuelle.
+
+Dans Windows Sandbox, le contrôle intelligent des applications (Smart App Control) peut être actif même si ton poste
+l'a coupé, et bloque alors un exe non signé : le script d'essai le coupe, dans le bac seulement. Une recette jouée ainsi
+ne prouve rien pour un PC où il est actif.
+
+## Avant le tag
+
+Un tag `vX.Y.Z` ne se déplace plus : une remarque qui arrive après lui coûte un numéro de version.
+
+- [ ] L'auteur a lancé l'exe de cette version et parcouru ses pages avant de poser le tag : celui de l'essai à blanc
+  (`gh workflow run Release --ref main`, puis `gh run download <id> -n release`), ou une version d'essai
+  `vX.Y.Z-essai.N` (décision 0014). Ses remarques sur l'interface sont corrigées, ou notées pour la version suivante.
+- [ ] La capture du README (`docs/capture.png`) montre l'écran de cette version s'il a changé ; les données
+  personnelles y sont floutées (nom du profil Windows, chemins, comptes), et chaque zone floutée a été relue au zoom.
+- [ ] Le README décrit cette version : les mentions « À partir de la version qui suivra la … » qu'elle fait sortir sont
+  réécrites au présent.
 
 ## Téléchargement
 
@@ -30,6 +46,18 @@ virtuelle.
   Accueil, « Lancer une tâche de 10 s », changer de page pendant qu'elle tourne, revenir, « Annuler » ; le Journal
   dit à quel pas elle s'est arrêtée.
 
+## Connexions sortantes
+
+Les tests de l'appli passent souvent par un faux client : ils ne jouent ni le TLS, ni le proxy, ni les réponses réelles
+du service. Une connexion jamais essayée en vrai peut fermer l'appli à son premier usage (Aria Vault 0.9.0, demande
+de certificat).
+
+- [ ] Chaque connexion sortante de la fiche projet est essayée en vrai, depuis l'exe de la prerelease, sur le service
+  réel ou son environnement de test : une requête qui aboutit.
+- [ ] Pour chacune, une erreur provoquée (jeton faux, réseau coupé) se dit dans la ligne d'état et au journal, sans
+  fermer l'appli et sans afficher de secret. La recherche d'une mise à jour au lancement ne se dit qu'au journal.
+- [ ] À la fin de la recette, le Journal n'a aucune ligne « plantage ».
+
 ## Budget
 
 Les valeurs de la ligne « Budget » de la fiche projet, relevées sur la prerelease. La taille de l'exe vient déjà de
@@ -40,6 +68,9 @@ Les valeurs de la ligne « Budget » de la fiche projet, relevées sur la prerel
   fiche.
 - [ ] Délai d'ouverture : du double clic sur l'exe à la fenêtre utilisable (l'Accueil affiché, un clic qui répond),
   sur trois lancements ; le plus lent est sous le budget de la fiche.
+- [ ] Fenêtre cachée : fond animé actif, la fenêtre réduite puis, pour une appli en arrière-plan, fermée vers la zone
+  de notification ; sans tâche en cours, le processeur utilisé par l'appli, processus WebView2 compris, retombe près de
+  zéro dans le Gestionnaire des tâches, sauf métier d'arrière-plan annoncé par la fiche.
 
 ## Mise à jour
 
@@ -48,8 +79,24 @@ Les valeurs de la ligne « Budget » de la fiche projet, relevées sur la prerel
 - [ ] Réglages, journal et secrets sont retrouvés après la mise à jour.
 - [ ] Une version d'essai (`X.Y.Z-essai.N`) se voit proposer la version publiée `X.Y.Z`, et aucune version publiée ne
   se voit proposer une version d'essai.
+- [ ] Pour une appli qui refuse la mise à jour quand elle est occupée (`Appli::empecher_mise_a_jour`) : pendant ce qui
+  l'occupe, « Installer la mise à jour » montre sa raison et rien ne change ; une fois fini, la mise à jour s'installe.
 - [ ] Pour la première version sur le socle : les données de l'ancienne version sont reprises, l'ancien dossier
   n'a pas changé, et ce qui n'a pas pu être repris est dit.
+- [ ] Pour la première version sur le socle, avant de la rendre courante : la mise à jour de l'ancienne version
+  l'accepte. Son code, lu au tag de la dernière version publiée, dit ce qu'elle attend de la release : le nom du zip,
+  la ligne d'empreinte de l'exe dans les notes, la taille maximale. L'issue de recette note le lien vers ce code et
+  ce qu'il attend. Sinon, les installations de l'ancienne version ne verront jamais la nouvelle, sans un mot.
+- [ ] Pour la première version sur le socle, après son premier lancement installé : aucune entrée de `Run` ne lance
+  encore l'ancien exe (son nom peut différer de celui de l'appli), et aucun processus de l'ancienne version ne tourne
+  après une ouverture de session.
+- [ ] Pour la première version sur le socle : l'appli déclare `Appli::ancienne_version` avec tout ce que l'ancienne
+  version a laissé sur un poste où elle a tourné (son exe, son entrée de démarrage sous un autre nom, ses dossiers
+  dans `AppData`, son journal) ; la liste est relevée sur ce poste, pas supposée.
+- [ ] Pour la première version sur le socle : à la première ouverture après la reprise (ou à la suivante, si
+  l'assistant s'ouvrait), la fenêtre propose d'elle-même de ranger l'ancienne version, une seule fois ; les Paramètres
+  montrent ensuite ce qui reste ; « Ranger l'ancienne version » le déplace dans `sauvegardes\ancienne-version-<date>\`,
+  l'appli et ses données marchent toujours après, et le panneau disparaît.
 
 ## Restauration et désinstallation
 
@@ -80,6 +127,10 @@ Seulement ceux que l'appli active (fiche projet, « Modules en option »).
 
 ## Fenêtre
 
+- [ ] La fenêtre principale s'affiche avec son contenu, jamais vide, et le journal note « interface montée ». Après
+  l'ajout ou la montée d'une bibliothèque de l'interface, c'est l'exe qui le vérifie, pas les tests : avec
+  `freezePrototype` (`tauri.conf.json`), une bibliothèque qui écrit sur un prototype (`o.toString = …`) échoue au
+  chargement et laisse la fenêtre vide, tests et CI verts.
 - [ ] La fenêtre se déplace en l'attrapant n'importe où dans la bande du haut, chemin, pastilles et logo du menu
   compris ; un double clic l'agrandit, un autre la rend à sa taille.
 - [ ] Réduite au plus petit (900 × 600) puis en plein écran : rien ne déborde, aucune case n'est séparée de son texte,
@@ -89,12 +140,16 @@ Seulement ceux que l'appli active (fiche projet, « Modules en option »).
 
 - [ ] Le parcours principal se fait entièrement au clavier, et le focus se voit partout.
 - [ ] Windows réglé sur « moins d'animations » : le fond animé devient une image fixe.
+- [ ] Le fond animé est le motif de la fiche (ligne « Fond animé »), pas celui du socle ni l'exemple du squelette.
 
 ## Modules activés
 
 Seulement ceux que la fiche déclare.
 
 - [ ] Démarrage avec Windows : la case suit l'état réel ; `--silencieux` démarre l'appli dans l'icône de notification.
+- [ ] Icône de notification : elle passe pleine, avec une ligne dans le bloc « État » de son menu, quand le métier de
+  l'appli tourne, et redevient délavée quand il s'arrête ; chaque ligne propre à l'appli dans son menu fait ce qu'elle
+  dit, et une ligne pas encore possible est grisée.
 - [ ] Moteur local : le moteur démarre, répond, et une mise à jour hors de la plage acceptée n'est pas proposée.
 - [ ] Notifications : elles se coupent dans les réglages.
 - [ ] Raccourcis globaux : un conflit avec un autre programme est signalé.
