@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-infos-installation"
+description = "Enables the socle_infos_installation command without any pre-configured scope."
+commands.allow = ["socle_infos_installation"]
+
+[[permission]]
+identifier = "deny-socle-infos-installation"
+description = "Denies the socle_infos_installation command without any pre-configured scope."
+commands.deny = ["socle_infos_installation"]

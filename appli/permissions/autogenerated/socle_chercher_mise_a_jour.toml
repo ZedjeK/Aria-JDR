@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-chercher-mise-a-jour"
+description = "Enables the socle_chercher_mise_a_jour command without any pre-configured scope."
+commands.allow = ["socle_chercher_mise_a_jour"]
+
+[[permission]]
+identifier = "deny-socle-chercher-mise-a-jour"
+description = "Denies the socle_chercher_mise_a_jour command without any pre-configured scope."
+commands.deny = ["socle_chercher_mise_a_jour"]

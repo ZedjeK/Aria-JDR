@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-apercu-ancienne-version"
+description = "Enables the socle_apercu_ancienne_version command without any pre-configured scope."
+commands.allow = ["socle_apercu_ancienne_version"]
+
+[[permission]]
+identifier = "deny-socle-apercu-ancienne-version"
+description = "Denies the socle_apercu_ancienne_version command without any pre-configured scope."
+commands.deny = ["socle_apercu_ancienne_version"]

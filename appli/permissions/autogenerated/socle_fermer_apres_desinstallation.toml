@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-fermer-apres-desinstallation"
+description = "Enables the socle_fermer_apres_desinstallation command without any pre-configured scope."
+commands.allow = ["socle_fermer_apres_desinstallation"]
+
+[[permission]]
+identifier = "deny-socle-fermer-apres-desinstallation"
+description = "Denies the socle_fermer_apres_desinstallation command without any pre-configured scope."
+commands.deny = ["socle_fermer_apres_desinstallation"]

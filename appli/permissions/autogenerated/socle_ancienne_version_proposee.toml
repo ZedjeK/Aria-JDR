@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-ancienne-version-proposee"
+description = "Enables the socle_ancienne_version_proposee command without any pre-configured scope."
+commands.allow = ["socle_ancienne_version_proposee"]
+
+[[permission]]
+identifier = "deny-socle-ancienne-version-proposee"
+description = "Denies the socle_ancienne_version_proposee command without any pre-configured scope."
+commands.deny = ["socle_ancienne_version_proposee"]

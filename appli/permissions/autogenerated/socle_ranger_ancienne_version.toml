@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-ranger-ancienne-version"
+description = "Enables the socle_ranger_ancienne_version command without any pre-configured scope."
+commands.allow = ["socle_ranger_ancienne_version"]
+
+[[permission]]
+identifier = "deny-socle-ranger-ancienne-version"
+description = "Denies the socle_ranger_ancienne_version command without any pre-configured scope."
+commands.deny = ["socle_ranger_ancienne_version"]

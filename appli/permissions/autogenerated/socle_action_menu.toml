@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-action-menu"
+description = "Enables the socle_action_menu command without any pre-configured scope."
+commands.allow = ["socle_action_menu"]
+
+[[permission]]
+identifier = "deny-socle-action-menu"
+description = "Denies the socle_action_menu command without any pre-configured scope."
+commands.deny = ["socle_action_menu"]

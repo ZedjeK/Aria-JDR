@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-taille-menu"
+description = "Enables the socle_taille_menu command without any pre-configured scope."
+commands.allow = ["socle_taille_menu"]
+
+[[permission]]
+identifier = "deny-socle-taille-menu"
+description = "Denies the socle_taille_menu command without any pre-configured scope."
+commands.deny = ["socle_taille_menu"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-etat-menu"
+description = "Enables the socle_etat_menu command without any pre-configured scope."
+commands.allow = ["socle_etat_menu"]
+
+[[permission]]
+identifier = "deny-socle-etat-menu"
+description = "Denies the socle_etat_menu command without any pre-configured scope."
+commands.deny = ["socle_etat_menu"]

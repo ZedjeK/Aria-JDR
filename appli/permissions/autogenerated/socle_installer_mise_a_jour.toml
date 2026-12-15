@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-installer-mise-a-jour"
+description = "Enables the socle_installer_mise_a_jour command without any pre-configured scope."
+commands.allow = ["socle_installer_mise_a_jour"]
+
+[[permission]]
+identifier = "deny-socle-installer-mise-a-jour"
+description = "Denies the socle_installer_mise_a_jour command without any pre-configured scope."
+commands.deny = ["socle_installer_mise_a_jour"]

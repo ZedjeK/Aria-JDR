@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-socle-gardes"
+description = "Enables the socle_gardes command without any pre-configured scope."
+commands.allow = ["socle_gardes"]
+
+[[permission]]
+identifier = "deny-socle-gardes"
+description = "Denies the socle_gardes command without any pre-configured scope."
+commands.deny = ["socle_gardes"]
