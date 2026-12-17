@@ -28,3 +28,8 @@ Une décision ne se réécrit pas : une nouvelle page la remplace, et l'ancienne
 | [0012](0012-sauvegarde-hors-du-pc.md) | Sauvegarde hors du PC par un export chiffré, à la main |
 | [0013](0013-fin-de-vie-d-une-appli.md) | La fin de vie d'une appli passe par une version d'adieu |
 | [0014](0014-versions-d-essai.md) | Les versions d'essai (`X.Y.Z-essai.N`), publiées en préversion |
+| [0015](0015-sobriete.md) | La sobriété : rien ne travaille pour l'affichage fenêtre cachée, mesurer avant de régler |
+| [0016](0016-cartouche-de-famille.md) | La cartouche de famille autour du A, le même pour toutes les applis |
+| [0017](0017-appli-elevee-dossier-reserve.md) | Une appli qui tourne élevée s'installe dans un dossier réservé aux administrateurs |
+| [0018](0018-interface-sans-droits.md) | Dans une appli élevée, l'interface tourne sans droits et un processus élevé à part agit |
+| [0019](0019-lectures-hors-du-journal.md) | Les lectures du processus élevé ne vont pas au journal |
