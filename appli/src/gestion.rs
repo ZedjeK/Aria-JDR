@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use aria_moteur::campagne::{self, Campagne, Horodatage};
 use aria_moteur::materiel;
 use aria_moteur::monde::Monde;
+use aria_moteur::optimiseur::CATALOGUE;
 use aria_moteur::personnage::Etat;
 use aria_moteur::personnages;
 use aria_moteur::sauvegarde;
@@ -19,8 +20,9 @@ use serde_json::Value;
 
 use crate::options_creation::identifiant;
 
-/// Le serveur llama et les modèles : d'abord le dossier commun des applis Aria (décision 0009), sinon `Aria-LLM`
-/// dans le dossier de l'utilisateur, comme la 0.3.
+/// Le serveur llama et les modèles : le dossier commun des applis Aria (décision 0009) et `Aria-LLM` dans le dossier
+/// de l'utilisateur, comme la 0.3. Le serveur se prend d'abord dans le commun ; pour les modèles, voir
+/// `dossier_des_modeles`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Emplacements {
     pub moteur: PathBuf,
@@ -46,19 +48,43 @@ fn moteur_commun(commun: &Path) -> Option<PathBuf> {
     versions.pop()
 }
 
-/// Où sont le serveur llama et les modèles sur ce PC.
-pub fn emplacements() -> Emplacements {
+/// Le dossier des modèles, entre le commun et celui de la 0.3 : d'abord celui qui tient le modèle retenu par le
+/// banc, sinon celui qui tient un modèle du catalogue, sinon le commun s'il existe. Un dossier commun rempli par une
+/// autre appli Aria, sans aucun modèle du jeu, ne cache donc pas ceux de la 0.3.
+fn dossier_des_modeles(commun: &Path, ancien: &Path, retenu: Option<&str>) -> PathBuf {
+    let choix = [commun, ancien];
+    let tient = |fichier: &str| choix.iter().find(|d| d.join(fichier).is_file());
+    retenu
+        .filter(|f| !f.is_empty())
+        .and_then(tient)
+        .or_else(|| {
+            CATALOGUE
+                .iter()
+                .find_map(|m| commun.join(m.fichier).is_file().then_some(&choix[0]))
+        })
+        .or_else(|| CATALOGUE.iter().find_map(|m| tient(m.fichier)))
+        .map_or_else(
+            || if commun.is_dir() { commun } else { ancien }.to_path_buf(),
+            |d| d.to_path_buf(),
+        )
+}
+
+/// Le fichier du modèle que le banc a retenu, lu dans `profil_mj.json`.
+pub fn modele_retenu(donnees: &Path) -> Option<String> {
+    let texte = std::fs::read_to_string(donnees.join("profil_mj.json")).ok()?;
+    let profil: Value = serde_json::from_str(&texte).ok()?;
+    Some(profil.get("fichier")?.as_str()?.to_string())
+}
+
+/// Où sont le serveur llama et les modèles sur ce PC. `retenu` est le modèle à garder sous la main pour jouer ; sans
+/// lui (pour qualifier), le catalogue décide, dossier commun d'abord.
+pub fn emplacements(retenu: Option<&str>) -> Emplacements {
     let profil = profil_utilisateur();
     let commun = profil.join(".Aria");
     let ancien = profil.join("Aria-LLM");
     let moteur =
         moteur_commun(&commun).unwrap_or_else(|| ancien.join("llama-prism").join("llama-server.exe"));
-    let modeles_communs = commun.join("modeles");
-    let modeles = if modeles_communs.is_dir() {
-        modeles_communs
-    } else {
-        ancien.join("modeles")
-    };
+    let modeles = dossier_des_modeles(&commun.join("modeles"), &ancien.join("modeles"), retenu);
     Emplacements { moteur, modeles }
 }
 
@@ -90,7 +116,7 @@ pub fn profil_valide(donnees: &Path, modeles: &Path) -> Option<Value> {
 
 /// Le MJ retenu sur ce PC, s'il vaut encore, et si le serveur llama est là.
 pub fn etat_mj(donnees: &Path) -> EtatMj {
-    let lieux = emplacements();
+    let lieux = emplacements(modele_retenu(donnees).as_deref());
     let mut etat = EtatMj {
         moteur_present: lieux.moteur.is_file(),
         moteur: lieux.moteur.display().to_string(),
@@ -372,6 +398,33 @@ mod tests {
         fn drop(&mut self) {
             let _ = std::fs::remove_dir_all(&self.0);
         }
+    }
+
+    #[test]
+    fn le_dossier_des_modeles_suit_le_modele_retenu_puis_le_catalogue() {
+        let d = Dossier::nouveau("modeles");
+        let (commun, ancien) = (d.0.join("commun"), d.0.join("ancien"));
+        std::fs::create_dir_all(commun.join("unsloth")).unwrap();
+        std::fs::create_dir_all(&ancien).unwrap();
+        // Rien de connu nulle part : le dossier commun, où ranger un modèle.
+        assert_eq!(dossier_des_modeles(&commun, &ancien, None), commun);
+        // Un modèle du catalogue seulement dans l'ancien dossier : le commun, sans lui, ne le cache pas.
+        let connu = aria_moteur::optimiseur::CATALOGUE[0].fichier;
+        std::fs::write(ancien.join(connu), b"x").unwrap();
+        assert_eq!(dossier_des_modeles(&commun, &ancien, None), ancien);
+        // Le modèle retenu l'emporte sur le catalogue.
+        std::fs::write(commun.join("retenu.gguf"), b"x").unwrap();
+        assert_eq!(dossier_des_modeles(&commun, &ancien, Some("retenu.gguf")), commun);
+        // Un modèle du catalogue dans les deux : le commun.
+        std::fs::write(commun.join(connu), b"x").unwrap();
+        assert_eq!(dossier_des_modeles(&commun, &ancien, None), commun);
+    }
+
+    #[test]
+    fn sans_dossier_commun_les_modeles_restent_ceux_de_la_0_3() {
+        let d = Dossier::nouveau("sans-commun");
+        let (commun, ancien) = (d.0.join("commun"), d.0.join("ancien"));
+        assert_eq!(dossier_des_modeles(&commun, &ancien, None), ancien);
     }
 
     #[test]

@@ -33,7 +33,12 @@ const DEJA: &str = "Une partie ou un banc est déjà en cours : termine-le d'abo
 
 /// Où le jeu trouve ses données, le serveur du MJ et les modèles.
 fn emplacements_du_jeu(donnees: &Path) -> Emplacements {
-    let e = gestion::emplacements();
+    emplacements_avec(donnees, gestion::modele_retenu(donnees).as_deref())
+}
+
+/// [`emplacements_du_jeu`] avec le modèle à garder sous la main, ou aucun pour qualifier.
+fn emplacements_avec(donnees: &Path, retenu: Option<&str>) -> Emplacements {
+    let e = gestion::emplacements(retenu);
     Emplacements {
         donnees: donnees.to_path_buf(),
         moteur: e.moteur,
@@ -280,7 +285,8 @@ pub fn qualifier_mj(etat: State<'_, Etat>, partie: State<'_, Arc<Partie>>) -> Re
     if partie.active() {
         return Err(DEJA.to_string());
     }
-    let emplacements = emplacements_du_jeu(etat.dossier.racine());
+    // Pour qualifier, le catalogue décide : un modèle posé dans le dossier commun passe devant celui déjà retenu.
+    let emplacements = emplacements_avec(etat.dossier.racine(), None);
     verifier_le_moteur(&emplacements)?;
     partie
         .demarrer("banc", "Qualification du MJ", None, move |console| {
