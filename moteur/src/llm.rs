@@ -112,6 +112,13 @@ pub struct Serveur {
     processus: Option<Child>,
 }
 
+// Le jeu ne parle qu'en HTTP clair au serveur llama de ce PC (`127.0.0.1`) : ni TLS ni certificats, `ureq` est pris
+// sans ses fonctions TLS (`moteur/Cargo.toml`). La règle du modèle vise les clients HTTPS, que le socle fournit
+// (`aria_coeur::http`) ; le moteur, lui, ne dépend volontairement pas du socle.
+#[allow(
+    clippy::disallowed_methods,
+    reason = "client HTTP local sans TLS : la règle du modèle ne vise que les clients HTTPS"
+)]
 fn agent(delai: Duration) -> ureq::Agent {
     ureq::Agent::config_builder()
         .timeout_global(Some(delai))

@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
-Lance les tests d'Aria JDR : runtime Visual C++ lié dans l'exe, interface (svelte-check, vitest), puis Rust
-(cargo deny, rustfmt, clippy, cargo test).
+Lance les tests d'Aria JDR : runtime Visual C++ lié dans l'exe, scripts PowerShell (PSScriptAnalyzer), interface
+(svelte-check, vitest), puis Rust (cargo deny, rustfmt, clippy, cargo test).
 
 .DESCRIPTION
 L'interface est compilée avant le Rust : l'exe l'embarque, et clippy compile l'appli telle qu'elle sera livrée.
@@ -60,6 +60,40 @@ if ($refus.Count -gt 0) {
     exit 1
 }
 
+# Les scripts PowerShell, analysés comme la CI le fait (étape « Analyse des scripts PowerShell » de tests.yml, à la
+# même version) : un écart se voit ici plutôt qu'en CI rouge. Dans la CI, son étape l'a déjà fait. Sans le module à
+# cette version, le contrôle est sauté et le dit en fin de test.
+$analyseSautee = $null
+if ($env:GITHUB_ACTIONS -ne 'true') {
+    $workflow = Join-Path $racine '.github\workflows\tests.yml'
+    $version = if (Test-Path -LiteralPath $workflow) {
+        $lu = [regex]::Match([IO.File]::ReadAllText($workflow), "PSScriptAnalyzer -Version '\[([0-9.]+)\]'")
+        if ($lu.Success) { $lu.Groups[1].Value }
+    }
+    $module = if ($version) {
+        Get-Module -ListAvailable PSScriptAnalyzer | Where-Object { $_.Version -eq [version]$version } | Select-Object -First 1
+    }
+    if ($module) {
+        Write-Host "== Scripts PowerShell (PSScriptAnalyzer $version)"
+        Import-Module $module.Path -Force
+        # Ce que la CI n'a pas : les paquets et les compilations, qui ne sont pas à l'appli.
+        $exclus = '\node_modules\', '\target\', '\.work\', '\.git\'
+        $scripts = @(Get-ChildItem -LiteralPath $racine -Recurse -File -Include '*.ps1', '*.psm1', '*.psd1' |
+                Where-Object { $chemin = $_.FullName; -not ($exclus | Where-Object { $chemin.Contains($_) }) })
+        $reglesAnalyse = Join-Path $racine 'PSScriptAnalyzerSettings.psd1'
+        $remarques = @($scripts | ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Settings $reglesAnalyse })
+        if ($remarques.Count -gt 0) {
+            $remarques | Format-Table Severity, RuleName, ScriptName, Line, Message -AutoSize -Wrap | Out-String -Width 220 | Write-Host
+            Write-Host "Échec : PSScriptAnalyzer, $($remarques.Count) remarque(s) à corriger." -ForegroundColor Red
+            exit 1
+        }
+    }
+    elseif ($version) {
+        $analyseSautee = "PSScriptAnalyzer $version est introuvable : analyse des scripts PowerShell sautée, la CI la fera. " +
+            "Installe-le, sous PowerShell 7 : Install-PSResource PSScriptAnalyzer -Version '[$version]'"
+    }
+}
+
 foreach ($outil in 'cargo', 'npm') {
     if (-not (Get-Command $outil -ErrorAction SilentlyContinue)) {
         throw "$outil est introuvable : installe Rust (rustup) et Node.js."
@@ -115,10 +149,15 @@ try {
         Write-Warning 'cargo-deny est introuvable : contrôle des dépendances sauté. Installe-le : cargo install cargo-deny --version 0.20.2 --locked'
     }
     Controler 'Mise en forme du Rust (rustfmt)' { cargo fmt --all --check }
+    # Sans les tests : clippy --all-targets et cargo test ajoutent les dev-dépendances, dont les fonctions
+    # s'additionnent à celles du code livré. Un build réel peut alors échouer quand tout le reste passe (Aria Vault :
+    # tokio::select! sans la fonction macros, que seule une dev-dépendance activait).
+    Controler 'Compilation sans les tests (cargo check)' { cargo check --workspace --locked }
     Controler 'Contrôles du Rust (clippy)' { cargo clippy --workspace --all-targets --all-features --locked -- -D warnings }
     Controler 'Tests du Rust' { cargo test --workspace --all-features --locked }
 }
 finally { Pop-Location }
 
+if ($analyseSautee) { Write-Warning $analyseSautee }
 Write-Host "Tous les tests passent." -ForegroundColor Cyan
 exit 0
