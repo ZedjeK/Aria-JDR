@@ -20,6 +20,7 @@ use aria_coeur::donnees::Dossier;
 use aria_coeur::fenetre::{self, Appli};
 use aria_coeur::identite::Identite;
 use aria_coeur::journal;
+use tauri::Manager;
 
 /// La promesse de l'appli, en une phrase.
 // Laissée sur une ligne quelle que soit sa longueur : init.ps1 y écrit une promesse de 200 caractères au plus, et
@@ -73,6 +74,10 @@ fn main() {
                 commandes_reglages::enregistrer_reglages_jeu,
             ],
         )
-        .preparer(|constructeur| constructeur.manage(partie::Partie::new(Arc::new(noter)))),
+        .preparer(|constructeur| constructeur.manage(partie::Partie::new(Arc::new(noter))))
+        .empecher_mise_a_jour(|app| {
+            app.try_state::<Arc<partie::Partie>>()
+                .and_then(|partie| partie.raison_d_attendre())
+        }),
     );
 }

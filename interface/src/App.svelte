@@ -6,6 +6,7 @@
 <script lang="ts">
   import { Fenetre, type Famille, type Pastille } from 'aria-interface';
   import { etatMj, etatPartie, type EtatMj, type EtatPartie } from './api';
+  import { motifD20 } from './lib/fond';
   import logo from './logo.svg';
   import Accueil from './pages/Accueil.svelte';
   import Campagnes from './pages/Campagnes.svelte';
@@ -77,7 +78,7 @@
   ]);
 </script>
 
-<Fenetre {logo} {familles} {pastilles}>
+<Fenetre {logo} {familles} {pastilles} motif={motifD20}>
   {#snippet contenu(page, outils)}
     {#if page === 'campagnes'}
       <Campagnes signaler={outils.signaler} />
