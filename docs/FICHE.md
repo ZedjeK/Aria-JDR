@@ -7,7 +7,7 @@ jour quand l'appli change.
 | --- | --- |
 | Nom | Aria JDR (dépôt et exe : `Aria-JDR`) |
 | Promesse | Un jeu de rôle solo : un LLM local raconte, le code arbitre les règles. |
-| Élément orange du logo | un d20 vu de face (un icosaèdre, dix faces visibles), posé entre les jambages du A |
+| Symbole de la cartouche | un d20 vu de face, en traits : un hexagone, son triangle central et les arêtes qui les relient (`docs/symbole.svg`) |
 | Fond animé | des d20 (un hexagone et son triangle central) qui traversent la zone principale de gauche à droite en roulant ; hauteur, taille et départ tirés au hasard à chaque passage, 2 à 5 par défaut, un passage dure 14, 7 ou 3,5 s. Réglable, coupé si le système demande moins d'animations |
 | Stack | Rust, Tauri 2, Svelte 5 (TypeScript), depuis la 0.4. La 0.3 en Python (FastAPI) reste dans `python\` comme référence, jusqu'à ce que la 0.4 ait été jouée en vrai, puis elle est retirée |
 | Socle | la version épinglée dans `appli/Cargo.toml` et `interface/package.json` |
