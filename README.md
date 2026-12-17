@@ -28,7 +28,7 @@ Le serveur llama ([le fork PrismML de llama.cpp](https://github.com/PrismML-Eng/
   modeles\Qwen3.8-27B-UD-Q3_K_XL.gguf
 ```
 
-Le jeu prend la version la plus récente du serveur. À défaut, il les cherche là où la 0.3 les attendait : `%USERPROFILE%\Aria-LLM\llama-prism\` et `%USERPROFILE%\Aria-LLM\modeles\`. La liste des modèles connus est dans `moteur/src/optimiseur.rs`.
+Le jeu prend la version la plus récente du serveur. À défaut, il les cherche là où la 0.3 les attendait : `%USERPROFILE%\Aria-LLM\llama-prism\` et `%USERPROFILE%\Aria-LLM\modeles\`. Pour les modèles, un dossier commun qui n'en contient aucun du jeu ne cache pas ceux de la 0.3. La liste des modèles connus est dans `moteur/src/optimiseur.rs`.
 
 Hors des mises à jour (une requête vers GitHub au lancement, qu'une case des Paramètres coupe), le jeu n'ouvre aucune connexion vers Internet.
 
