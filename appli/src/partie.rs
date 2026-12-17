@@ -243,6 +243,12 @@ impl Partie {
         self.verrou().actif
     }
 
+    /// Pourquoi une mise à jour doit attendre : une partie ou un banc tourne. `None` sinon.
+    pub fn raison_d_attendre(&self) -> Option<String> {
+        self.active()
+            .then(|| "une partie ou un banc est en cours : termine-le d'abord".to_string())
+    }
+
     /// La campagne ouverte, qu'on ne jette pas pendant qu'on y joue.
     pub fn campagne_ouverte(&self) -> Option<String> {
         let e = self.verrou();
@@ -389,6 +395,21 @@ mod tests {
             std::thread::sleep(Duration::from_millis(2));
         }
         panic!("le moteur n'a rien demandé");
+    }
+
+    #[test]
+    fn la_mise_a_jour_attend_la_fin_de_la_partie() {
+        let p = partie();
+        assert_eq!(p.raison_d_attendre(), None);
+        p.demarrer("campagne", "Essai", None, |c| {
+            let _ = c.entree("> ");
+            Fin::Terminee
+        })
+        .unwrap();
+        assert!(p.raison_d_attendre().unwrap().contains("en cours"));
+        repondre_quand(&p, "Je pars");
+        assert!(p.attendre_la_fin(Duration::from_secs(2)));
+        assert_eq!(p.raison_d_attendre(), None);
     }
 
     #[test]

@@ -5,6 +5,17 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+### Modifié
+
+- Le socle des applis Aria passe de la 2.3.0 à la 2.15.0, avec son contrat, ses scripts et ses workflows.
+- Nouveau logo : la cartouche de la famille Aria, avec un d20 en symbole.
+- Le fond animé fait rouler des d20, comme le dit la fiche.
+
+### Corrigé
+
+- Une mise à jour ne s'installe plus pendant une partie ou un banc.
+- Le MJ qualifié n'est plus dit « non qualifié » quand le dossier commun des applis Aria contient d'autres modèles que ceux du jeu.
+
 ## 0.4.0-essai.1
 
 Version d'essai de la 0.4, publiée en préversion (décision 0014) : à jouer en vrai avant de publier la 0.4.0.
