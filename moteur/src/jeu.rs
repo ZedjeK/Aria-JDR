@@ -52,7 +52,7 @@ use crate::outils::{self, Arguments, ErreurOutil, OptionsSession, Session, Vehic
 use crate::personnage::{CRANS, DEBUTANT, Dict, Etat, Personnage, cran};
 use crate::personnages::{self, ErreurPersonnages, Predefini};
 use crate::sauvegarde::{self, Partie, SauvegardeInvalide};
-use crate::table::{ArgumentsDuPrompt, OptionsTable, PromptSysteme, Table, Tour};
+use crate::table::{ArgumentsDuPrompt, OptionsTable, PromptSysteme, Table, Tour, bilan_des_coupures};
 use crate::temps::{Moment, Periode};
 use crate::trame::{self, Format, NomDeType, TrameImpossible};
 use crate::univers::{ChoixDepart, CreationImpossible, Depart, Univers, UniversInvalide, univers_etalon};
@@ -268,6 +268,10 @@ impl Console for Relais<'_> {
             None => vue,
         };
         self.console.borrow_mut().poser_le_combat(vue);
+    }
+
+    fn noter(&mut self, genre: &str, bilan: &str) {
+        self.console.borrow_mut().noter(genre, bilan);
     }
 }
 
@@ -1109,7 +1113,10 @@ impl<'a> Jeu<'a> {
         if !self.pauses {
             combat.ecran.pause = Box::new(|_| {});
         }
-        Ok(combat.jouer()?)
+        let resultat = combat.jouer();
+        drop(combat);
+        self.noter_les_coupures(); // les récits du combat aussi
+        Ok(resultat?)
     }
 
     /// Un tour du MJ, montré au joueur : les lignes du moteur, puis la narration (`narrer`).
@@ -1119,7 +1126,18 @@ impl<'a> Jeu<'a> {
         attente: &str,
         narrer: bool,
     ) -> Result<(), Interrompu> {
-        raconter_avec(&self.console, &mut self.table, jouer, attente, narrer)
+        let resultat = raconter_avec(&self.console, &mut self.table, jouer, attente, narrer);
+        self.noter_les_coupures();
+        resultat
+    }
+
+    /// Note au journal les narrations redemandées depuis le dernier relevé, la réflexion du MJ coupée par son
+    /// budget : une fuite de son raisonnement dans le texte se diagnostique ainsi après la partie (#108).
+    fn noter_les_coupures(&mut self) {
+        let nombre = std::mem::take(&mut self.table.reflexions_coupees);
+        if nombre > 0 {
+            self.console.borrow_mut().noter("mj", &bilan_des_coupures(nombre));
+        }
     }
 
     fn afficher_inventaire(&mut self) -> Result<(), ErreurJeu> {

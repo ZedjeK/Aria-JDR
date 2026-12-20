@@ -76,6 +76,16 @@ pub struct Tour {
     pub reflexion_coupee: bool,
 }
 
+/// Le bilan noté au journal quand des narrations ont été redemandées, la réflexion du MJ coupée par son budget.
+pub fn bilan_des_coupures(nombre: u32) -> String {
+    let fois = if nombre > 1 {
+        format!(" ({nombre} fois)")
+    } else {
+        String::new()
+    };
+    format!("Réflexion du MJ coupée par son budget : narration redemandée sans réflexion{fois}.")
+}
+
 // --- Le prompt système -------------------------------------------------------------------------------------------
 
 /// Ce que la table donne au prompt système du MJ (les arguments de `mj.prompt_systeme` de la 0.3).
@@ -287,6 +297,9 @@ pub struct Table<'a> {
     /// (jetons du dernier prompt envoyé, nombre de messages à ce moment-là).
     mesure: (i64, usize),
     prompt: &'a PromptSysteme<'a>,
+    /// Les narrations redemandées depuis le dernier relevé, la réflexion coupée par son budget (#108) : la partie
+    /// les note au journal.
+    pub reflexions_coupees: u32,
 }
 
 impl<'a> Table<'a> {
@@ -309,6 +322,7 @@ impl<'a> Table<'a> {
             limite: options.contexte - i64::from(PLAFOND_JETONS) - RESERVE_TOUR,
             mesure: (0, 0),
             prompt,
+            reflexions_coupees: 0,
         };
         let systeme = table.systeme();
         table.messages.push(json!({"role": "system", "content": systeme}));
@@ -517,6 +531,7 @@ impl<'a> Table<'a> {
         }
         self.messages.pop(); // la narration suspecte ne reste pas dans la conversation
         tour.reflexion_coupee = true;
+        self.reflexions_coupees += 1;
         self.demander(tour, avec_outils, Some(0))
     }
 

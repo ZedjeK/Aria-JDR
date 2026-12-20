@@ -1728,3 +1728,39 @@ fn sans_combat_la_sauvegarde_n_a_pas_de_cle_combat() {
         serde_json::from_str(&std::fs::read_to_string(campagne.join("sauvegarde.json")).unwrap()).unwrap();
     assert!(sauvee.get("combat").is_none());
 }
+
+// --- La réflexion coupée, notée au journal (#108) -------------------------------------------------------------------
+
+#[test]
+fn une_narration_redemandee_se_note_au_journal() {
+    let dossier = DossierTemporaire::new();
+    let serveur = ServeurScripte::new(vec![
+        Replique::ApresCoupure("Je cherche l'atelier dans ma mémoire.".into()),
+        texte("La ruelle est vide."),
+        texte("Rien ne bouge."),
+    ]);
+    let console = Rc::new(RefCell::new(ConsoleScriptee::default()));
+    let mut jeu = jeu_dans(session_kaito(&[]), &serveur, &console, dossier.chemin());
+    jeu.raconter(&mut |t| t.tour("J'entre dans l'atelier."), "", true)
+        .unwrap();
+    assert_eq!(
+        console.borrow().notes,
+        [(
+            "mj".to_string(),
+            "Réflexion du MJ coupée par son budget : narration redemandée sans réflexion.".to_string()
+        )]
+    );
+    assert!(console.borrow().texte().contains("La ruelle est vide."));
+    // Un tour sans coupure ne note rien de plus : le compteur repart de zéro
+    jeu.raconter(&mut |t| t.tour("J'attends."), "", true).unwrap();
+    assert_eq!(console.borrow().notes.len(), 1);
+    assert_eq!(jeu.table.reflexions_coupees, 0);
+}
+
+#[test]
+fn le_bilan_dit_combien_de_narrations_ont_ete_redemandees() {
+    assert_eq!(
+        crate::table::bilan_des_coupures(3),
+        "Réflexion du MJ coupée par son budget : narration redemandée sans réflexion (3 fois)."
+    );
+}
