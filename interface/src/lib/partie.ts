@@ -103,6 +103,12 @@ export function attendUneAction(attend: string | null, menu: Menu | null): boole
   return attend !== null && attend.trim() === '>' && menu === null;
 }
 
+/** La question du moteur se valide par Entrée seule (« Entrée pour garder… ») : le champ vide s'envoie alors, comme
+ * à la console de la 0.3. Sans cela le joueur ne pouvait ni valider son personnage ni garder une proposition. */
+export function accepteLeVide(attend: string | null): boolean {
+  return attend !== null && attend.includes('Entrée');
+}
+
 /** Ce que dit la ligne d'état de la partie. */
 export function etatDeLaPartie(
   actif: boolean,
