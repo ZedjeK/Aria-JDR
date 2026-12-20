@@ -57,6 +57,7 @@ use crate::pnj::PnjImpossible;
 use crate::poursuite::{Poursuite, PoursuiteImpossible};
 use crate::progression::ProgressionImpossible;
 use crate::reglages::Jalon;
+use crate::reprise::{self, CombatGarde, CombatIllisible, Photo};
 use crate::resolution::{Difficulte, ForcerImpossible, Resultat};
 use crate::sante_mentale::SauvetageImpossible;
 use crate::soins::{Repos, SoinImpossible};
@@ -792,6 +793,9 @@ pub struct Session {
     armurerie: Rc<Vec<Arme>>,
     /// L'opérateur de chaque drone télépiloté (identifiant du drone → celui qui le pilote).
     operateurs: IndexMap<String, String>,
+    /// Le combat à pied en cours et la fiche du joueur, pris au début de son dernier tour : ce que la sauvegarde
+    /// garde si la partie s'arrête pendant le combat (REGLES.md 7.8).
+    pub photo_du_combat: Option<Photo>,
 }
 
 /// Les dés du moment : ceux du combat s'il y en a un, sinon ceux de la session.
@@ -877,6 +881,7 @@ impl Session {
             avec_inventaire,
             armurerie,
             operateurs: IndexMap::new(),
+            photo_du_combat: None,
         };
         if session.avec_inventaire {
             let reserve = ReserveCombattant::Inventaire(Rc::clone(&session.armurerie));
@@ -1178,6 +1183,7 @@ impl Session {
     /// Ferme le combat en cours : chacun retourne dans la session, avec ce que le combat lui a fait, et les dés
     /// reviennent à la session. Rend le combat vidé de ses combattants.
     pub fn fermer_combat(&mut self) -> Option<Combat> {
+        self.photo_du_combat = None;
         let mut combat = self.combat.take()?;
         self.des = std::mem::take(&mut combat.des);
         let mut sortants: Vec<Option<Combattant>> = std::mem::take(&mut combat.combattants)
@@ -1194,6 +1200,50 @@ impl Session {
             }
         }
         Some(combat)
+    }
+
+    /// Prend la photo du combat à pied en cours, avec la fiche du joueur au même moment (`combat` : celui que la
+    /// boucle a pris à la session). Sans photo possible (un drone, un opérateur), l'ancienne s'efface : la partie
+    /// reprendrait alors sans le combat, comme avant.
+    pub fn photographier_le_combat(&mut self, combat: &Combat) {
+        let identifiants: Vec<Option<String>> = (0..combat.combattants.len())
+            .map(|i| self.identifiant(i))
+            .collect();
+        self.photo_du_combat = reprise::garder(combat, &identifiants).map(|garde| Photo {
+            combat: garde,
+            personnage: self.personnage.borrow().clone(),
+        });
+    }
+
+    /// Rouvre un combat à pied gardé par la sauvegarde : le joueur et les PNJ y rentrent à leur place, avec les dés
+    /// de la session ; c'est le code qui le mène.
+    ///
+    /// # Errors
+    ///
+    /// [`CombatIllisible`] si un combat est déjà ouvert ou si le combat gardé ne se tient pas ; la session ne
+    /// change pas.
+    pub fn reprendre_le_combat(&mut self, garde: &CombatGarde) -> Result<(), CombatIllisible> {
+        if self.combat.is_some() {
+            return Err(CombatIllisible("un combat est déjà en cours".to_string()));
+        }
+        reprise::verifier(garde)?;
+        let des = std::mem::take(&mut self.des);
+        let (combat, identifiants) = reprise::rouvrir(garde, &self.personnage, &self.armurerie, des)?;
+        for (i, identifiant) in identifiants.into_iter().enumerate() {
+            if identifiant == JOUEUR {
+                self.joueur = Place::EnCombat(i);
+            } else {
+                self.pnj.insert(identifiant, Place::EnCombat(i));
+            }
+        }
+        self.combat = Some(combat);
+        self.mode_combat = Some(ModeCombat::APied);
+        self.combat_par_le_code = true;
+        self.photo_du_combat = Some(Photo {
+            combat: garde.clone(),
+            personnage: self.personnage.borrow().clone(),
+        });
+        Ok(())
     }
 
     // --- Outils : catalogue et appel ---

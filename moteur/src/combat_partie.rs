@@ -446,6 +446,8 @@ impl<'t, 'a> CombatDePartie<'t, 'a> {
         let Some(combat) = self.table.session.combat.take() else {
             return Ok(());
         };
+        // Une partie arrêtée avant le premier tour du joueur reprendra à l'ouverture du combat
+        self.table.session.photographier_le_combat(&combat);
         let mut auto = ouvrir_le_combat(combat, joueur, &self.ecran, planificateur);
         loop {
             let retour = self.mener(&mut auto, joueur);
@@ -473,6 +475,10 @@ impl<'t, 'a> CombatDePartie<'t, 'a> {
         let table = &mut *self.table;
         let reglages = self.reglages;
         let mut recit = |fin: Fin, combat: &Combat, ecran: &mut Ecran<'a>| {
+            if fin == Fin::EnCours {
+                // Au début du tour du joueur, rien n'est à moitié joué : c'est là que la partie reprendra
+                table.session.photographier_le_combat(combat);
+            }
             avant_le_menu(table, reglages, fin, (combat, joueur), ecran)
         };
         let recit: &mut RecitDuCombat<'_, 'a> = &mut recit;
