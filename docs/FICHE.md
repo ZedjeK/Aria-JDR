@@ -26,6 +26,6 @@ jour quand l'appli change.
 | Prochaine version : objectif | 0.4 : le jeu entier en Rust, à parité avec la 0.3 (mêmes règles, même banc, mêmes campagnes). Préparée par une version d'essai (`0.4.0-essai.1`) à jouer en vrai |
 | Non-objectifs | le multijoueur avant que le solo soit fini ; piloter l'interface web d'un service de chat ; une version pour macOS ou Linux |
 | Plateformes | Windows 11 et Windows 10 22H2, en 64 bits |
-| Budget | exe de 20 Mo au plus (relevé dans BUILDINFO.txt) ; mémoire au repos de 150 Mo au plus, hors serveur llama ; ouverture en 2 s au plus. Relevés : exe de 8,4 Mo (0.4.0, 2026-12-05, bibliothèque, univers et prompts compris) ; mémoire au repos et ouverture : à mesurer pendant l'essai |
+| Budget | exe de 20 Mo au plus (relevé dans BUILDINFO.txt) ; mémoire au repos de 150 Mo au plus, hors serveur llama ; ouverture en 2 s au plus. Relevés : exe de 8,7 Mo (0.4.0-essai.3, 2026-12-20, bibliothèque, univers et prompts compris) ; sur un portable de développement (Windows 11 Famille), sans MJ, profil neuf (l'assistant de premier lancement à l'écran), le 2026-12-20 : mémoire au repos de 100,5 Mo après deux minutes (l'exe 4,7 Mo, six processus WebView2 compris), fenêtre créée en 0,1 à 0,2 s et interface montée dans la seconde, sur trois lancements. À relever sur le PC de jeu, sur l'Accueil, avec un clic qui répond (#117) |
 
 Les lignes « à renseigner » se complètent avant la première ligne de code.
