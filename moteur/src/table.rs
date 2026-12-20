@@ -21,7 +21,7 @@ use serde_json::{Map, Value, json};
 
 use crate::combat_auto::ModeCombat;
 use crate::compte_rendu::{Contexte, decrire};
-use crate::llm::{DELAI_REPONSE, Discuter, ErreurLLM, Options, PLAFOND_JETONS};
+use crate::llm::{DELAI_REPONSE, Discuter, ErreurLLM, MESSAGE_FIN_REFLEXION, Options, PLAFOND_JETONS};
 use crate::memoire::BLOC_MAX;
 use crate::optimiseur::CONTEXTE_CIBLE;
 use crate::outils::Session;
@@ -71,6 +71,9 @@ pub struct Tour {
     pub jetons: i64,
     /// En secondes, au dixième.
     pub duree: f64,
+    /// La réflexion du MJ a été coupée par son budget avant une narration : celle-ci a été redemandée sans
+    /// réflexion (#108).
+    pub reflexion_coupee: bool,
 }
 
 // --- Le prompt système -------------------------------------------------------------------------------------------
@@ -326,7 +329,7 @@ impl<'a> Table<'a> {
         let debut = Instant::now();
         let mut fini = false;
         for _ in 0..TOURS_MAX {
-            let message = self.demander(&mut tour, true, None)?;
+            let message = self.demander_au_propre(&mut tour, true, None)?;
             let appels: Vec<Value> = message
                 .get("tool_calls")
                 .and_then(Value::as_array)
@@ -345,7 +348,7 @@ impl<'a> Table<'a> {
         if !fini {
             // Il tourne en rond : une dernière demande, sans outils, pour qu'il raconte ce qui s'est passé
             tour.interrompu = true;
-            let message = self.demander(&mut tour, false, None)?;
+            let message = self.demander_au_propre(&mut tour, false, None)?;
             tour.narration = contenu(&message);
         }
         tour.duree = (debut.elapsed().as_secs_f64() * 10.0).round() / 10.0;
@@ -359,7 +362,7 @@ impl<'a> Table<'a> {
         self.elaguer();
         self.messages.push(json!({"role": "user", "content": message}));
         let position = self.messages.len() - 1;
-        let narration = match self.demander(&mut Tour::default(), false, Some(BUDGET_RECIT)) {
+        let narration = match self.demander_au_propre(&mut Tour::default(), false, Some(BUDGET_RECIT)) {
             Ok(reponse) => contenu(&reponse).trim().to_string(),
             Err(_) => String::new(),
         };
@@ -495,6 +498,28 @@ impl<'a> Table<'a> {
         Ok(message)
     }
 
+    /// [`Self::demander`] ; mais si la réflexion du modèle a été coupée par son budget juste avant une narration,
+    /// cette narration est oubliée et redemandée une fois, réflexion coupée : le modèle interrompu continue souvent sa
+    /// réflexion dans le texte du joueur (#108). Ses appels d'outils, eux, sont gardés.
+    fn demander_au_propre(
+        &mut self,
+        tour: &mut Tour,
+        avec_outils: bool,
+        budget: Option<u32>,
+    ) -> Result<Value, ErreurLLM> {
+        let message = self.demander(tour, avec_outils, budget)?;
+        let appels = message
+            .get("tool_calls")
+            .and_then(Value::as_array)
+            .is_some_and(|a| !a.is_empty());
+        if appels || budget.or(self.budget) == Some(0) || !reflexion_coupee(&message) {
+            return Ok(message);
+        }
+        self.messages.pop(); // la narration suspecte ne reste pas dans la conversation
+        tour.reflexion_coupee = true;
+        self.demander(tour, avec_outils, Some(0))
+    }
+
     fn executer(&mut self, appel: &Value) -> AppelOutil {
         let fonction = appel.get("function");
         let nom = fonction
@@ -568,6 +593,15 @@ impl<'a> Table<'a> {
             self.fil_coupe = true;
         }
     }
+}
+
+/// Vrai si la réflexion du message a été coupée par son budget : le serveur glisse alors [`MESSAGE_FIN_REFLEXION`]
+/// avant de la fermer, et ce message reste dans `reasoning_content`.
+fn reflexion_coupee(message: &Value) -> bool {
+    message
+        .get("reasoning_content")
+        .and_then(Value::as_str)
+        .is_some_and(|r| r.contains(MESSAGE_FIN_REFLEXION))
 }
 
 /// Le texte d'un message du LLM (`message.get("content") or ""`).
@@ -692,6 +726,47 @@ pub(crate) mod tests {
             t.messages.last().unwrap(),
             &json!({"role": "assistant", "content": "Bonsoir."})
         );
+    }
+
+    #[test]
+    fn une_narration_apres_une_reflexion_coupee_est_redemandee_sans_reflexion() {
+        let serveur = ServeurScripte::new(vec![
+            Replique::ApresCoupure("Je cherche l'atelier dans ma mémoire : il n'y est pas.".into()),
+            texte("La ruelle est vide."),
+        ]);
+        let mut t = table_simple(&serveur);
+        let tour = t.tour("J'entre dans l'atelier.").unwrap();
+        // Le joueur ne lit que la seconde réponse, demandée réflexion coupée
+        assert_eq!(tour.narration, "La ruelle est vide.");
+        assert!(tour.reflexion_coupee);
+        assert_eq!(*serveur.budgets.borrow(), vec![Some(128), Some(0)]);
+        // La narration suspecte n'est pas restée dans la conversation
+        let messages = &recu(&serveur, 1).0;
+        assert_eq!(messages.last().unwrap()["content"], "J'entre dans l'atelier.");
+        assert_eq!(
+            t.messages.last().unwrap(),
+            &json!({"role": "assistant", "content": "La ruelle est vide."})
+        );
+    }
+
+    #[test]
+    fn une_reflexion_qui_conclut_seule_ne_coute_rien_de_plus() {
+        let serveur = ServeurScripte::new(vec![texte("Bonsoir.")]);
+        let mut t = table_simple(&serveur);
+        let tour = t.tour("Salut.").unwrap();
+        assert!(!tour.reflexion_coupee && serveur.recus.borrow().len() == 1);
+    }
+
+    #[test]
+    fn le_recit_du_combat_apres_une_reflexion_coupee_est_redemande() {
+        let serveur = ServeurScripte::new(vec![
+            Replique::ApresCoupure("Je dois raconter trois faits.".into()),
+            texte("Le ganger recule sous ta rafale."),
+        ]);
+        let mut t = table_simple(&serveur);
+        let recit = t.raconter_le_combat("[Combat : récit] faits", "[résumé]");
+        assert_eq!(recit, "Le ganger recule sous ta rafale.");
+        assert_eq!(*serveur.budgets.borrow(), vec![Some(BUDGET_RECIT), Some(0)]);
     }
 
     #[test]
