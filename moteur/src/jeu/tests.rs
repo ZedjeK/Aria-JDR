@@ -17,8 +17,9 @@ use sha2::{Digest, Sha256};
 
 use super::*;
 use crate::campagne::essai::DossierTemporaire;
-use crate::combat::Pion;
+use crate::combat::{Fiche, Pion};
 use crate::combat_joueur::tests::Script;
+use crate::console::ConsoleScriptee;
 use crate::grille::voisins;
 use crate::llm::{ErreurLLM, Options, Replique, ServeurScripte};
 use crate::outils::JOUEUR;
@@ -1600,4 +1601,130 @@ fn une_nouvelle_campagne_est_celle_de_la_0_3() {
 #[test]
 fn une_campagne_avec_un_personnage_pret_est_celle_de_la_0_3() {
     rejouer_releve(include_str!("../../tests/donnees/jeu/kobe.json"));
+}
+
+// --- La reprise d'un combat à pied interrompu (REGLES.md 7.8, #111) -------------------------------------------------
+
+/// Un jeu sur cette session, dans cette campagne, avec une console qui choisit par indice et s'arrête quand elle n'a
+/// plus de choix.
+fn jeu_dans<'a>(
+    s: Session,
+    serveur: &'a ServeurScripte,
+    console: &Rc<RefCell<ConsoleScriptee>>,
+    campagne: &Path,
+) -> Jeu<'a> {
+    let console: Rc<RefCell<dyn Console>> = console.clone();
+    Jeu {
+        console,
+        table: Table::nouvelle(serveur, s, Some(512), &prompt_du_mj, OptionsTable::default()),
+        campagne: Campagne::new(campagne),
+        format: Format::default(),
+        reprise: false,
+        hasard: Hasard::avec_graine(1),
+        reglages_combat: ReglagesDeCombat::default(),
+        donnees: campagne.to_path_buf(),
+        pauses: false,
+    }
+}
+
+#[test]
+fn un_combat_a_pied_interrompu_reprend_au_meme_round() {
+    let dossier = DossierTemporaire::new();
+    let campagne = dossier.chemin().join("campagne");
+    let serveur = ServeurScripte::new(Vec::new());
+    // Au round 3, le ganger blessé : le joueur arrête la partie à son menu
+    let mut s = combat_a_pied(&[]);
+    {
+        let combat = s.combat.as_mut().unwrap();
+        combat.round = 3;
+        let i = combat
+            .combattants
+            .iter()
+            .position(|c| c.nom() == "Ganger")
+            .unwrap();
+        if let Fiche::Pnj(f) = &mut combat.combattants[i].fiche {
+            f.pv = 4;
+        }
+    }
+    let console = Rc::new(RefCell::new(ConsoleScriptee::default()));
+    let mut jeu = jeu_dans(s, &serveur, &console, &campagne);
+    assert!(matches!(jeu.combattre_a_pied(), Err(ErreurJeu::Interrompu(_))));
+    jeu.sauvegarder().unwrap(); // ce que fait `jouer` quand le joueur arrête
+    let sauvee: Value =
+        serde_json::from_str(&std::fs::read_to_string(campagne.join("sauvegarde.json")).unwrap()).unwrap();
+    assert_eq!(sauvee["combat"]["round"], 3);
+    let ids: Vec<&str> = sauvee["combat"]["combattants"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["identifiant"].as_str().unwrap())
+        .collect();
+    assert_eq!(ids, ["joueur", "ganger"]);
+    drop(jeu);
+
+    // La reprise : le combat est rouvert tel quel, au tour du joueur, mené par le code
+    let serveur = ServeurScripte::new(Vec::new());
+    let console = Rc::new(RefCell::new(ConsoleScriptee::default()));
+    let dyn_console: Rc<RefCell<dyn Console>> = console.clone();
+    let mut repris = Jeu::nouveau(
+        &serveur,
+        &prompt_du_mj,
+        dyn_console,
+        options(&dossier.chemin().join("donnees"), &campagne),
+    )
+    .unwrap();
+    {
+        let s = repris.session();
+        let combat = s.combat.as_ref().unwrap();
+        assert!(s.a_pied() && combat.round == 3);
+        let joueur = s.indice(JOUEUR).unwrap();
+        assert_eq!(combat.au_tour_de(), Some(joueur));
+        let ganger = s.indice("ganger").unwrap();
+        assert_eq!(combat.combattants[ganger].fiche.pnj().unwrap().pv, 4);
+    }
+    // Il reprend avant tout tour du MJ ; le joueur arrête de nouveau : la sauvegarde garde toujours le combat
+    assert!(matches!(repris.jouer(), Err(ErreurJeu::Interrompu(_))));
+    assert!(
+        console
+            .borrow()
+            .texte()
+            .contains("Le combat reprend là où tu l'avais laissé (round 3).")
+    );
+    assert!(serveur.recus.borrow().is_empty());
+    let sauvee: Value =
+        serde_json::from_str(&std::fs::read_to_string(campagne.join("sauvegarde.json")).unwrap()).unwrap();
+    assert_eq!(sauvee["combat"]["round"], 3);
+}
+
+#[test]
+fn la_sauvegarde_garde_le_combat_et_la_fiche_du_debut_du_tour() {
+    let dossier = DossierTemporaire::new();
+    let campagne = dossier.chemin().join("campagne");
+    let serveur = ServeurScripte::new(Vec::new());
+    let console = Rc::new(RefCell::new(ConsoleScriptee::default()));
+    let mut jeu = jeu_dans(combat_a_pied(&[]), &serveur, &console, &campagne);
+    let pv = jeu.session().personnage.borrow().pv;
+    assert!(jeu.combattre_a_pied().is_err());
+    // une blessure arrivée après la photo (pendant la défense, par exemple) n'est pas gardée : le tour se rejoue
+    jeu.session().personnage.borrow_mut().pv = pv - 3;
+    jeu.sauvegarder().unwrap();
+    let relue = sauvegarde::charger(&campagne.join("sauvegarde.json")).unwrap();
+    assert_eq!(relue.personnage.pv, pv);
+    assert!(relue.combat.is_some());
+}
+
+#[test]
+fn sans_combat_la_sauvegarde_n_a_pas_de_cle_combat() {
+    let dossier = DossierTemporaire::new();
+    let campagne = dossier.chemin().join("campagne");
+    let serveur = victoire();
+    let console = Rc::new(RefCell::new(ConsoleScriptee::default()));
+    console.borrow_mut().choix.extend([0, 0]); // Attaquer, le ganger
+    let mut jeu = jeu_dans(combat_a_pied(&[1]), &serveur, &console, &campagne);
+    jeu.combattre_a_pied().unwrap();
+    assert!(jeu.session().combat.is_none() && jeu.session().photo_du_combat.is_none());
+    jeu.sauvegarder().unwrap();
+    let sauvee: Value =
+        serde_json::from_str(&std::fs::read_to_string(campagne.join("sauvegarde.json")).unwrap()).unwrap();
+    assert!(sauvee.get("combat").is_none());
 }

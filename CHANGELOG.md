@@ -7,6 +7,7 @@ sont dans `docs/releases/`.
 
 ### Modifié
 
+- Interrompre la partie pendant un combat à pied ne le fait plus disparaître : à la reprise, il recommence au début de ton dernier tour, avec ta fiche telle qu'elle était à ce moment-là (REGLES.md 7.8). Le combat classique, mené par le MJ, reste perdu à l'interruption, comme avant.
 - Le socle des applis Aria passe de la 2.3.0 à la 2.15.0, avec son contrat, ses scripts et ses workflows.
 - Nouveau logo : la cartouche de la famille Aria, avec un d20 en symbole.
 - Le fond animé fait rouler des d20, comme le dit la fiche.

@@ -57,6 +57,7 @@ pub mod poursuite;
 pub mod progression;
 pub mod reglages;
 pub mod rencontres;
+pub mod reprise;
 pub mod resolution;
 pub mod ressources;
 pub mod sante_mentale;
