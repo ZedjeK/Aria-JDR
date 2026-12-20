@@ -1373,7 +1373,7 @@ impl Reserve for Inventaire<'_> {
 }
 
 /// Les munitions d'un PNJ : quelques chargeurs garnis et une boîte, sans inventaire à tenir.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReservePnj {
     pub chargeurs_restants: Vec<i64>,
     pub cartouches: i64,

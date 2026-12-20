@@ -181,7 +181,7 @@ impl Defense {
 }
 
 /// Le couvert de la cible, qui pénalise le tireur (REGLES.md 7.3).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum Couvert {
     #[default]
     Aucun,
@@ -207,7 +207,7 @@ impl Couvert {
 }
 
 /// Le décor du combat, fixé par le MJ à l'ouverture (REGLES.md 7.2).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum Decor {
     Degage,
     #[default]
@@ -241,7 +241,7 @@ impl Decor {
 }
 
 /// Où en est le moral d'un ennemi (REGLES.md 7.8).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum Moral {
     #[default]
     Normal,
@@ -328,7 +328,7 @@ impl BonusMajeure {
 
 /// Ce qu'un combattant peut encore faire ce round (REGLES.md 7.2) : 1 déplacement + 1 action simple + 1 action
 /// mineure, ou 2 déplacements + 1 action mineure.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct BudgetRound {
     deplacements: i32,
     simples: i32,
@@ -763,7 +763,7 @@ impl Fiche {
 /// `nature` : « protection » (armure en plus), « renfort » ou « entrave » (bonus ou malus à tous ses jets),
 /// « attaque » pour une brûlure persistante, « iem » pour l'électronique coupée. `rounds` : `None` jusqu'à la fin du
 /// combat ; hors combat, un effet d'un round vaut pour le prochain jet.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EffetEnCours {
     pub sort: String,
     pub nature: String,
