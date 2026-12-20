@@ -111,6 +111,9 @@ impl Console for Pretee<'_> {
     fn poser_le_combat(&mut self, vue: Option<Value>) {
         self.0.poser_le_combat(vue);
     }
+    fn noter(&mut self, genre: &str, bilan: &str) {
+        self.0.noter(genre, bilan);
+    }
 }
 
 fn jouer<F>(console: &mut dyn Console, travail: F) -> Fin
