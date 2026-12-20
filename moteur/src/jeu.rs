@@ -32,6 +32,7 @@ use crate::banc_generateur;
 use crate::bibliotheque::{self, BibliothequeInvalide};
 use crate::campagne::{self, Campagne, Horodatage, strip_python};
 use crate::choix::OptionChoix;
+use crate::combat_auto::ModeCombat;
 use crate::combat_joueur::ArretDuCombat;
 use crate::combat_partie::{CombatDePartie, JouerTour, ReglagesDeCombat};
 use crate::compte_rendu::{decrire, decrire_monde};
@@ -365,8 +366,18 @@ fn partie_de(session: &mut Session) -> Result<Partie, ErreurJeu> {
         .monde
         .as_ref()
         .and_then(|m| m.vers_json().as_object().cloned());
+    // Pendant un combat à pied, la partie garde le combat et la fiche du personnage pris au début de son dernier
+    // tour : la reprise ne trouve jamais une action à moitié jouée (REGLES.md 7.8)
+    let photo = session
+        .photo_du_combat
+        .as_ref()
+        .filter(|_| session.combat.is_some() && session.mode_combat == Some(ModeCombat::APied));
+    let (personnage, combat) = match photo {
+        Some(p) => (p.personnage.clone(), Some(p.combat.clone())),
+        None => (session.personnage.borrow().clone(), None),
+    };
     Ok(Partie {
-        personnage: session.personnage.borrow().clone(),
+        personnage,
         univers: session.univers.clone(),
         moment: session.moment,
         armes: arme.iter().cloned().collect(),
@@ -374,6 +385,7 @@ fn partie_de(session: &mut Session) -> Result<Partie, ErreurJeu> {
         armure,
         vehicule,
         monde,
+        combat,
     })
 }
 
@@ -756,7 +768,8 @@ impl<'a> Jeu<'a> {
             let vehicule = partie
                 .vehicule
                 .map(|v| VehiculeDeDepart::Sauvegarde(Value::Object(v)));
-            Session::nouvelle(
+            let combat = partie.combat;
+            let mut session = Session::nouvelle(
                 partie.univers,
                 partie.personnage,
                 options.des.unwrap_or_else(Des::nouveaux),
@@ -769,7 +782,14 @@ impl<'a> Jeu<'a> {
                     monde,
                     familles: false,
                 },
-            )?
+            )?;
+            // Le combat à pied interrompu se rouvre tel qu'au début du dernier tour du joueur
+            if let Some(garde) = combat
+                && let Err(e) = session.reprendre_le_combat(&garde)
+            {
+                prep.dire(&format!("\n{e} : la partie reprend sans lui."))?;
+            }
+            session
         } else {
             let univers = if campagne.univers().is_file() {
                 crate::univers::charger_univers(&campagne.univers(), false)?
@@ -989,7 +1009,28 @@ impl<'a> Jeu<'a> {
         let sait_choisir = self.console.borrow().sait_choisir();
         self.session_mut().combat_par_le_code = sait_choisir;
         let reprise = self.reprise;
-        self.raconter(&mut |t| t.ouvrir(reprise), ATTENTE, true)?;
+        if reprise && self.session().combat.is_some() {
+            // Un combat à pied interrompu : il reprend d'abord, là où il s'était arrêté
+            if self.session().a_pied() {
+                let round = self.session().combat.as_ref().map_or(1, |c| c.round);
+                self.dire(&format!(
+                    "\nLe combat reprend là où tu l'avais laissé (round {round})."
+                ))?;
+                self.combattre_a_pied()?;
+                self.sauvegarder()?;
+                if self.fin_apres_une_action(&nom, mort)? {
+                    return Ok(());
+                }
+            } else {
+                // sans menu à poser, le code ne peut pas mener ce combat : il se ferme
+                self.session_mut().fermer_combat();
+                self.session_mut().mode_combat = None;
+                self.dire("\nLe combat interrompu ne peut pas reprendre ici : la partie reprend sans lui.")?;
+                self.raconter(&mut |t| t.ouvrir(reprise), ATTENTE, true)?;
+            }
+        } else {
+            self.raconter(&mut |t| t.ouvrir(reprise), ATTENTE, true)?;
+        }
         loop {
             self.publier();
             let phrase = strip_python(&self.demander("\n> ")?).to_string();
@@ -1025,16 +1066,21 @@ impl<'a> Jeu<'a> {
             self.raconter(&mut |t| t.tour(&phrase), ATTENTE, true)?;
             self.combattre_a_pied()?;
             self.sauvegarder()?; // à chaque action : une coupure ne fait jamais perdre la partie
-            if self.mort() {
-                self.epilogue_de_mort()?;
-                self.dire(&format!("\n{nom} est {mort}. Fin de la partie."))?;
-                return Ok(());
-            }
-            if self.apres_la_fin()? {
+            if self.fin_apres_une_action(&nom, mort)? {
                 return Ok(());
             }
         }
         self.fin_de_session()
+    }
+
+    /// Après une action : la mort du personnage, ou la fin de la campagne, arrêtent la partie (vrai).
+    fn fin_apres_une_action(&mut self, nom: &str, mort: &str) -> Result<bool, ErreurJeu> {
+        if self.mort() {
+            self.epilogue_de_mort()?;
+            self.dire(&format!("\n{nom} est {mort}. Fin de la partie."))?;
+            return Ok(true);
+        }
+        self.apres_la_fin()
     }
 
     /// Donne la carte à jour à la console, qui l'affiche.

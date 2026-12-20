@@ -14,6 +14,7 @@ use thiserror::Error;
 
 use crate::campagne::{ecrire_atomique, lire_texte};
 use crate::personnage::{Dict, Personnage};
+use crate::reprise::CombatGarde;
 use crate::temps::{Moment, Periode};
 use crate::univers::Univers;
 
@@ -40,6 +41,9 @@ pub struct Partie {
     /// La carte, les factions, la réputation (voir `monde`), gardées en JSON et relues en `Monde` par ceux qui s'en
     /// servent ; `None` : une campagne d'avant le monde.
     pub monde: Option<Dict>,
+    /// Le combat à pied en cours quand la partie s'est arrêtée, tel qu'au début du dernier tour du joueur
+    /// (REGLES.md 7.8) ; la fiche du personnage est alors celle du même moment. Absent sinon, comme dans la 0.3.
+    pub combat: Option<CombatGarde>,
 }
 
 impl Partie {
@@ -54,6 +58,7 @@ impl Partie {
             armure: None,
             vehicule: None,
             monde: None,
+            combat: None,
         }
     }
 
@@ -79,6 +84,12 @@ impl Partie {
         }
         if let Some(monde) = &self.monde {
             d.insert("monde".into(), Value::Object(monde.clone()));
+        }
+        if let Some(combat) = &self.combat {
+            d.insert(
+                "combat".into(),
+                serde_json::to_value(combat).unwrap_or(Value::Null),
+            );
         }
         Value::Object(d)
     }
@@ -140,6 +151,8 @@ fn lire(d: &Value) -> Result<Partie, String> {
         armure: facultatif(d, "armure")?,
         vehicule: facultatif(d, "vehicule")?,
         monde: facultatif(d, "monde")?,
+        // Un combat illisible ne fait pas perdre la partie : elle reprend sans lui
+        combat: d.get("combat").and_then(|c| CombatGarde::deserialize(c).ok()),
     })
 }
 
