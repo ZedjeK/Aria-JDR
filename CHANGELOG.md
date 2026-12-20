@@ -5,16 +5,21 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+### Ajouté
+
+- Le Journal note quand la réflexion du MJ a été coupée par son budget et sa narration redemandée : une fuite de son raisonnement dans le texte se comprend ainsi après la partie.
+
 ### Modifié
 
 - Interrompre la partie pendant un combat à pied ne le fait plus disparaître : à la reprise, il recommence au début de ton dernier tour, avec ta fiche telle qu'elle était à ce moment-là (REGLES.md 7.8). Le combat classique, mené par le MJ, reste perdu à l'interruption, comme avant.
-- Le socle des applis Aria passe de la 2.3.0 à la 2.15.0, avec son contrat, ses scripts et ses workflows.
+- Le socle des applis Aria passe de la 2.3.0 à la 2.16.4, avec son contrat, ses scripts et ses workflows. Depuis la 2.16 : lancer l'exe d'un zip pendant que le jeu est ouvert demande de le quitter d'abord, « Annuler » à la proposition d'installation ne laisse plus de dossier derrière lui, et un téléchargement de mise à jour bloqué est coupé au bout de 20 secondes.
 - Nouveau logo : la cartouche de la famille Aria, avec un d20 en symbole.
 - Le fond animé fait rouler des d20, comme le dit la fiche.
 
 ### Corrigé
 
 - Une mise à jour ne s'installe plus pendant une partie ou un banc.
+- Une question « Entrée pour… » de la page Partie se valide avec un champ vide : il fallait taper un mot pour valider son personnage ou garder une proposition.
 - Le MJ qualifié n'est plus dit « non qualifié » quand le dossier commun des applis Aria contient d'autres modèles que ceux du jeu.
 - Quand le MJ ne propose pas de début de campagne valide, il ouvre la campagne avec ton plan, ton quartier, ses lieux et qui les tient, et la consigne de ne nommer aucun autre lieu. Avant, il ne recevait rien et inventait des lieux et des PNJ absents de la campagne. Le jeu te dit aussi pourquoi sa proposition a été refusée, ou que le MJ n'a pas répondu.
 - Quand la réflexion du MJ est coupée par son budget, sa réponse est redemandée sans réflexion : son raisonnement ne déborde plus dans le texte de la partie.
