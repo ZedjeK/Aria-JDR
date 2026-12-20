@@ -240,8 +240,9 @@ jouer au modèle 88 situations, dont 23 pièges.
   fautifs, et que l'univers a de 15 à 30 parcours. Il garde le plus petit budget qui réussit au moins 9 essais sur
   10 (`budget_generateur` dans le profil).
 
-Un profil qualifié par la 0.3 reste valable : la 0.4 envoie au MJ le même prompt et les mêmes outils. Seul le
-message qui lui demande le récit d'un round de combat a changé ; requalifier le MJ mesure sa tenue sur ce message.
+Après la 0.3.0, requalifie le MJ : ce qu'il reçoit a changé depuis (les consignes de la météo et de la fouille du
+quartier, les outils qui vont avec, le message du récit d'un round de combat), et le banc est passé de 86 à 88
+situations. Un profil qualifié reste en place tant que tu ne le remplaces pas.
 
 ## Où sont tes données
 
