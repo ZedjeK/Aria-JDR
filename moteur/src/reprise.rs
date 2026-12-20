@@ -26,6 +26,9 @@ use crate::reglages::Curseur;
 
 /// La version de ce format, dans la sauvegarde.
 pub const FORMAT: u32 = 1;
+/// La plus grande largeur ou hauteur de carte relue : les gabarits font de 16 à 36 cases de large (REGLES.md 7.11).
+/// Au-delà, le fichier a été abîmé ou modifié, et une carte immense ferait boucler l'affichage.
+const CARTE_MAX: i32 = 100;
 
 /// Un combat gardé dans la sauvegarde : illisible ou incohérent.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
@@ -273,10 +276,13 @@ pub fn verifier(g: &CombatGarde) -> Result<(), CombatIllisible> {
     if g.actif.is_some_and(|a| a >= n) {
         return Err(illisible("le tour en cours est hors de l'ordre"));
     }
-    if let Some(k) = &g.carte
-        && k.positions.iter().any(|(i, _, _)| *i >= n)
-    {
-        return Err(illisible("une position désigne un combattant absent"));
+    if let Some(k) = &g.carte {
+        if !(1..=CARTE_MAX).contains(&k.largeur) || !(1..=CARTE_MAX).contains(&k.hauteur) {
+            return Err(illisible(format!("carte de {} × {} cases", k.largeur, k.hauteur)));
+        }
+        if k.positions.iter().any(|(i, _, _)| *i >= n) {
+            return Err(illisible("une position désigne un combattant absent"));
+        }
     }
     Ok(())
 }
@@ -445,6 +451,8 @@ mod tests {
             refuse(&|g| g.carte.as_mut().unwrap().positions.push((7, "X".into(), (0, 0))))
                 .contains("position")
         );
+        assert!(refuse(&|g| g.carte.as_mut().unwrap().largeur = 1_000_000_000).contains("carte"));
+        assert!(refuse(&|g| g.carte.as_mut().unwrap().hauteur = 0).contains("carte"));
         // un joueur sans fiche de PNJ, un seul : le combat gardé tel quel passe
         assert!(verifier(&garde).is_ok());
     }
