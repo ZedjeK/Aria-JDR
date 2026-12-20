@@ -670,13 +670,64 @@ fn sans_amorce_valide_le_mj_ouvre_seul() {
     let serveur = ServeurScripte::new(script);
     let joueur = Joueur::new(&["tout", "", ""]);
     let partie = nouvelle_partie(&dossier, &serveur, &joueur);
-    assert!(partie.table.scene.is_empty() && partie.session().memoire.pnj.is_empty());
+    assert!(partie.session().memoire.pnj.is_empty());
+    // Le joueur sait pourquoi : la raison du refus est dite
+    assert!(joueur.borrow().dits.iter().any(|l| {
+        l.contains("ouvrira la campagne lui-même")
+            && l.contains("tu n'as pas appelé l'outil amorcer_campagne")
+    }));
+    // Le MJ ouvre sur le plan, avec les lieux du quartier et qui les tient, et la consigne de n'en pas inventer (#109)
+    let scene = &partie.table.scene;
     assert!(
-        joueur
-            .borrow()
-            .dits
-            .iter()
-            .any(|l| l.contains("ouvrira la campagne lui-même"))
+        scene.starts_with("Le plan de départ de la campagne : "),
+        "{scene}"
+    );
+    let monde = partie
+        .session()
+        .monde
+        .as_ref()
+        .expect("une campagne neuve a son monde");
+    assert!(
+        scene.contains(&format!("dans le quartier {}", monde.ici)),
+        "{scene}"
+    );
+    let vus = lieux::decrire(monde);
+    assert!(!vus.is_empty());
+    for v in &vus {
+        assert!(
+            scene.contains(&format!("- {} : {}, {}", v.lieu, v.tenancier, v.role)),
+            "{scene}"
+        );
+    }
+    assert!(scene.contains("ne nomme aucun autre lieu") && scene.contains("`noter_pnj`"));
+    // Et la scène part bien au MJ, dans son prompt
+    assert!(systeme_de(&partie).contains(scene.as_str()));
+}
+
+#[test]
+fn la_scene_de_secours_s_adapte_au_monde() {
+    let dossier = DossierTemporaire::new();
+    let mut script = generation();
+    script.extend([personnalite(), texte("Hmm."), texte("Hmm.")]);
+    let serveur = ServeurScripte::new(script);
+    let joueur = Joueur::new(&["tout", "", ""]);
+    let mut partie = nouvelle_partie(&dossier, &serveur, &joueur);
+    // Un quartier dont le joueur ne connaît aucun lieu : la rue, sans lieu nommé
+    let s = &mut partie.table.session;
+    if let Some(m) = s.monde.as_mut() {
+        m.ici = "Nulle part".into();
+    }
+    let scene = scene_de_secours("Un témoin noyé.", s);
+    assert!(scene.starts_with("Le plan de départ de la campagne : Un témoin noyé."));
+    assert!(
+        scene.contains("dans le quartier Nulle part") && scene.contains("n'y nomme aucun lieu"),
+        "{scene}"
+    );
+    // Sans monde : le plan seul
+    s.monde = None;
+    assert_eq!(
+        scene_de_secours("Un témoin noyé.", s),
+        "Le plan de départ de la campagne : Un témoin noyé."
     );
 }
 

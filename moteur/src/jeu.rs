@@ -624,11 +624,26 @@ impl<'a> Preparation<'a> {
                     self.format.type_.fiche().consigne(),
                     &antagoniste,
                 )
-                .unwrap_or(None)
             };
-            let Some(proposee) = proposee else {
-                self.dire("Le MJ n'a rien proposé de valide : il ouvrira la campagne lui-même.")?;
-                return Ok(String::new());
+            let proposee = match proposee {
+                Ok(amorce::Proposition::Valide(amorce)) => amorce,
+                Ok(amorce::Proposition::Refusee(raisons)) => {
+                    let pourquoi = if raisons.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" ({})", raisons.join(" ; "))
+                    };
+                    self.dire(&format!(
+                        "Le MJ n'a rien proposé de valide{pourquoi} : il ouvrira la campagne lui-même, sur ton plan."
+                    ))?;
+                    return Ok(scene_de_secours(&plan, s));
+                }
+                Err(erreur) => {
+                    self.dire(&format!(
+                        "Le MJ n'a pas répondu ({erreur}) : il ouvrira la campagne lui-même, sur ton plan."
+                    ))?;
+                    return Ok(scene_de_secours(&plan, s));
+                }
             };
             self.dire(&format!("\n{}", proposee.lignes().join("\n")))?;
             let reponse = strip_python(&demander(
@@ -650,6 +665,31 @@ impl<'a> Preparation<'a> {
             }
         }
     }
+}
+
+/// La scène d'ouverture quand l'amorce a échoué : le plan, et ce qui existe vraiment autour du personnage (le
+/// quartier, ses lieux et qui les tient), pour que le MJ n'ouvre pas la campagne sur des lieux et des PNJ que la
+/// mémoire ne connaît pas (#109).
+fn scene_de_secours(plan: &str, s: &Session) -> String {
+    let mut scene = format!("Le plan de départ de la campagne : {plan}");
+    let Some(m) = s.monde.as_ref().filter(|m| !m.ici.is_empty()) else {
+        return scene;
+    };
+    scene += &format!("\n\nLe personnage est dans le quartier {}.", m.ici);
+    let vus: Vec<String> = lieux::decrire(m)
+        .into_iter()
+        .map(|v| format!("- {} : {}, {}", v.lieu, v.tenancier, v.role))
+        .collect();
+    if vus.is_empty() {
+        scene += " Ouvre la campagne dans la rue : n'y nomme aucun lieu.";
+    } else {
+        scene += &format!(
+            " Les lieux de ce quartier, et qui les tient :\n{}\nOuvre la campagne dans l'un d'eux ou dans la rue : \
+             ne nomme aucun autre lieu.",
+            vus.join("\n")
+        );
+    }
+    scene + " Un PNJ que tu introduis et qui compte se crée par `noter_pnj`, à la rencontre."
 }
 
 /// Le monde d'une campagne neuve, tiré avec les dés de la session : la carte et les factions, la trame, les noms,

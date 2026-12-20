@@ -618,9 +618,21 @@ pub fn demande(
     ]
 }
 
-/// L'amorce, par le LLM, vérifiée par le code. `None` s'il n'y arrive pas : le MJ ouvrira seul la campagne.
+/// Ce que rend une demande d'amorce : l'amorce vérifiée, ou les raisons du dernier refus du code.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Proposition {
+    Valide(Amorce),
+    /// Le LLM n'a rien proposé de valide après tous ses essais : les erreurs de son dernier essai.
+    Refusee(Vec<String>),
+}
+
+/// L'amorce, par le LLM, vérifiée par le code. Refusée s'il n'y arrive pas : le MJ ouvrira seul la campagne.
 /// `ouverture` : la consigne du type de campagne (au cœur du problème, ou sur le quotidien). `antagoniste` : avec
 /// une trame, la phrase qui le présente ; le secret s'écrit alors en trois couches.
+///
+/// # Errors
+///
+/// [`ErreurLLM`] si le serveur ne répond pas.
 pub fn proposer_amorce(
     serveur: &dyn Discuter,
     univers: &Univers,
@@ -629,7 +641,7 @@ pub fn proposer_amorce(
     budget: Option<u32>,
     ouverture: &str,
     antagoniste: &str,
-) -> Result<Option<Amorce>, ErreurLLM> {
+) -> Result<Proposition, ErreurLLM> {
     let couches = !antagoniste.is_empty();
     let outil = outil_amorce(couches);
     let mut erreurs: Vec<String> = Vec::new();
@@ -648,12 +660,12 @@ pub fn proposer_amorce(
             Some(Some(donnees)) => donnees,
         };
         let (amorce, refus) = verifier(&donnees, plan, couches);
-        if amorce.is_some() {
-            return Ok(amorce);
+        if let Some(amorce) = amorce {
+            return Ok(Proposition::Valide(amorce));
         }
         erreurs = refus;
     }
-    Ok(None)
+    Ok(Proposition::Refusee(erreurs))
 }
 
 #[cfg(test)]
@@ -812,9 +824,11 @@ mod tests {
         let neo_tokyo = cyberpunk();
         let yuki = yuki(&neo_tokyo);
         let serveur = ServeurScripte::new(vec![appel(json!({"fils": []})), appel(json!({}))]); // il manquait un fil
-        let proposee = proposer_amorce(&serveur, &neo_tokyo, &yuki, PLAN, None, "", "")
-            .unwrap()
-            .unwrap();
+        let Proposition::Valide(proposee) =
+            proposer_amorce(&serveur, &neo_tokyo, &yuki, PLAN, None, "", "").unwrap()
+        else {
+            panic!("l'amorce devait être gardée");
+        };
         assert_eq!(proposee.fils[0].identifiant, "dette_mere");
         let demande = demande_recue(&serveur, 0);
         assert!(demande.contains(PLAN) && demande.contains("une femme"));
@@ -824,9 +838,10 @@ mod tests {
             Replique::Texte("Hmm.".into()),
             Replique::Texte("Hmm.".into()),
         ]);
+        // Refusée : les raisons du dernier essai restent, pour les dire au joueur
         assert_eq!(
             proposer_amorce(&muet, &neo_tokyo, &yuki, PLAN, None, "", "").unwrap(),
-            None
+            Proposition::Refusee(vec!["tu n'as pas appelé l'outil amorcer_campagne".to_string()])
         );
     }
 
