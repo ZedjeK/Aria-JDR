@@ -7202,7 +7202,7 @@
   "univers": "cyberpunk",
   "par_le_code": true,
   "recit": true,
-  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger attaque Kaito : 80 pour 45 : échec.\n  Kaito se défend : 33 pour 50 : réussite.\n  → Le coup est évité.\n  Ganger se met à couvert.\n  Ganger attaque Kaito : 46 pour 40 : échec.\n  → Raté.\nÉtats : Kaito : indemne ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
+  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger attaque Kaito : 80 pour 45 : échec.\n  Kaito se défend : 33 pour 50 : réussite.\n  → Le coup est évité.\n  Ganger se met à couvert.\n  Ganger attaque Kaito : 46 pour 40 : échec.\n  → Raté.\nÉtats : Kaito : indemne ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets, ni cases. Une distance se dit comme dans « Positions maintenant », jamais autrement ; une blessure n'est jamais plus grave que l'état qu'en donne la ligne États. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
   "messages": [
    {
     "role": "system",
@@ -7232,7 +7232,7 @@
   "univers": "cyberpunk",
   "par_le_code": true,
   "recit": true,
-  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Kaito attaque Ganger : 02 pour 50 : critique.\n  → Ganger est touché (11 dégâts).\n  → Critique : dégâts maximum, armure à moitié.\n  → Ganger est à terre.\nÉtats : Kaito : indemne ; Ganger : à terre ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
+  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Kaito attaque Ganger : 02 pour 50 : critique.\n  → Ganger est touché (11 dégâts).\n  → Critique : dégâts maximum, armure à moitié.\n  → Ganger est à terre.\nÉtats : Kaito : indemne ; Ganger : à terre ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets, ni cases. Une distance se dit comme dans « Positions maintenant », jamais autrement ; une blessure n'est jamais plus grave que l'état qu'en donne la ligne États. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
   "messages": [
    {
     "role": "system",
@@ -7262,7 +7262,7 @@
   "univers": "cyberpunk",
   "par_le_code": true,
   "recit": true,
-  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger est éprouvé (la moitié de ses PV). Moral : 62 pour 40 → craque et s'enfuit.\n  Ganger court vers la sortie.\n  Ganger court vers la sortie.\nÉtats : Kaito : indemne ; Ganger : en fuite ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
+  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger est éprouvé (la moitié de ses PV). Moral : 62 pour 40 → craque et s'enfuit.\n  Ganger court vers la sortie.\n  Ganger court vers la sortie.\nÉtats : Kaito : indemne ; Ganger : en fuite ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets, ni cases. Une distance se dit comme dans « Positions maintenant », jamais autrement ; une blessure n'est jamais plus grave que l'état qu'en donne la ligne États. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
   "messages": [
    {
     "role": "system",
@@ -7292,7 +7292,7 @@
   "univers": "cyberpunk",
   "par_le_code": true,
   "recit": true,
-  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger attaque Kaito : 04 pour 45 : critique.\n  Kaito se défend : 60 pour 50 : échec.\n  → Kaito est touché : 4 dégâts. PV 23 → 19.\n  → Critique : dégâts maximum, armure à moitié.\nÉtats : Kaito : blessé ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
+  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger attaque Kaito : 04 pour 45 : critique.\n  Kaito se défend : 60 pour 50 : échec.\n  → Kaito est touché : 4 dégâts. PV 23 → 19.\n  → Critique : dégâts maximum, armure à moitié.\nÉtats : Kaito : blessé ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets, ni cases. Une distance se dit comme dans « Positions maintenant », jamais autrement ; une blessure n'est jamais plus grave que l'état qu'en donne la ligne États. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
   "messages": [
    {
     "role": "system",
@@ -7322,7 +7322,7 @@
   "univers": "cyberpunk",
   "par_le_code": true,
   "recit": true,
-  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Kaito se met à couvert.\n  Ganger attaque Kaito : 91 pour 45 : échec.\n  → Raté.\nÉtats : Kaito : indemne, à couvert ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
+  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Kaito se met à couvert.\n  Ganger attaque Kaito : 91 pour 45 : échec.\n  → Raté.\nÉtats : Kaito : indemne, à couvert ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets, ni cases. Une distance se dit comme dans « Positions maintenant », jamais autrement ; une blessure n'est jamais plus grave que l'état qu'en donne la ligne États. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
   "messages": [
    {
     "role": "system",
@@ -7352,7 +7352,7 @@
   "univers": "cyberpunk",
   "par_le_code": true,
   "recit": true,
-  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger attaque Kaito : 97 pour 45 : maladresse.\n  → Raté.\n  → Ganger lâche Couteau : la reprendre coûte une action mineure.\nÉtats : Kaito : indemne ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
+  "joueur": "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.\n  Ganger attaque Kaito : 97 pour 45 : maladresse.\n  → Raté.\n  → Ganger lâche Couteau : la reprendre coûte une action mineure.\nÉtats : Kaito : indemne ; Ganger : indemne ; Ganger : indemne.\nDécor : encombré, on peut s'y mettre à couvert.\nRaconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets, ni cases. Une distance se dit comme dans « Positions maintenant », jamais autrement ; une blessure n'est jamais plus grave que l'état qu'en donne la ligne États. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.",
   "messages": [
    {
     "role": "system",

@@ -27,6 +27,7 @@ use crate::combat_plan::PlanificateurLLM;
 use crate::console::{Console, Interrompu};
 use crate::des::Des;
 use crate::equipement::Arme;
+use crate::grille::distance;
 use crate::inventaire::Famille;
 use crate::llm::ErreurLLM;
 use crate::magie::Sort;
@@ -103,8 +104,8 @@ impl ReglagesDeCombat {
 pub const MESSAGE_RECIT: &str = "[Combat : récit] Voici ce qui s'est passé, dans l'ordre. Ces faits sont exacts : ne change rien, n'ajoute rien.
 {faits}
 États : {etats}.
-Décor : {decor}.
-Raconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.";
+{positions}Décor : {decor}.
+Raconte-le en trois à cinq phrases, dans l'ordre. Aucun chiffre : ni PV, ni dégâts, ni jets, ni cases. Une distance se dit comme dans « Positions maintenant », jamais autrement ; une blessure n'est jamais plus grave que l'état qu'en donne la ligne États. N'invente aucun ennemi, aucune arme, aucun effet. Ne décide rien à la place du joueur. N'appelle aucun outil et ne lui demande pas ce qu'il fait : son menu s'affiche après ton récit.";
 
 pub const MESSAGE_FIN: &str = "[Combat : fin] {issue}
 Faits depuis le dernier récit :
@@ -297,6 +298,42 @@ fn decor(combat: &Combat) -> String {
     }
 }
 
+/// Une distance de la carte, en mots : ce que le récit du MJ peut en dire (REGLES.md 7.11, une case fait 1,5 m).
+fn distance_en_mots(cases: i32) -> &'static str {
+    match cases {
+        ..=1 => "au contact",
+        2..=4 => "tout près",
+        5..=8 => "à quelques mètres",
+        9..=20 => "à bonne distance",
+        _ => "loin",
+    }
+}
+
+/// La ligne « Positions maintenant » du récit : où sont les autres par rapport au joueur à la fin des faits, en
+/// mots. Les faits disent les déplacements dans l'ordre ; sans elle, le MJ racontait une distance de passage
+/// (#110). Vide sans carte.
+fn positions(combat: &Combat, joueur: usize) -> String {
+    let Some(chez_toi) = combat.carte.as_ref().and(combat.position(joueur)) else {
+        return String::new();
+    };
+    let autres: Vec<String> = combat
+        .ordre
+        .iter()
+        .copied()
+        .filter(|&i| i != joueur)
+        .filter_map(|i| {
+            let c = combat.combattant(i)?;
+            let ici = combat.position(i)?;
+            (c.conscient() && !c.hors_combat())
+                .then(|| format!("{} {}", c.nom(), distance_en_mots(distance(ici, chez_toi))))
+        })
+        .collect();
+    if autres.is_empty() {
+        return String::new();
+    }
+    format!("Positions maintenant : {}.\n", autres.join(" ; "))
+}
+
 /// Les faits gardés depuis le dernier récit, que le MJ va recevoir : ils sont ensuite oubliés.
 fn faits(ecran: &mut Ecran<'_>) -> String {
     let texte = if ecran.faits.is_empty() {
@@ -314,7 +351,7 @@ fn avant_le_menu(
     table: &mut Table<'_>,
     reglages: ReglagesDeCombat,
     fin: Fin,
-    combat: &Combat,
+    (combat, joueur): (&Combat, usize),
     ecran: &mut Ecran<'_>,
 ) -> Result<(), Interrompu> {
     if fin != Fin::EnCours || reglages.recit != Recit::ParRound || ecran.faits.is_empty() {
@@ -326,6 +363,7 @@ fn avant_le_menu(
         &[
             ("faits", &faits),
             ("etats", &etats(combat)),
+            ("positions", &positions(combat, joueur)),
             ("decor", &decor(combat)),
         ],
     );
@@ -435,7 +473,7 @@ impl<'t, 'a> CombatDePartie<'t, 'a> {
         let table = &mut *self.table;
         let reglages = self.reglages;
         let mut recit = |fin: Fin, combat: &Combat, ecran: &mut Ecran<'a>| {
-            avant_le_menu(table, reglages, fin, combat, ecran)
+            avant_le_menu(table, reglages, fin, (combat, joueur), ecran)
         };
         let recit: &mut RecitDuCombat<'_, 'a> = &mut recit;
         mener_le_combat(&vue, auto, &mut self.ecran, Some(recit))

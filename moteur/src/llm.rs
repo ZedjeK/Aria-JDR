@@ -256,6 +256,9 @@ impl Discuter for Serveur {
 pub enum Replique {
     Texte(String),
     Appels(Vec<(String, Value)>),
+    /// Une narration écrite après une réflexion coupée par son budget : le serveur a glissé
+    /// [`MESSAGE_FIN_REFLEXION`] au bout de la réflexion.
+    ApresCoupure(String),
 }
 
 /// Une requête reçue par un serveur scripté : les messages, et les outils s'il y en avait.
@@ -304,6 +307,11 @@ impl Discuter for ServeurScripte {
             Replique::Texte(texte) => {
                 json!({"role": "assistant", "content": texte, "reasoning_content": "hmm"})
             }
+            Replique::ApresCoupure(texte) => json!({
+                "role": "assistant",
+                "content": texte,
+                "reasoning_content": format!("Je cherche dans ma mémoire…\n{MESSAGE_FIN_REFLEXION}\n"),
+            }),
             Replique::Appels(appels) => {
                 let appels: Vec<Value> = appels
                     .into_iter()
