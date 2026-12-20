@@ -678,26 +678,17 @@ fn sans_amorce_valide_le_mj_ouvre_seul() {
     }));
     // Le MJ ouvre sur le plan, avec les lieux du quartier et qui les tient, et la consigne de n'en pas inventer (#109)
     let scene = &partie.table.scene;
-    assert!(
-        scene.starts_with("Le plan de départ de la campagne : "),
-        "{scene}"
-    );
+    assert!(scene.starts_with("Le plan de départ de la campagne : "));
     let monde = partie
         .session()
         .monde
         .as_ref()
         .expect("une campagne neuve a son monde");
-    assert!(
-        scene.contains(&format!("dans le quartier {}", monde.ici)),
-        "{scene}"
-    );
+    assert!(scene.contains(&format!("dans le quartier {}", monde.ici)));
     let vus = lieux::decrire(monde);
     assert!(!vus.is_empty());
     for v in &vus {
-        assert!(
-            scene.contains(&format!("- {} : {}, {}", v.lieu, v.tenancier, v.role)),
-            "{scene}"
-        );
+        assert!(scene.contains(&format!("- {} : {}, {}", v.lieu, v.tenancier, v.role)));
     }
     assert!(scene.contains("ne nomme aucun autre lieu") && scene.contains("`noter_pnj`"));
     // Et la scène part bien au MJ, dans son prompt
@@ -719,10 +710,7 @@ fn la_scene_de_secours_s_adapte_au_monde() {
     }
     let scene = scene_de_secours("Un témoin noyé.", s);
     assert!(scene.starts_with("Le plan de départ de la campagne : Un témoin noyé."));
-    assert!(
-        scene.contains("dans le quartier Nulle part") && scene.contains("n'y nomme aucun lieu"),
-        "{scene}"
-    );
+    assert!(scene.contains("dans le quartier Nulle part") && scene.contains("n'y nomme aucun lieu"));
     // Sans monde : le plan seul
     s.monde = None;
     assert_eq!(
