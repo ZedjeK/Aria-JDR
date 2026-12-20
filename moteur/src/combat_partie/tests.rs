@@ -581,3 +581,55 @@ fn un_gabarit_se_remplit_en_un_seul_passage() {
     );
     assert_eq!(remplir("{inconnu} {a}", &[("a", "x")]), "{inconnu} x");
 }
+
+// --- Les positions du récit (#110) ----------------------------------------------------------------------------------
+
+#[test]
+fn les_distances_du_recit_se_disent_en_mots() {
+    assert_eq!(distance_en_mots(1), "au contact");
+    assert_eq!(distance_en_mots(3), "tout près");
+    assert_eq!(distance_en_mots(4), "tout près");
+    assert_eq!(distance_en_mots(7), "à quelques mètres");
+    assert_eq!(distance_en_mots(12), "à bonne distance");
+    assert_eq!(distance_en_mots(40), "loin");
+}
+
+#[test]
+fn le_recit_recoit_les_positions_de_fin_de_round() {
+    // Kaito (0) en (2, 5), le ganger (1) en (9, 5) : à 7 cases
+    let (_, mut c) = crate::combat_joueur::tests::partie_sur_carte(&[]);
+    assert_eq!(
+        positions(&c, 0),
+        "Positions maintenant : Ganger à quelques mètres.\n"
+    );
+    // il s'est approché : c'est sa position de maintenant qui compte, pas celle d'un fait de passage
+    let carte = c.carte.as_mut().unwrap();
+    carte
+        .positions
+        .insert(Pion::nouveau(1, "Ganger"), crate::grille::case(6, 5));
+    assert_eq!(positions(&c, 0), "Positions maintenant : Ganger tout près.\n");
+    // sans carte : rien
+    c.carte = None;
+    assert_eq!(positions(&c, 0), "");
+}
+
+#[test]
+fn le_message_du_recit_porte_les_positions_et_la_consigne() {
+    let message = remplir(
+        MESSAGE_RECIT,
+        &[
+            ("faits", "  Ganger se déplace : le voilà à 3 cases."),
+            ("etats", "Kaito : indemne ; Ganger : indemne"),
+            ("positions", "Positions maintenant : Ganger tout près.\n"),
+            ("decor", "encombré"),
+        ],
+    );
+    assert!(message.contains("États : Kaito : indemne ; Ganger : indemne.\nPositions maintenant : Ganger tout près.\nDécor : encombré."));
+    assert!(message.contains("ni cases") && message.contains("jamais plus grave que l'état"));
+    // sans carte, pas de ligne vide
+    let sans = remplir(
+        MESSAGE_RECIT,
+        &[("faits", "f"), ("etats", "e"), ("positions", ""), ("decor", "d")],
+    );
+    assert!(sans.contains("États : e.\nDécor : d."));
+}

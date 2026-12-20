@@ -1059,7 +1059,12 @@ const DECOR_ENCOMBRE: &str = "encombré, on peut s'y mettre à couvert";
 fn recit(faits: &str, etats: &str) -> String {
     remplir(
         MESSAGE_RECIT,
-        &[("faits", faits), ("etats", etats), ("decor", DECOR_ENCOMBRE)],
+        &[
+            ("faits", faits),
+            ("etats", etats),
+            ("positions", ""),
+            ("decor", DECOR_ENCOMBRE),
+        ],
     )
 }
 
