@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ajouter, attendUneAction, duree, etatDeLaPartie, lireMenu, type Journal } from './partie';
+import { accepteLeVide, ajouter, attendUneAction, duree, etatDeLaPartie, lireMenu, type Journal } from './partie';
 
 const vide: Journal = { lignes: [], menu: null };
 
@@ -30,6 +30,18 @@ describe('la partie côté page', () => {
     j = ajouter(j, [{ n: 5, type: 'joueur', texte: 'Attaquer' }]);
     expect(j.menu).toBeNull();
     expect(j.lignes.at(-1)?.genre).toBe('joueur');
+  });
+
+  it('laisse valider une question du moteur qui dit « Entrée pour… » sans rien écrire', () => {
+    // Les questions de création, tirées du moteur : Entrée garde, valide ou laisse le hasard.
+    expect(accepteLeVide('Entrée pour valider, « p » pour reprendre pas à pas : ')).toBe(true);
+    expect(accepteLeVide('« tout » pour tout proposer d’un coup, Entrée pour y aller pas à pas : ')).toBe(true);
+    expect(accepteLeVide('Ton idée de départ en une phrase, ou Entrée pour que je pioche un plan : ')).toBe(true);
+    expect(accepteLeVide('Une femme ou un homme ? (f / h, Entrée pour laisser le hasard) : ')).toBe(true);
+    // Une action libre, une question qui veut un texte, ou rien à répondre : le champ vide reste refusé.
+    expect(accepteLeVide('> ')).toBe(false);
+    expect(accepteLeVide('Ton nom ?')).toBe(false);
+    expect(accepteLeVide(null)).toBe(false);
   });
 
   it('dit les durées et l’état de la partie', () => {

@@ -21,6 +21,7 @@
   import NouvelleCampagne from '../dialogues/NouvelleCampagne.svelte';
   import { lireVue as lireCombat, type VueCombat } from '../lib/combat';
   import {
+    accepteLeVide,
     ajouter,
     attendUneAction,
     duree,
@@ -56,6 +57,8 @@
 
   const menu = $derived(attend !== null ? journal.menu : null);
   const libre = $derived(attend !== null && menu === null);
+  /** « Entrée pour… » : on peut répondre sans rien écrire. */
+  const videPermis = $derived(libre && accepteLeVide(attend));
   const etat = $derived(etatDeLaPartie(actif, attend, menu, nature, dernier));
   const travaille = $derived(actif && attend === null);
   const indication = $derived(
@@ -133,7 +136,7 @@
   async function valider(evenement: SubmitEvent) {
     evenement.preventDefault();
     const texte = saisie.trim();
-    if (!texte || !libre) return;
+    if (!libre || (!texte && !videPermis)) return;
     saisie = '';
     await envoyer(texte);
   }
@@ -258,7 +261,9 @@
       <form class="saisie" onsubmit={valider}>
         <label class="masque" for="saisie">Ce que fait ton personnage</label>
         <input id="saisie" bind:value={saisie} disabled={!libre} placeholder={indication} autocomplete="off" />
-        <Bouton genre="principal" type="submit" desactive={!libre || !saisie.trim()}>Envoyer</Bouton>
+        <Bouton genre="principal" type="submit" desactive={!libre || (!saisie.trim() && !videPermis)}>
+          {videPermis && !saisie.trim() ? 'Valider' : 'Envoyer'}
+        </Bouton>
       </form>
     {/if}
 
