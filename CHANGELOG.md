@@ -12,7 +12,7 @@ sont dans `docs/releases/`.
 ### Modifié
 
 - Interrompre la partie pendant un combat à pied ne le fait plus disparaître : à la reprise, il recommence au début de ton dernier tour, avec ta fiche telle qu'elle était à ce moment-là (REGLES.md 7.8). Le combat classique, mené par le MJ, reste perdu à l'interruption, comme avant.
-- Le socle des applis Aria passe de la 2.3.0 à la 2.16.4, avec son contrat, ses scripts et ses workflows. Depuis la 2.16 : lancer l'exe d'un zip pendant que le jeu est ouvert demande de le quitter d'abord, « Annuler » à la proposition d'installation ne laisse plus de dossier derrière lui, et un téléchargement de mise à jour bloqué est coupé au bout de 20 secondes.
+- Le socle des applis Aria passe de la 2.3.0 à la 2.20.0, avec son contrat, ses scripts et ses workflows. Lancer l'exe d'un zip pendant que le jeu est ouvert demande de le quitter d'abord ; « Annuler » à la proposition d'installation ne laisse plus de dossier derrière lui ; une mise à jour montre sa progression et s'annule, et une mise à jour ratée ne fait plus perdre la version gardée ; les réglages ne reviennent plus à leur valeur d'origine quand un autre programme tient leur fichier ; le bilan de la désinstallation nomme les dossiers que le jeu garde ; le fond montre une image immobile quand Windows demande moins d'animations.
 - Nouveau logo : la cartouche de la famille Aria, avec un d20 en symbole.
 - Le fond animé fait rouler des d20, comme le dit la fiche.
 
