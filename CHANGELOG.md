@@ -24,6 +24,7 @@ sont dans `docs/releases/`.
 - Quand le MJ ne propose pas de début de campagne valide, il ouvre la campagne avec ton plan, ton quartier, ses lieux et qui les tient, et la consigne de ne nommer aucun autre lieu. Avant, il ne recevait rien et inventait des lieux et des PNJ absents de la campagne. Le jeu te dit aussi pourquoi sa proposition a été refusée, ou que le MJ n'a pas répondu.
 - Quand la réflexion du MJ est coupée par son budget, sa réponse est redemandée sans réflexion : son raisonnement ne déborde plus dans le texte de la partie.
 - Pendant un combat, le MJ reçoit les positions de fin de round, en mots, avec la consigne de s'y tenir et de ne jamais raconter une blessure plus grave que l'état que donne le moteur.
+- Quand plusieurs versions du serveur llama sont rangées dans le dossier commun, le jeu lance la plus récente : il comparait leurs numéros comme du texte et pouvait préférer `b9999` à `b12128`.
 
 ## 0.4.0-essai.1
 
