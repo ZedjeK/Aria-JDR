@@ -11,6 +11,9 @@ use serde_json::Value;
 /// Quand le MJ raconte un combat : à chaque round, à la fin seulement, jamais.
 pub const RECITS: [&str; 3] = ["round", "fin", "aucun"];
 
+/// Les clés que la 0.3 gardait à la racine de `reglages.json`.
+const CLES_DE_LA_0_3: [&str; 2] = ["combat", "cartes"];
+
 fn round() -> String {
     "round".to_string()
 }
@@ -86,7 +89,7 @@ impl ReglagesJeu {
             return Self::default();
         };
         let mut repris = serde_json::Map::new();
-        for cle in ["combat", "cartes"] {
+        for cle in CLES_DE_LA_0_3 {
             if let Some(v @ Value::Object(_)) = ancien.get(cle) {
                 repris.insert(cle.to_string(), v.clone());
             }
@@ -101,6 +104,24 @@ impl ReglagesJeu {
 pub fn lire(dossier: &Dossier) -> ReglagesJeu {
     let texte = std::fs::read_to_string(dossier.racine().join("reglages.json")).ok();
     ReglagesJeu::depuis_fichier(texte.as_deref(), &Reglages::charger(dossier))
+}
+
+/// Range sous la clé `appli` les réglages que la 0.3 gardait à la racine de `reglages.json`. À jouer avant la première
+/// écriture du socle : il réécrit le fichier sans les clés qu'il ne connaît pas, et les réglages du joueur partiraient
+/// avec. Sans réglage de la 0.3, ou une fois la reprise faite, le fichier n'est pas touché.
+pub fn reprendre_de_la_0_3(dossier: &Dossier) -> Result<(), String> {
+    let Ok(texte) = std::fs::read_to_string(dossier.racine().join("reglages.json")) else {
+        return Ok(());
+    };
+    let de_la_0_3 = serde_json::from_str::<Value>(&texte).is_ok_and(|v| {
+        CLES_DE_LA_0_3
+            .iter()
+            .any(|cle| v.get(cle).is_some_and(Value::is_object))
+    });
+    if !de_la_0_3 || !Reglages::charger(dossier).appli.is_empty() {
+        return Ok(());
+    }
+    enregistrer(dossier, &lire(dossier)).map(|_| ())
 }
 
 /// Enregistre les réglages du jeu, sans toucher à ceux du socle.
@@ -125,6 +146,88 @@ mod tests {
         assert_eq!(r.combat.recit, "fin");
         assert!(r.combat.pv_exacts && !r.combat.choisir_sa_defense);
         assert_eq!(r.cartes.habillage, "rouille");
+    }
+
+    /// Un dossier de données jetable, avec ce `reglages.json`.
+    struct Donnees(Dossier);
+
+    impl Donnees {
+        fn avec(nom: &str, reglages: &str) -> Self {
+            let d = std::env::temp_dir().join(format!("aria-reglages-{nom}-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&d);
+            std::fs::create_dir_all(&d).unwrap();
+            std::fs::write(d.join("reglages.json"), reglages).unwrap();
+            Self(Dossier::a(d))
+        }
+
+        fn fichier(&self) -> String {
+            std::fs::read_to_string(self.0.racine().join("reglages.json")).unwrap()
+        }
+    }
+
+    impl Drop for Donnees {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(self.0.racine());
+        }
+    }
+
+    const DE_LA_0_3: &str = r#"{"fond": {"actif": false, "vitesse": "lente", "minimum": 2, "maximum": 5}, "combat": {"recit": "fin", "pvExacts": true}, "cartes": {"habillage": "rouille"}, "proposerInstallation": true, "chercherMisesAJour": false}"#;
+
+    #[test]
+    fn les_reglages_de_la_0_3_survivent_a_l_assistant_du_premier_lancement() {
+        let d = Donnees::avec("assistant", DE_LA_0_3);
+        reprendre_de_la_0_3(&d.0).unwrap();
+        // Ce que fait le socle quand l'assistant se ferme : il réécrit le fichier, sans les clés de la 0.3.
+        let mut socle = Reglages::charger(&d.0);
+        socle.assistant_vu = true;
+        socle.enregistrer(&d.0).unwrap();
+        let jeu = lire(&d.0);
+        assert_eq!(jeu.combat.recit, "fin");
+        assert!(jeu.combat.pv_exacts);
+        assert_eq!(jeu.cartes.habillage, "rouille");
+        // Ceux du socle restent ceux de la 0.3.
+        let socle = Reglages::charger(&d.0);
+        assert!(!socle.fond.actif && !socle.chercher_mises_a_jour && socle.assistant_vu);
+    }
+
+    #[test]
+    fn la_reprise_garde_une_copie_et_ne_se_joue_qu_une_fois() {
+        // Une valeur illisible reprend sa valeur par défaut, sans empêcher le lancement.
+        let ancien = r#"{"combat": {"recit": 42, "pvExacts": true}, "cartes": []}"#;
+        let d = Donnees::avec("copie", ancien);
+        reprendre_de_la_0_3(&d.0).unwrap();
+        assert!(RECITS.contains(&lire(&d.0).combat.recit.as_str()));
+        let copies: Vec<_> = std::fs::read_dir(d.0.racine().join("sauvegardes"))
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .filter(|p| p.to_string_lossy().ends_with("_reglages.json"))
+            .map(|p| std::fs::read_to_string(p).unwrap())
+            .collect();
+        assert_eq!(copies, [ancien]);
+        let repris = d.fichier();
+        reprendre_de_la_0_3(&d.0).unwrap();
+        assert_eq!(d.fichier(), repris);
+    }
+
+    #[test]
+    fn la_reprise_ne_touche_que_les_reglages_de_la_0_3() {
+        for (nom, texte) in [
+            ("vide", "{}"),
+            ("abime", "pas du JSON"),
+            (
+                "deja",
+                r#"{"format": 1, "appli": {"combat": {"recit": "aucun"}}, "combat": {"recit": "fin"}}"#,
+            ),
+        ] {
+            let d = Donnees::avec(nom, texte);
+            reprendre_de_la_0_3(&d.0).unwrap();
+            assert_eq!(d.fichier(), texte, "{nom}");
+        }
+        // Sans fichier : une première installation, rien à reprendre ni à créer.
+        let d = Donnees::avec("absent", "{}");
+        std::fs::remove_file(d.0.racine().join("reglages.json")).unwrap();
+        reprendre_de_la_0_3(&d.0).unwrap();
+        assert!(!d.0.racine().join("reglages.json").exists());
     }
 
     #[test]
