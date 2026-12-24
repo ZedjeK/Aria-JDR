@@ -36,6 +36,10 @@ pub trait Console {
 
     /// La carte du combat à pied en cours, posée à chaque changement ; `None` : pas de combat sur une carte.
     fn poser_le_combat(&mut self, _vue: Option<Value>) {}
+
+    /// Note au journal de l'appli (`genre`, `bilan`) ce que le joueur ne lit pas mais qui aide à comprendre une
+    /// partie après coup ; sans journal, rien.
+    fn noter(&mut self, _genre: &str, _bilan: &str) {}
 }
 
 /// Une console de test : des réponses écrites à l'avance, et tout ce qui a été dit.
@@ -46,6 +50,8 @@ pub struct ConsoleScriptee {
     pub choix: std::collections::VecDeque<usize>,
     pub carte: Option<Value>,
     pub combat: Option<Value>,
+    /// Ce qui a été noté au journal : (genre, bilan).
+    pub notes: Vec<(String, String)>,
 }
 
 impl ConsoleScriptee {
@@ -89,6 +95,10 @@ impl Console for ConsoleScriptee {
 
     fn poser_le_combat(&mut self, vue: Option<Value>) {
         self.combat = vue;
+    }
+
+    fn noter(&mut self, genre: &str, bilan: &str) {
+        self.notes.push((genre.to_string(), bilan.to_string()));
     }
 }
 

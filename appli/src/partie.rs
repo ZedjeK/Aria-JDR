@@ -375,6 +375,10 @@ impl Console for ConsolePartie {
     fn poser_le_combat(&mut self, vue: Option<Value>) {
         self.partie.verrou().combat = vue;
     }
+
+    fn noter(&mut self, genre: &str, bilan: &str) {
+        (self.partie.noter)(genre, bilan);
+    }
 }
 
 #[cfg(test)]

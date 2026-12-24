@@ -43,7 +43,7 @@ use crate::des::Des;
 use crate::economie;
 use crate::generateur::{self, Adaptation, Choix, ChoixInvalide, ErreurGenerateur, texte_python};
 use crate::hasard::Hasard;
-use crate::llm::{Discuter, Serveur};
+use crate::llm::{Discuter, Relance, Relancer, Serveur, ServeurRelance};
 use crate::mj::{self, Situation};
 use crate::monde::{self, Monde, MondeImpossible};
 use crate::noms::{self, NomImpossible};
@@ -52,7 +52,7 @@ use crate::outils::{self, Arguments, ErreurOutil, OptionsSession, Session, Vehic
 use crate::personnage::{CRANS, DEBUTANT, Dict, Etat, Personnage, cran};
 use crate::personnages::{self, ErreurPersonnages, Predefini};
 use crate::sauvegarde::{self, Partie, SauvegardeInvalide};
-use crate::table::{ArgumentsDuPrompt, OptionsTable, PromptSysteme, Table, Tour};
+use crate::table::{ArgumentsDuPrompt, OptionsTable, PromptSysteme, Table, Tour, bilan_des_coupures};
 use crate::temps::{Moment, Periode};
 use crate::trame::{self, Format, NomDeType, TrameImpossible};
 use crate::univers::{ChoixDepart, CreationImpossible, Depart, Univers, UniversInvalide, univers_etalon};
@@ -268,6 +268,10 @@ impl Console for Relais<'_> {
             None => vue,
         };
         self.console.borrow_mut().poser_le_combat(vue);
+    }
+
+    fn noter(&mut self, genre: &str, bilan: &str) {
+        self.console.borrow_mut().noter(genre, bilan);
     }
 }
 
@@ -1109,7 +1113,10 @@ impl<'a> Jeu<'a> {
         if !self.pauses {
             combat.ecran.pause = Box::new(|_| {});
         }
-        Ok(combat.jouer()?)
+        let resultat = combat.jouer();
+        drop(combat);
+        self.noter_les_coupures(); // les récits du combat aussi
+        Ok(resultat?)
     }
 
     /// Un tour du MJ, montré au joueur : les lignes du moteur, puis la narration (`narrer`).
@@ -1119,7 +1126,18 @@ impl<'a> Jeu<'a> {
         attente: &str,
         narrer: bool,
     ) -> Result<(), Interrompu> {
-        raconter_avec(&self.console, &mut self.table, jouer, attente, narrer)
+        let resultat = raconter_avec(&self.console, &mut self.table, jouer, attente, narrer);
+        self.noter_les_coupures();
+        resultat
+    }
+
+    /// Note au journal les narrations redemandées depuis le dernier relevé, la réflexion du MJ coupée par son
+    /// budget : une fuite de son raisonnement dans le texte se diagnostique ainsi après la partie (#108).
+    fn noter_les_coupures(&mut self) {
+        let nombre = std::mem::take(&mut self.table.reflexions_coupees);
+        if nombre > 0 {
+            self.console.borrow_mut().noter("mj", &bilan_des_coupures(nombre));
+        }
     }
 
     fn afficher_inventaire(&mut self) -> Result<(), ErreurJeu> {
@@ -1438,6 +1456,33 @@ fn mj_charge_avec(
     Ok(None)
 }
 
+/// Le serveur du MJ, relancé s'il s'arrête en pleine partie : le joueur le lit, le journal le note.
+fn relance_dite<'c, S: Relancer>(
+    serveur: S,
+    console: &Rc<RefCell<dyn Console + 'c>>,
+) -> ServeurRelance<'c, S> {
+    let console = Rc::clone(console);
+    ServeurRelance::new(serveur, move |etape| {
+        // La console peut être prise par la question en cours (« Surprends-moi ») : la relance se fait sans le dire.
+        let Ok(mut console) = console.try_borrow_mut() else {
+            return;
+        };
+        match etape {
+            Relance::Commence => {
+                // le joueur a pu fermer la console : il n'y a plus personne à qui le dire
+                let _ = console.sortie("Le serveur du MJ s'est arrêté : le jeu le relance…");
+            }
+            Relance::Reussie => console.noter("mj", "Serveur du MJ arrêté en pleine partie : relancé."),
+            Relance::Ratee => {
+                console.noter(
+                    "mj",
+                    "Serveur du MJ arrêté en pleine partie : il ne redémarre pas.",
+                );
+            }
+        }
+    })
+}
+
 // --- Lancer une partie ---------------------------------------------------------------------------------------------
 
 /// Ce que l'appli demande : la campagne, et pour une nouvelle, ses choix.
@@ -1504,7 +1549,8 @@ pub fn lancer<'c>(
     let Some(mj) = charge else {
         return Ok(());
     };
-    lancer_avec(&mj.serveur, &mj.profil, &emplacements.donnees, lancement, console)
+    let serveur = relance_dite(mj.serveur, &console);
+    lancer_avec(&serveur, &mj.profil, &emplacements.donnees, lancement, console)
     // le serveur s'arrête ici
 }
 
@@ -1705,7 +1751,8 @@ pub fn nouvelle_campagne<'c>(
         predefini: nouvelle.predefini.clone(),
         reglages_combat,
     };
-    lancer_avec(&mj.serveur, &mj.profil, &emplacements.donnees, lancement, console)
+    let serveur = relance_dite(mj.serveur, &console);
+    lancer_avec(&serveur, &mj.profil, &emplacements.donnees, lancement, console)
 }
 
 /// Crée un personnage prêt dans l'univers de base d'un genre, puis le range. `avec_mj` : le MJ est chargé pour
@@ -1731,11 +1778,13 @@ pub fn creer_un_personnage(
         return Ok(None);
     };
     let budget = banc_generateur::budget_generateur(&Value::Object(mj.profil.brut.clone()));
+    // La console est à la création du personnage : une relance se fait sans le dire.
+    let serveur = ServeurRelance::new(mj.serveur, |_| {});
     let pret = personnages::creer(
         &emplacements.donnees,
         genre,
         cran_de_depart,
-        Some((&mj.serveur, budget)),
+        Some((&serveur, budget)),
         console,
     )?;
     Ok(pret)
