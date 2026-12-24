@@ -35,17 +35,27 @@ fn profil_utilisateur() -> PathBuf {
         .unwrap_or_default()
 }
 
-/// La version la plus récente d'un moteur rangé dans `moteurs\<moteur>\<version>\` du dossier commun.
+/// Les nombres d'un nom de version, dans l'ordre : `b12128` donne [12128], `b12128-2` donne [12128, 2]. Un nom sans
+/// nombre passe avant tous les autres.
+fn numeros(version: &str) -> Vec<u64> {
+    version
+        .split(|c: char| !c.is_ascii_digit())
+        .filter(|n| !n.is_empty())
+        .map(|n| n.parse().unwrap_or(u64::MAX))
+        .collect()
+}
+
+/// La version la plus récente du serveur, rangé dans `moteurs\llama-prism\<version>\` du dossier commun. Les versions
+/// se comparent par leurs numéros : en texte, `b9999` passerait après `b12128`.
 fn moteur_commun(commun: &Path) -> Option<PathBuf> {
     let dossier = commun.join("moteurs").join("llama-prism");
-    let mut versions: Vec<PathBuf> = std::fs::read_dir(dossier)
+    std::fs::read_dir(dossier)
         .ok()?
         .filter_map(Result::ok)
-        .map(|e| e.path().join("llama-server.exe"))
-        .filter(|p| p.is_file())
-        .collect();
-    versions.sort();
-    versions.pop()
+        .map(|e| (e.file_name(), e.path().join("llama-server.exe")))
+        .filter(|(_, serveur)| serveur.is_file())
+        .max_by_key(|(version, _)| (numeros(&version.to_string_lossy()), version.clone()))
+        .map(|(_, serveur)| serveur)
 }
 
 /// Le dossier des modèles, entre le commun et celui de la 0.3 : d'abord celui qui tient le modèle retenu par le
@@ -418,6 +428,31 @@ mod tests {
         // Un modèle du catalogue dans les deux : le commun.
         std::fs::write(commun.join(connu), b"x").unwrap();
         assert_eq!(dossier_des_modeles(&commun, &ancien, None), commun);
+    }
+
+    #[test]
+    fn le_serveur_le_plus_recent_se_choisit_par_son_numero() {
+        let d = Dossier::nouveau("serveur");
+        let poser = |version: &str| {
+            let dossier = d.0.join("moteurs").join("llama-prism").join(version);
+            std::fs::create_dir_all(&dossier).unwrap();
+            std::fs::write(dossier.join("llama-server.exe"), b"x").unwrap();
+            dossier.join("llama-server.exe")
+        };
+        assert_eq!(moteur_commun(&d.0), None);
+        let ancien = poser("b9999");
+        assert_eq!(moteur_commun(&d.0), Some(ancien));
+        let recent = poser("b12128");
+        assert_eq!(moteur_commun(&d.0), Some(recent.clone()));
+        // Un dossier sans numéro ne passe devant aucune version.
+        poser("essai");
+        assert_eq!(moteur_commun(&d.0), Some(recent.clone()));
+        // Un dossier sans serveur (installation interrompue) ne compte pas.
+        std::fs::create_dir_all(d.0.join("moteurs").join("llama-prism").join("b13000")).unwrap();
+        assert_eq!(moteur_commun(&d.0), Some(recent));
+        // Une construction de la même version, numérotée à la suite.
+        let suite = poser("b12128-2");
+        assert_eq!(moteur_commun(&d.0), Some(suite));
     }
 
     #[test]
