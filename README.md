@@ -62,8 +62,8 @@ Windows 11, ou Windows 10 22H2, en 64 bits, sans droits administrateur. Le jeu n
 installer : WebView2, le moteur d'affichage de Windows, y est déjà présent (s'il manque, voir « Si ça ne marche
 pas »).
 
-Pour jouer avec le MJ, il faut une carte graphique NVIDIA : la seule essayée est une RTX 4080 SUPER (16 Gio), avec
-Qwen3.8 27B. Sans elle, seule la démo se joue.
+Pour jouer avec le MJ, il faut une carte graphique NVIDIA : la seule où un modèle a passé le banc est une RTX 4080
+SUPER (16 Gio), avec Qwen3.8 27B. Sans carte NVIDIA, seule la démo se joue.
 
 Le serveur llama ([le fork PrismML de llama.cpp](https://github.com/PrismML-Eng/llama.cpp)) et les modèles ne sont
 pas dans l'exe (plusieurs Go) : tu les ranges toi-même, de préférence dans le dossier commun des applis Aria :
@@ -96,9 +96,10 @@ Le serveur llama écoute sur `127.0.0.1:8080`, seulement sur ton PC : ce port do
 
    Le dossier décompressé ne sert plus ensuite : tu peux le supprimer.
 
-**Depuis la 0.3** : tes campagnes, tes personnages, ta corbeille et le profil du MJ sont déjà dans
-`%USERPROFILE%\.Aria-JDR` ; la 0.4 les relit tels quels. Le dossier où tournait l'exe de la 0.3 peut être supprimé
-une fois la 0.4 installée.
+**Depuis la 0.3** : tes campagnes, tes personnages, ta corbeille, le profil du MJ et tes réglages sont déjà dans
+`%USERPROFILE%\.Aria-JDR` ; la 0.4 les reprend. Une fois la 0.4 installée et tes campagnes retrouvées, supprime
+toi-même le dossier où tu avais décompressé la 0.3 : le jeu ne sait pas où il est et ne le retire pas. Garde
+`%USERPROFILE%\Aria-LLM` si ton serveur llama et tes modèles y sont encore.
 
 Si Windows ou ton antivirus bloque l'exe, voir « Si ça ne marche pas ».
 
@@ -123,6 +124,9 @@ Si Windows ou ton antivirus bloque l'exe, voir « Si ça ne marche pas ».
   modèle (voir « Avant de commencer »), puis qualifie-le dans la page « MJ de ce PC ».
 - **Le serveur llama ne démarre pas** : son journal est dans `%USERPROFILE%\.Aria-JDR\serveur_jeu.log`. Vérifie
   que le port `8080` est libre et qu'aucun autre programme n'occupe la carte graphique.
+- **« Le serveur du MJ s'est arrêté : le jeu le relance… »** : rien à faire, ton tour reprend une fois le serveur
+  prêt. S'il ne redémarre pas, le jeu te le dit : ferme ce qui occupe la carte graphique, puis réessaie. Le journal
+  du serveur arrêté est gardé dans `%USERPROFILE%\.Aria-JDR\serveur_arret.log`.
 
 Pour signaler un problème : dans le jeu, page « Journal », bouton « Exporter le diagnostic ». Le texte copié
 (version, Windows, réglages, dernières lignes du journal) ne contient aucun secret, et le chemin de ton profil
@@ -257,7 +261,8 @@ Tout est dans `%USERPROFILE%\.Aria-JDR` :
 - `corbeille\` : les campagnes mises à la corbeille, qui ne sont pas effacées ;
 - `profil_mj.json` : le MJ retenu sur ce PC et le réglage du serveur qui va avec ;
 - `banc_*.json`, `banc_generateur.json` : le détail des bancs ;
-- `serveur_*.log`, `serveur_jeu.log` : les journaux du serveur llama ;
+- `serveur_*.log` : les journaux du serveur llama, dont `serveur_jeu.log` (la partie) et `serveur_arret.log` (le
+  dernier arrêt imprévu) ;
 - `demo_kaito.json` : la sauvegarde de la démo ;
 - `cache\` : données de l'interface et fichiers de travail, recréés au besoin ;
 - `programme\` : le jeu installé.
@@ -287,9 +292,10 @@ dépôt sur GitHub, sans rien qui t'identifie. Une case des paramètres coupe ce
 Quand une version plus récente existe, un bandeau « Mise à jour disponible » s'affiche en haut de la fenêtre ;
 « Voir » ouvre le détail et les notes de version. Rien ne se télécharge ni ne s'installe sans ton clic sur
 « Installer la mise à jour », et jamais pendant une partie ou un banc : le jeu te dit de terminer d'abord. Il
-télécharge alors le zip de la version, vérifie sa taille et son empreinte, garde ta version actuelle dans
-`sauvegardes\versions\`, met la nouvelle à sa place et se relance. Tes campagnes, tes personnages et le profil du
-MJ ne bougent pas. Après une mise à jour, requalifie le MJ si les notes de la version le demandent.
+télécharge alors le zip de la version, en montrant sa progression (tu peux annuler), vérifie sa taille et son
+empreinte, garde ta version actuelle dans `sauvegardes\versions\`, met la nouvelle à sa place et se relance. Tes
+campagnes, tes personnages et le profil du MJ ne bougent pas. Après une mise à jour, requalifie le MJ si les notes
+de la version le demandent.
 
 Pour revenir à la version précédente : quitte le jeu, puis copie les fichiers de `sauvegardes\versions\<version>\`
 à la place de ceux du jeu.
@@ -319,9 +325,12 @@ Pour signaler une faille : voir [SECURITY.md](SECURITY.md).
   Interrompre la qualification laisse le profil actuel tel quel.
 - **Une seule partie à la fois**, et la réponse du MJ arrive d'un bloc, après quelques dizaines de secondes, pas
   mot à mot. Créer un univers prend plusieurs minutes : la page affiche depuis combien de temps le jeu travaille.
-- **Un seul matériel essayé, un seul modèle qualifié** : une RTX 4080 SUPER, Qwen3.8 27B (Gemma 4 26B tourne mais
-  n'a pas passé le banc). Le banc mesure, il ne garantit pas : une situation peut réussir une fois et échouer la
-  suivante.
+- **Un seul modèle qualifié, sur une seule carte** : Qwen3.8 27B, sur une RTX 4080 SUPER. Gemma 4 26B sur la même
+  carte, et Bonsai 2 9B sur une RTX 3060 de portable (6 Gio), tournent mais n'ont pas passé le banc. Le banc
+  mesure, il ne garantit pas : une situation peut réussir une fois et échouer la suivante.
+- **Le jeu ne relance que le serveur llama qui s'est arrêté**, pendant une partie ou la création d'un personnage. Un
+  serveur qui tourne encore mais ne répond plus n'est pas relancé : interromps la partie, puis reprends-la. Le banc,
+  lui, ne relance rien, pour ne pas qualifier un modèle qui fait tomber le serveur.
 - **Le MJ est un LLM** : le moteur tire les dés et tient les chiffres, mais la narration peut se tromper ou
   s'écarter de la scène.
 - **Le combat mené par le code est jeune** : l'IA des ennemis est réglée par un simulateur et le récit du MJ est
