@@ -325,6 +325,80 @@ fn lancer_dit_par_la_console_donnee_quand_le_joueur_arrete_la_partie() {
     assert!(campagne.sauvegarde().is_file()); // le jeu ferme proprement : la partie est sauvegardée
 }
 
+/// Un serveur du MJ déjà tombé quand la partie commence, qui redémarre ou non.
+struct Tombe {
+    script: ServeurScripte,
+    arrete: bool,
+    redemarre: bool,
+}
+
+impl Discuter for Tombe {
+    fn discuter(&self, messages: &[Value], options: &Options<'_>, delai: u64) -> Result<Value, ErreurLLM> {
+        if self.arrete {
+            return Err(ErreurLLM::PasDeReponse("connexion fermée".into()));
+        }
+        self.script.discuter(messages, options, delai)
+    }
+}
+
+impl Relancer for Tombe {
+    fn est_arrete(&mut self) -> bool {
+        self.arrete
+    }
+
+    fn relancer(&mut self) -> Result<bool, ErreurLLM> {
+        self.arrete = !self.redemarre;
+        Ok(self.redemarre)
+    }
+}
+
+/// Ce que lit le joueur, et ce que note le journal, quand le serveur du MJ est tombé.
+fn partie_au_serveur_tombe(redemarre: bool) -> (String, Vec<(String, String)>) {
+    let dossier = DossierTemporaire::new();
+    let joueur = Rc::new(RefCell::new(ConsoleScriptee::new(&["quitter"])));
+    let console: Rc<RefCell<dyn Console>> = joueur.clone();
+    let tombe = Tombe {
+        script: ServeurScripte::new(vec![texte("La ruelle.")]),
+        arrete: true,
+        redemarre,
+    };
+    let serveur = relance_dite(tombe, &console);
+    let campagne = Campagne::nommee(dossier.chemin(), "essai");
+    let lancement = Lancement::reprise(campagne);
+    lancer_avec(
+        &serveur,
+        &profil(),
+        dossier.chemin(),
+        lancement,
+        Rc::clone(&console),
+    )
+    .unwrap();
+    let j = joueur.borrow();
+    (j.texte(), j.notes.clone())
+}
+
+#[test]
+fn le_serveur_du_mj_relance_la_partie_continue_sans_redemander_au_joueur() {
+    let (dits, notes) = partie_au_serveur_tombe(true);
+    let relance = dits.find("Le serveur du MJ s'est arrêté : le jeu le relance…");
+    let narration = dits.find("La ruelle.");
+    assert!(relance.is_some() && relance < narration, "{dits}");
+    assert!(!dits.contains("Réessaie"));
+    let mj: Vec<_> = notes.iter().filter(|(genre, _)| genre == "mj").collect();
+    assert_eq!(mj.len(), 1, "{notes:?}");
+    assert!(mj[0].1.contains("relancé"));
+}
+
+#[test]
+fn le_serveur_du_mj_qui_ne_redemarre_pas_se_dit_au_joueur() {
+    let (dits, notes) = partie_au_serveur_tombe(false);
+    assert!(
+        dits.contains("s'est arrêté et ne redémarre pas") && dits.contains("Réessaie"),
+        "{dits}"
+    );
+    assert!(notes.iter().any(|(_, bilan)| bilan.contains("ne redémarre pas")));
+}
+
 #[test]
 fn mj_charge_dit_par_la_console_donnee_qu_aucun_mj_n_est_qualifie() {
     let dossier = DossierTemporaire::new();

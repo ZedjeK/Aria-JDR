@@ -43,7 +43,7 @@ use crate::des::Des;
 use crate::economie;
 use crate::generateur::{self, Adaptation, Choix, ChoixInvalide, ErreurGenerateur, texte_python};
 use crate::hasard::Hasard;
-use crate::llm::{Discuter, Serveur};
+use crate::llm::{Discuter, Relance, Relancer, Serveur, ServeurRelance};
 use crate::mj::{self, Situation};
 use crate::monde::{self, Monde, MondeImpossible};
 use crate::noms::{self, NomImpossible};
@@ -1456,6 +1456,33 @@ fn mj_charge_avec(
     Ok(None)
 }
 
+/// Le serveur du MJ, relancé s'il s'arrête en pleine partie : le joueur le lit, le journal le note.
+fn relance_dite<'c, S: Relancer>(
+    serveur: S,
+    console: &Rc<RefCell<dyn Console + 'c>>,
+) -> ServeurRelance<'c, S> {
+    let console = Rc::clone(console);
+    ServeurRelance::new(serveur, move |etape| {
+        // La console peut être prise par la question en cours (« Surprends-moi ») : la relance se fait sans le dire.
+        let Ok(mut console) = console.try_borrow_mut() else {
+            return;
+        };
+        match etape {
+            Relance::Commence => {
+                // le joueur a pu fermer la console : il n'y a plus personne à qui le dire
+                let _ = console.sortie("Le serveur du MJ s'est arrêté : le jeu le relance…");
+            }
+            Relance::Reussie => console.noter("mj", "Serveur du MJ arrêté en pleine partie : relancé."),
+            Relance::Ratee => {
+                console.noter(
+                    "mj",
+                    "Serveur du MJ arrêté en pleine partie : il ne redémarre pas.",
+                );
+            }
+        }
+    })
+}
+
 // --- Lancer une partie ---------------------------------------------------------------------------------------------
 
 /// Ce que l'appli demande : la campagne, et pour une nouvelle, ses choix.
@@ -1522,7 +1549,8 @@ pub fn lancer<'c>(
     let Some(mj) = charge else {
         return Ok(());
     };
-    lancer_avec(&mj.serveur, &mj.profil, &emplacements.donnees, lancement, console)
+    let serveur = relance_dite(mj.serveur, &console);
+    lancer_avec(&serveur, &mj.profil, &emplacements.donnees, lancement, console)
     // le serveur s'arrête ici
 }
 
@@ -1723,7 +1751,8 @@ pub fn nouvelle_campagne<'c>(
         predefini: nouvelle.predefini.clone(),
         reglages_combat,
     };
-    lancer_avec(&mj.serveur, &mj.profil, &emplacements.donnees, lancement, console)
+    let serveur = relance_dite(mj.serveur, &console);
+    lancer_avec(&serveur, &mj.profil, &emplacements.donnees, lancement, console)
 }
 
 /// Crée un personnage prêt dans l'univers de base d'un genre, puis le range. `avec_mj` : le MJ est chargé pour
@@ -1749,11 +1778,13 @@ pub fn creer_un_personnage(
         return Ok(None);
     };
     let budget = banc_generateur::budget_generateur(&Value::Object(mj.profil.brut.clone()));
+    // La console est à la création du personnage : une relance se fait sans le dire.
+    let serveur = ServeurRelance::new(mj.serveur, |_| {});
     let pret = personnages::creer(
         &emplacements.donnees,
         genre,
         cran_de_depart,
-        Some((&mj.serveur, budget)),
+        Some((&serveur, budget)),
         console,
     )?;
     Ok(pret)
