@@ -254,8 +254,9 @@ Tout est dans `%USERPROFILE%\.Aria-JDR` :
 
 - `reglages.json` : tes réglages ; ceux du jeu sont sous la clé `appli` ;
 - `journal.json` : les 500 dernières opérations ;
-- `sauvegardes\` : une copie datée avant chaque modification, et la version précédente du jeu ; une copie se
-  restaure depuis la page « Journal », après une copie de l'état actuel ;
+- `sauvegardes\` : la version précédente du jeu, et des copies datées de `reglages.json`, faites avant de convertir
+  celui d'une version plus ancienne, d'en remplacer un abîmé ou d'en restaurer un. Une copie se restaure depuis la
+  page « Journal », et l'état actuel est gardé d'abord. Tes campagnes n'y sont pas copiées ;
 - `campagnes\` : une par campagne, avec sa sauvegarde, sa mémoire en Markdown et son univers ;
 - `personnages\` : les personnages préparés à l'avance ;
 - `corbeille\` : les campagnes mises à la corbeille, qui ne sont pas effacées ;
