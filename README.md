@@ -279,11 +279,12 @@ Dans les paramètres, le panneau « Installation » a un bouton « Désinstaller
 hors de son dossier de données :
 
 - le raccourci du Bureau, seulement s'il pointe vers le jeu ;
-- les fichiers du jeu dans `programme\`, une fois le jeu fermé ; ce que tu y as ajouté toi-même reste. Pour cela,
-  le jeu laisse une copie de son exe dans `cache\` : elle part avec le dossier de données.
+- les fichiers du jeu dans `programme\`, une fois le jeu fermé ; ce que tu y as ajouté toi-même reste. Une copie
+  de l'exe s'en charge depuis `cache\`, puis disparaît quelques secondes après.
 
-Tes données restent dans `%USERPROFILE%\.Aria-JDR`, et le jeu te dit où elles sont : pour tout effacer, supprime ce
-dossier une fois le jeu fermé. Le serveur llama et les modèles, que tu as rangés toi-même, restent aussi.
+Tes données restent dans `%USERPROFILE%\.Aria-JDR`, et le jeu te dit où elles sont. Pour les effacer aussi, coche
+« Supprimer aussi mes données » : **tes campagnes et tes personnages partent avec**, sans retour possible. Le serveur
+llama et les modèles, que tu as rangés toi-même, restent aussi.
 
 ## Mises à jour
 
