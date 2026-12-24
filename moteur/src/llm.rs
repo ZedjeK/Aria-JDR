@@ -25,6 +25,8 @@ pub const PLAFOND_JETONS: u32 = 3000;
 /// Secondes.
 pub const DELAI_CHARGEMENT: u64 = 300;
 pub const DELAI_REPONSE: u64 = 600;
+/// Le journal d'un serveur qui s'est arrêté en pleine partie, gardé à côté du nouveau.
+pub const JOURNAL_ARRET: &str = "serveur_arret.log";
 pub const MESSAGE_FIN_REFLEXION: &str = "Okay, time is up. I must give my final answer now.";
 
 #[derive(Debug, Error)]
@@ -35,6 +37,11 @@ pub enum ErreurLLM {
     PasDeReponse(String),
     #[error("Lancement impossible : {0}")]
     Lancement(String),
+    #[error(
+        "Le serveur du MJ s'est arrêté et ne redémarre pas ; la carte graphique est peut-être occupée, ferme ce qui \
+         l'utilise"
+    )]
+    Arrete,
 }
 
 /// La ligne de commande de llama-server.
@@ -251,6 +258,87 @@ impl Discuter for Serveur {
     }
 }
 
+/// Un serveur qu'on peut relancer quand il s'est arrêté.
+pub trait Relancer: Discuter {
+    /// Vrai si le serveur ne tourne plus.
+    fn est_arrete(&mut self) -> bool;
+    /// Le relance avec les mêmes réglages et attend qu'il soit prêt ; `Ok(false)` s'il ne démarre pas.
+    fn relancer(&mut self) -> Result<bool, ErreurLLM>;
+}
+
+/// Où en est une relance, pour la dire au joueur et au journal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Relance {
+    Commence,
+    Reussie,
+    Ratee,
+}
+
+impl Relancer for Serveur {
+    fn est_arrete(&mut self) -> bool {
+        // La connexion se coupe un instant avant que Windows ne dise le processus fini.
+        for _ in 0..10 {
+            if !self.tourne() {
+                return true;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        false
+    }
+
+    fn relancer(&mut self) -> Result<bool, ErreurLLM> {
+        self.arreter();
+        if let Some(journal) = &self.journal {
+            // Le nouveau serveur réécrit son journal : l'ancien dit pourquoi il s'est arrêté. Sans lui, on relance
+            // quand même.
+            let _ = std::fs::rename(journal, journal.with_file_name(JOURNAL_ARRET));
+        }
+        self.demarrer()
+    }
+}
+
+/// Le serveur du MJ pendant une partie : s'il s'arrête, il est relancé avec les mêmes réglages et la requête repart,
+/// une fois. Le banc, lui, parle au serveur sans ce relais : un modèle qui le fait tomber n'est pas qualifié.
+pub struct ServeurRelance<'a, S> {
+    serveur: std::cell::RefCell<S>,
+    prevenir: Box<dyn Fn(Relance) + 'a>,
+}
+
+impl<'a, S: Relancer> ServeurRelance<'a, S> {
+    /// `prevenir` reçoit chaque étape d'une relance.
+    pub fn new(serveur: S, prevenir: impl Fn(Relance) + 'a) -> Self {
+        Self {
+            serveur: std::cell::RefCell::new(serveur),
+            prevenir: Box::new(prevenir),
+        }
+    }
+}
+
+impl<S: Relancer> Discuter for ServeurRelance<'_, S> {
+    fn discuter(&self, messages: &[Value], options: &Options<'_>, delai: u64) -> Result<Value, ErreurLLM> {
+        let reponse = self.serveur.borrow().discuter(messages, options, delai);
+        if reponse.is_ok() || !self.serveur.borrow_mut().est_arrete() {
+            return reponse;
+        }
+        (self.prevenir)(Relance::Commence);
+        let relance = self.serveur.borrow_mut().relancer();
+        match relance {
+            Ok(true) => {
+                (self.prevenir)(Relance::Reussie);
+                self.serveur.borrow().discuter(messages, options, delai)
+            }
+            Ok(false) => {
+                (self.prevenir)(Relance::Ratee);
+                Err(ErreurLLM::Arrete)
+            }
+            Err(erreur) => {
+                (self.prevenir)(Relance::Ratee);
+                Err(erreur)
+            }
+        }
+    }
+}
+
 /// Une réplique d'un serveur scripté : une narration, ou des appels d'outils (nom, arguments).
 #[derive(Debug, Clone, PartialEq)]
 pub enum Replique {
@@ -377,6 +465,97 @@ mod tests {
         let r = s.discuter(&messages(), &Options::default(), 1).unwrap();
         assert_eq!(r["choices"][0]["message"]["content"], "Que fais-tu ?");
         assert_eq!(s.recus.borrow().len(), 3);
+    }
+
+    /// Un serveur qui tombe à la première requête, et à chaque suivante tant que `pannes` n'est pas épuisé.
+    struct Fragile {
+        pannes: std::cell::Cell<u32>,
+        arrete: std::cell::Cell<bool>,
+        redemarre: bool,
+        /// Les requêtes reçues, puis les relances.
+        requetes: std::rc::Rc<std::cell::Cell<u32>>,
+        relances: std::rc::Rc<std::cell::Cell<u32>>,
+        /// Il répond une erreur sans s'arrêter.
+        tient: bool,
+    }
+
+    impl Fragile {
+        fn new(pannes: u32, redemarre: bool, tient: bool) -> Self {
+            Self {
+                pannes: pannes.into(),
+                arrete: false.into(),
+                redemarre,
+                requetes: Default::default(),
+                relances: Default::default(),
+                tient,
+            }
+        }
+    }
+
+    impl Discuter for Fragile {
+        fn discuter(&self, _: &[Value], _: &Options<'_>, _: u64) -> Result<Value, ErreurLLM> {
+            self.requetes.set(self.requetes.get() + 1);
+            if self.arrete.get() || self.pannes.get() > 0 {
+                self.pannes.set(self.pannes.get().saturating_sub(1));
+                self.arrete.set(!self.tient);
+                return Err(ErreurLLM::PasDeReponse("connexion fermée".into()));
+            }
+            Ok(json!({"choices": []}))
+        }
+    }
+
+    impl Relancer for Fragile {
+        fn est_arrete(&mut self) -> bool {
+            self.arrete.get()
+        }
+
+        fn relancer(&mut self) -> Result<bool, ErreurLLM> {
+            self.relances.set(self.relances.get() + 1);
+            self.arrete.set(!self.redemarre);
+            Ok(self.redemarre)
+        }
+    }
+
+    /// Une requête à ce serveur : la réponse, les requêtes reçues, les relances, et ce que le joueur en apprend.
+    fn demander(fragile: Fragile) -> (Result<Value, ErreurLLM>, u32, u32, Vec<Relance>) {
+        let (requetes, relances) = (fragile.requetes.clone(), fragile.relances.clone());
+        let dit = std::cell::RefCell::new(Vec::new());
+        let serveur = ServeurRelance::new(fragile, |etape| dit.borrow_mut().push(etape));
+        let reponse = serveur.discuter(&messages(), &Options::default(), 1);
+        drop(serveur);
+        (reponse, requetes.get(), relances.get(), dit.into_inner())
+    }
+
+    #[test]
+    fn un_serveur_arrete_est_relance_et_la_requete_repart() {
+        let (reponse, requetes, relances, dit) = demander(Fragile::new(1, true, false));
+        assert!(reponse.is_ok(), "{reponse:?}");
+        assert_eq!((requetes, relances), (2, 1));
+        assert_eq!(dit, [Relance::Commence, Relance::Reussie]);
+    }
+
+    #[test]
+    fn une_seule_relance_par_requete() {
+        // Une requête qui fait tomber le serveur à chaque fois ne tourne pas en boucle.
+        let (reponse, requetes, relances, _) = demander(Fragile::new(9, true, false));
+        assert!(reponse.is_err());
+        assert_eq!((requetes, relances), (2, 1));
+    }
+
+    #[test]
+    fn un_serveur_qui_ne_redemarre_pas_le_dit() {
+        let (reponse, requetes, relances, dit) = demander(Fragile::new(1, false, false));
+        assert!(matches!(reponse, Err(ErreurLLM::Arrete)), "{reponse:?}");
+        assert_eq!((requetes, relances), (1, 1));
+        assert_eq!(dit, [Relance::Commence, Relance::Ratee]);
+    }
+
+    #[test]
+    fn un_serveur_qui_tourne_encore_n_est_pas_relance() {
+        let (reponse, requetes, relances, dit) = demander(Fragile::new(1, true, true));
+        assert!(matches!(reponse, Err(ErreurLLM::PasDeReponse(_))), "{reponse:?}");
+        assert_eq!((requetes, relances), (1, 0));
+        assert!(dit.is_empty());
     }
 
     #[test]

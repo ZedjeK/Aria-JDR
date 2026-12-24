@@ -19,6 +19,7 @@ sont dans `docs/releases/`.
 ### Corrigé
 
 - Une mise à jour ne s'installe plus pendant une partie ou un banc.
+- Si le serveur du MJ s'arrête en pleine partie, le jeu le relance et reprend le tour, au lieu de répondre « Réessaie » à chaque fois. S'il ne redémarre pas, le jeu le dit. Le journal du serveur arrêté reste dans `serveur_arret.log`.
 - Une question « Entrée pour… » de la page Partie se valide avec un champ vide : il fallait taper un mot pour valider son personnage ou garder une proposition.
 - Le MJ qualifié n'est plus dit « non qualifié » quand le dossier commun des applis Aria contient d'autres modèles que ceux du jeu.
 - Quand le MJ ne propose pas de début de campagne valide, il ouvre la campagne avec ton plan, ton quartier, ses lieux et qui les tient, et la consigne de ne nommer aucun autre lieu. Avant, il ne recevait rien et inventait des lieux et des PNJ absents de la campagne. Le jeu te dit aussi pourquoi sa proposition a été refusée, ou que le MJ n'a pas répondu.
