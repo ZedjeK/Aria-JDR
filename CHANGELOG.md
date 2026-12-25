@@ -9,6 +9,10 @@ sont dans `docs/releases/`.
 
 - La page « MJ de ce PC » liste les modèles que le jeu accepte, avec leur nom de fichier exact, et dit lesquels sont présents.
 
+### Modifié
+
+- « Désinstaller » nomme tes campagnes et tes personnages parmi ce que « Supprimer aussi mes données » efface.
+
 ### Corrigé
 
 - « Interrompre la partie » demande confirmation, comme dans la 0.3, et dit ce qui se garde ou se perd : un clic de travers pouvait arrêter une qualification de plus d'une heure.
