@@ -15,6 +15,7 @@
     "allow-lister-corbeille",
     "allow-restaurer-campagne",
     "allow-vider-corbeille",
+    "allow-ouvrir-donnees",
     "allow-options-creation",
     "allow-nouveau-personnage",
     "allow-nouvelle-campagne",
