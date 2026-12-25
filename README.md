@@ -27,15 +27,10 @@
   · <a href="#limites-à-connaître">Limites à connaître</a>
 </p>
 
-<!--
-  La capture du jeu : retire ce commentaire quand docs/capture.png existe (fiche, « Capture du README »).
-  Le texte alternatif décrit ce que montre l'écran ; les données personnelles sont floutées
-  (recette, « Avant le tag »).
-
 <p align="center">
-  <img src="docs/capture.png" width="900" alt="Aria JDR : ce que montre la capture, en une ou deux phrases">
+  <img src="docs/capture.png" width="900"
+    alt="La démo d'Aria JDR : chaque jet s'affiche, et le jeu propose les actions de ton tour">
 </p>
--->
 
 ## Ce qu'il fait
 
@@ -130,8 +125,8 @@ Si Windows ou ton antivirus bloque l'exe, voir « Si ça ne marche pas ».
 
 Pour signaler un problème : dans le jeu, page « Journal », bouton « Exporter le diagnostic ». Le texte copié
 (version, Windows, réglages, dernières lignes du journal) ne contient aucun secret, et le chemin de ton profil
-Windows y devient `%USERPROFILE%`. Relis-le avant de le coller dans le formulaire de bug du dépôt : des noms de
-fichiers que tu as choisis peuvent y figurer. Le jeu n'envoie rien lui-même.
+Windows y devient `%USERPROFILE%`. Relis-le avant de le coller dans le formulaire de bug du dépôt : le journal
+ne nomme pas tes fichiers, mais un réglage ou un message d'erreur peut en citer un. Le jeu n'envoie rien lui-même.
 
 ## Premiers pas
 

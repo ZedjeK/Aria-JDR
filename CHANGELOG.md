@@ -5,6 +5,8 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+## 0.4.0
+
 ### Ajouté
 
 - Le Journal note quand la réflexion du MJ a été coupée par son budget et sa narration redemandée : une fuite de son raisonnement dans le texte se comprend ainsi après la partie.
@@ -38,7 +40,7 @@ sont dans `docs/releases/`.
 - Une question « Entrée pour… » de la page Partie se valide avec un champ vide : il fallait taper un mot pour valider son personnage ou garder une proposition.
 - Le MJ qualifié n'est plus dit « non qualifié » quand le dossier commun des applis Aria contient d'autres modèles que ceux du jeu.
 - Quand le MJ ne propose pas de début de campagne valide, il ouvre la campagne avec ton plan, ton quartier, ses lieux et qui les tient, et la consigne de ne nommer aucun autre lieu. Avant, il ne recevait rien et inventait des lieux et des PNJ absents de la campagne. Le jeu te dit aussi pourquoi sa proposition a été refusée, ou que le MJ n'a pas répondu.
-- Quand la réflexion du MJ est coupée par son budget, sa réponse est redemandée sans réflexion : son raisonnement ne déborde plus dans le texte de la partie.
+- Quand la réflexion du MJ est coupée par son budget, sa réponse est redemandée sans réflexion, pour que son raisonnement ne déborde plus dans le texte de la partie.
 - Pendant un combat, le MJ reçoit les positions de fin de round, en mots, avec la consigne de s'y tenir et de ne jamais raconter une blessure plus grave que l'état que donne le moteur.
 - Quand plusieurs versions du serveur llama sont rangées dans le dossier commun, le jeu lance la plus récente : il comparait leurs numéros comme du texte et pouvait préférer `b9999` à `b12128`.
 - Les réglages du combat à pied et l'habillage des cartes de la 0.3 passent dans la 0.4 : ils revenaient à leur valeur d'origine dès la fermeture de l'assistant du premier lancement. Si un essai de la 0.4 les a déjà perdus, restaure la plus ancienne copie de `reglages.json` dans la page « Journal » (« Sauvegardes »), puis relance le jeu : ils reviennent, et l'assistant du premier lancement se rouvre une fois.
