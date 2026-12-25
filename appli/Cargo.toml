@@ -27,5 +27,14 @@ thiserror = "2.0.21"
 time = { version = "0.3.55", features = ["local-offset"] }
 tauri = { version = "2.12.7", features = ["tray-icon"] }
 
+[target.'cfg(windows)'.dependencies]
+# Le job de Windows qui arrête le serveur du MJ avec le jeu (src/attache.rs) ; la version est celle du socle.
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+] }
+
 [lints]
 workspace = true
