@@ -3,12 +3,11 @@
   effacée : elle se restaure, jusqu'à ce qu'on vide la corbeille (définitif, après confirmation).
 -->
 <script lang="ts">
-  import { ASavoir, Bouton, Dialogue, Panneau, messageErreur } from 'aria-interface';
+  import { ASavoir, Bouton, Dialogue, Panneau, messageErreur, ouvrirDonnees } from 'aria-interface';
   import {
     jeterCampagne,
     listerCampagnes,
     listerCorbeille,
-    ouvrirDonnees,
     reprendreCampagne,
     restaurerCampagne,
     viderCorbeille,

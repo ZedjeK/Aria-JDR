@@ -74,8 +74,6 @@ export const jeterCampagne = (nom: string): Promise<void> => invoke<void>('jeter
 export const listerCorbeille = (): Promise<Jetee[]> => invoke<Jetee[]>('lister_corbeille');
 export const restaurerCampagne = (id: string): Promise<string> => invoke<string>('restaurer_campagne', { id });
 export const viderCorbeille = (confirme: boolean): Promise<number> => invoke<number>('vider_corbeille', { confirme });
-/** Ouvre le dossier des données dans l'Explorateur. */
-export const ouvrirDonnees = (): Promise<void> => invoke<void>('ouvrir_donnees');
 
 // --- Les réglages du jeu (appli\src\commandes_reglages.rs) ---
 

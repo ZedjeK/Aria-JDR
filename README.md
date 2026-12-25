@@ -249,7 +249,8 @@ situations. Un profil qualifié reste en place tant que tu ne le remplaces pas.
 
 ## Où sont tes données
 
-Tout est dans `%USERPROFILE%\.Aria-JDR` :
+Tout est dans `%USERPROFILE%\.Aria-JDR`. À partir de la version qui suivra la 0.4.1, les Paramètres montrent ce
+chemin et l'ouvrent dans l'Explorateur. Le dossier contient :
 
 - `reglages.json` : tes réglages ; ceux du jeu sont sous la clé `appli` ;
 - `journal.json` : les 500 dernières opérations ;
