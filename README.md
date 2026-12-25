@@ -177,7 +177,9 @@ saisie, des raccourcis : `état` (ta fiche, ton argent et ton niveau de vie ; le
 7 jours de jeu, voir REGLES.md 13), `inventaire`, `carte`, `monde`, `pistes`. « Quitter la session » : le MJ range
 la scène en cours dans la mémoire, puis viennent la progression des compétences et la sauvegarde.
 « Interrompre la partie » la sauvegarde et la ferme (à partir de la version qui suivra la 0.4.0, le jeu demande
-confirmation et dit ce qui se perd). La partie est aussi sauvegardée après chaque action. Au
+confirmation et dit ce qui se perd). La partie est aussi sauvegardée après chaque action. À partir de la même version,
+fermer la fenêtre pendant que le jeu attend ton action la sauvegarde aussi, et le serveur du MJ s'arrête toujours avec
+le jeu ; fermée pendant que le MJ réfléchit, la partie reprend à sa dernière sauvegarde. Au
 lancement suivant, la campagne reprend là où tu l'as laissée, et le MJ te rappelle où vous en étiez.
 
 **En combat à pied** (à mains nues, au couteau, au pistolet, au fusil), c'est le code qui mène :

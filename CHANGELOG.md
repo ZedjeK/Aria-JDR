@@ -15,6 +15,14 @@ sont dans `docs/releases/`.
 
 ### Corrigé
 
+- Une partie ou une qualification démarre bien plus vite : le jeu relisait sans cesse le début du modèle avant de lancer le serveur du MJ, près d'une minute sur un portable.
+- Fermer le jeu pendant une partie ou une qualification arrête aussi le serveur du MJ : il restait ouvert, avec la mémoire de la carte graphique. S'il attendait ton action, la partie est sauvegardée d'abord, combat à pied compris.
+- Une mêlée de factions ne fait plus planter la carte du combat : deux adversaires du même nom y sont maintenant numérotés.
+- Nouvelle campagne : le cadre et l'année que tu écris comptent même sans nom d'univers. Ils étaient ignorés sans un mot.
+- Une création arrêtée avant son univers ne bloque plus le nom de la campagne.
+- Un personnage mort qui a encore un point de destin se reprend : sa campagne était affichée comme perdue.
+- Les quartiers de la carte et les destinations d'un combat se lisent et s'activent avec un lecteur d'écran.
+- Après « Interrompre », la page Partie dit que l'arrêt est demandé, et ce qu'il attend.
 - « Interrompre la partie » demande confirmation, comme dans la 0.3, et dit ce qui se garde ou se perd : un clic de travers pouvait arrêter une qualification de plus d'une heure.
 - La démo, la qualification, la création d'un personnage et « S'y rendre » ouvrent la page Partie, comme dans la 0.3.
 - La page Partie dit tout de suite qu'une qualification tourne : elle affichait « Aucune partie n'est ouverte » le temps de charger le modèle.

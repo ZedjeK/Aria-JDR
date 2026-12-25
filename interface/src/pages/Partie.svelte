@@ -24,6 +24,7 @@
   import {
     accepteLeVide,
     ajouter,
+    arretDemande,
     attendUneAction,
     duree,
     etatDeLaPartie,
@@ -57,6 +58,8 @@
   let campagnes = $state.raw<DescriptionCampagne[]>([]);
   let occupe = $state(false);
   let aInterrompre = $state(false);
+  /** L'arrêt est demandé : le jeu finit ce qu'il fait. */
+  let arret = $state(false);
 
   const menu = $derived(attend !== null ? journal.menu : null);
   const libre = $derived(attend !== null && menu === null);
@@ -87,6 +90,7 @@
         nature = e.nature;
         // Sans attendre le premier message : une qualification ne dit rien le temps de charger le modèle.
         actif = e.actif;
+        arret = e.actif && e.arret;
         while (vivant) {
           const lot = await evenementsPartie(dernier, 20_000);
           if (!vivant) break;
@@ -105,6 +109,7 @@
           if (!lot.actif) {
             // Finie pendant que la question était posée : elle ne vaut pas pour la suivante.
             aInterrompre = false;
+            arret = false;
             // Pas de partie : on regarde de temps en temps si une autre a démarré.
             await new Promise((r) => setTimeout(r, 2000));
             const e2 = await etatPartie();
@@ -187,6 +192,7 @@
   /** Une partie vient de démarrer depuis cette page : on repart d'un journal vide. */
   async function demarree() {
     dialogue = null;
+    arret = false;
     journal = { lignes: [], menu: null };
     dernier = 0;
     depuis = Date.now();
@@ -214,9 +220,11 @@
 
   async function interrompre() {
     aInterrompre = false;
+    arret = true;
     try {
       await arreterPartie();
     } catch (e) {
+      arret = false;
       signaler(messageErreur(e), true);
     }
   }
@@ -290,10 +298,10 @@
     {/if}
 
     <p class="etat">
-      {etat}{#if travaille}&nbsp;Depuis {duree(maintenant - depuis)}.{/if}
+      {arret ? arretDemande(nature) : etat}{#if travaille}&nbsp;Depuis {duree(maintenant - depuis)}.{/if}
     </p>
     {#if actif}
-      <Bouton genre="discret" onclick={() => (aInterrompre = true)}>
+      <Bouton genre="discret" desactive={arret} onclick={() => (aInterrompre = true)}>
         {nature === 'banc' ? 'Interrompre la qualification' : 'Interrompre la partie'}
       </Bouton>
     {/if}

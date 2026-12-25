@@ -72,6 +72,33 @@ export const initiales = (nom: string): string =>
     .join('')
     .toUpperCase() || '?';
 
+/** Un combattant et ce qui le distingue des autres : deux hommes d'une même faction portent le même nom. */
+export interface Pion {
+  /** Sa clé dans la liste, unique même quand un nom se répète. */
+  cle: string;
+  /** Ce qui s'écrit sur son pion : ses initiales, ou « U1 », « U2 » quand son nom se répète. */
+  repere: string;
+  combattant: CombattantVue;
+}
+
+/** Les combattants, distingués : un nom qui se répète est numéroté dans l'ordre de la liste. */
+export function pions(combattants: CombattantVue[]): Pion[] {
+  const total = new Map<string, number>();
+  for (const c of combattants) total.set(c.nom, (total.get(c.nom) ?? 0) + 1);
+  const vus = new Map<string, number>();
+  return combattants.map((combattant) => {
+    const { nom } = combattant;
+    const numero = (vus.get(nom) ?? 0) + 1;
+    vus.set(nom, numero);
+    const seul = total.get(nom) === 1;
+    return {
+      cle: `${nom}#${numero}`,
+      repere: seul ? initiales(nom) : `${initiales(nom).slice(0, 1)}${numero}`,
+      combattant,
+    };
+  });
+}
+
 export const MOTS: Record<Terrain, string> = {
   bas: 'obstacle bas (couvert partiel)',
   blinde: 'obstacle blindé (couvert lourd)',
@@ -129,8 +156,8 @@ export function formePion(x: number, y: number, camp: Camp, habillage: string): 
 const QUI: Record<Camp, string> = { joueur: 'toi', allie: 'allié', ennemi: 'ennemi' };
 
 /** La ligne de la légende d'un combattant. */
-export const legende = (c: CombattantVue): string =>
-  `${c.actif ? '→ ' : ''}${initiales(c.nom)} : ${c.nom} (${QUI[c.camp]}), ${c.pv ? `${c.pv} PV, ` : ''}${c.etat}`;
+export const legende = (c: CombattantVue, repere = initiales(c.nom)): string =>
+  `${c.actif ? '→ ' : ''}${repere} : ${c.nom} (${QUI[c.camp]}), ${c.pv ? `${c.pv} PV, ` : ''}${c.etat}`;
 
 const estObjet = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
 

@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { boite, cases, centre, formePion, hexagone, initiales, legende, lireVue, type VueCombat } from './combat';
+import {
+  boite,
+  cases,
+  centre,
+  formePion,
+  hexagone,
+  initiales,
+  legende,
+  lireVue,
+  pions,
+  type CombattantVue,
+  type VueCombat,
+} from './combat';
 
 const vue: VueCombat = {
   lieu: 'ruelle',
@@ -24,6 +36,23 @@ describe('la carte du combat', () => {
     expect(centre(0, 1)[1]).toBe(2.5);
     expect(hexagone(0, 0).split(' ')).toHaveLength(6);
     expect(boite(3, 2)).toBe(`-0.2 -0.2 ${(Math.sqrt(3) * 3.5 + 0.4).toFixed(3)} 3.900`);
+  });
+
+  it('distingue deux combattants du même nom, comme les hommes d’une mêlée de factions', () => {
+    const homme = (colonne: number): CombattantVue => ({
+      nom: 'Un homme de Rats',
+      camp: 'ennemi',
+      colonne,
+      ligne: 0,
+      etat: 'indemne',
+      pv: null,
+      debout: true,
+      actif: false,
+    });
+    const tous = pions([...vue.combattants, homme(1), homme(2)]);
+    expect(new Set(tous.map((p) => p.cle)).size).toBe(4);
+    expect(tous.map((p) => p.repere)).toEqual(['K', 'GA', 'U1', 'U2']);
+    expect(legende(homme(1), 'U1')).toBe('U1 : Un homme de Rats (ennemi), indemne');
   });
 
   it('donne toutes les cases avec leur terrain et ce qui est atteignable', () => {

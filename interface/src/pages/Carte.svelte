@@ -119,7 +119,8 @@
     </Panneau>
   {:else}
     <div class="corps habillee" class:cachee={!visible} data-habillage={habillage}>
-      <svg viewBox="0 0 100 100" role="img" aria-label="La carte de la campagne">
+      <!-- Un groupe, pas une image : un lecteur d'écran ne verrait pas les quartiers, qui sont des boutons. -->
+      <svg viewBox="0 0 100 100" role="group" aria-label="La carte de la campagne">
         {#each lesHalos as h (h.nom)}
           <circle
             cx={h.x}
