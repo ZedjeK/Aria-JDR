@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { accepteLeVide, ajouter, attendUneAction, duree, etatDeLaPartie, lireMenu, type Journal } from './partie';
+import {
+  accepteLeVide,
+  ajouter,
+  attendUneAction,
+  duree,
+  etatDeLaPartie,
+  interruption,
+  lireMenu,
+  type Journal,
+} from './partie';
 
 const vide: Journal = { lignes: [], menu: null };
 
@@ -30,6 +39,15 @@ describe('la partie côté page', () => {
     j = ajouter(j, [{ n: 5, type: 'joueur', texte: 'Attaquer' }]);
     expect(j.menu).toBeNull();
     expect(j.lignes.at(-1)?.genre).toBe('joueur');
+  });
+
+  it('dit avant d’interrompre ce qui se garde et ce qui se perd', () => {
+    expect(interruption('campagne').texte).toContain('sauvegardée');
+    expect(interruption('banc').titre).toContain('qualification');
+    expect(interruption('banc').texte).toContain('perdu');
+    expect(interruption('personnage').texte).toContain('perdu');
+    // Une nature inconnue se traite comme une partie.
+    expect(interruption('')).toEqual(interruption('campagne'));
   });
 
   it('laisse valider une question du moteur qui dit « Entrée pour… » sans rien écrire', () => {

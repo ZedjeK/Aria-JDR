@@ -23,9 +23,11 @@
 
   interface Props {
     signaler: (texte: string, erreur?: boolean) => void;
+    /** Ouvre une autre page du menu. */
+    ouvrir: (page: string) => boolean;
   }
 
-  let { signaler }: Props = $props();
+  let { signaler, ouvrir }: Props = $props();
 
   let vue = $state.raw<VueCarte | null>(null);
   let choisi = $state('');
@@ -98,7 +100,7 @@
     if (!fiche || raison) return;
     try {
       await repondrePartie(`Je me rends ${fiche.pour_y_aller}.`);
-      signaler('Ton personnage se met en route : la suite est dans la page Partie.');
+      ouvrir('partie');
     } catch (e) {
       signaler(messageErreur(e), true);
     }

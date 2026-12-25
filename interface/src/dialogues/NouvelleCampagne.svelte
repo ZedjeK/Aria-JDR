@@ -173,6 +173,10 @@
     padding: 0.35rem;
     font: inherit;
   }
+  /* Le socle donne aux nombres une largeur de cinq chiffres : le texte d'aide y serait coupé. */
+  input[type='number'] {
+    width: 100%;
+  }
   .note {
     color: var(--texte-2);
     margin: 0;
