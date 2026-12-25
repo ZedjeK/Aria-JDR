@@ -81,19 +81,19 @@
 <Fenetre {logo} {familles} {pastilles} motif={motifD20}>
   {#snippet contenu(page, outils)}
     {#if page === 'campagnes'}
-      <Campagnes signaler={outils.signaler} />
+      <Campagnes signaler={outils.signaler} ouvrir={outils.ouvrir} />
     {:else if page === 'personnages'}
-      <Personnages signaler={outils.signaler} />
+      <Personnages signaler={outils.signaler} ouvrir={outils.ouvrir} />
     {:else if page === 'partie'}
       <Partie signaler={outils.signaler} />
     {:else if page === 'carte'}
-      <Carte signaler={outils.signaler} />
+      <Carte signaler={outils.signaler} ouvrir={outils.ouvrir} />
     {:else if page === 'mj'}
-      <Mj signaler={outils.signaler} />
+      <Mj signaler={outils.signaler} ouvrir={outils.ouvrir} />
     {:else if page === 'reglages-jeu'}
       <ReglagesJeu signaler={outils.signaler} />
     {:else if page === 'accueil'}
-      <Accueil identite={outils.identite} signaler={outils.signaler} />
+      <Accueil identite={outils.identite} signaler={outils.signaler} ouvrir={outils.ouvrir} />
     {/if}
   {/snippet}
 </Fenetre>

@@ -26,10 +26,20 @@ export const combatPartie = (): Promise<unknown> => invoke<unknown>('combat_part
 
 // --- La gestion : campagnes, corbeille, MJ de ce PC (appli\src\commandes_gestion.rs) ---
 
-/** Le MJ de ce PC : qualifié ou non, et le serveur llama présent ou non. */
+/** Un modèle que le jeu accepte, et s'il est dans le dossier des modèles. */
+export interface ModeleAccepte {
+  nom: string;
+  fichier: string;
+  present: boolean;
+}
+
+/** Le MJ de ce PC : qualifié ou non, le serveur llama présent ou non (`moteur` dit alors où le ranger), et les
+ * modèles que le jeu accepte. */
 export interface EtatMj {
   moteurPresent: boolean;
   moteur: string;
+  dossierModeles: string;
+  modeles: ModeleAccepte[];
   qualifie: boolean;
   modele: string;
   fichier: string;
@@ -64,6 +74,8 @@ export const jeterCampagne = (nom: string): Promise<void> => invoke<void>('jeter
 export const listerCorbeille = (): Promise<Jetee[]> => invoke<Jetee[]>('lister_corbeille');
 export const restaurerCampagne = (id: string): Promise<string> => invoke<string>('restaurer_campagne', { id });
 export const viderCorbeille = (confirme: boolean): Promise<number> => invoke<number>('vider_corbeille', { confirme });
+/** Ouvre le dossier des données dans l'Explorateur. */
+export const ouvrirDonnees = (): Promise<void> => invoke<void>('ouvrir_donnees');
 
 // --- Les réglages du jeu (appli\src\commandes_reglages.rs) ---
 
@@ -136,7 +148,6 @@ export const qualifierMj = (): Promise<void> => invoke<void>('qualifier_mj');
 export interface DescriptionPersonnage {
   id: string;
   nom: string;
-  titre: string;
   genre: string;
   parcours: string;
   cran: string;
