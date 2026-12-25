@@ -5,6 +5,10 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+### Modifié
+
+- « Désinstaller » nomme tes campagnes et tes personnages parmi ce que « Supprimer aussi mes données » efface.
+
 ## 0.4.0
 
 ### Ajouté

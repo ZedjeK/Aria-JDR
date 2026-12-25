@@ -75,6 +75,7 @@ fn main() {
             ],
         )
         .avant_ecriture(reglages_jeu::reprendre_de_la_0_3)
+        .contenu_des_donnees(&["campagnes", "personnages"])
         .preparer(|constructeur| constructeur.manage(partie::Partie::new(Arc::new(noter))))
         .empecher_mise_a_jour(|app| {
             app.try_state::<Arc<partie::Partie>>()
