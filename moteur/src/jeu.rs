@@ -1679,8 +1679,11 @@ impl NouvelleCampagne {
 pub fn choix_de(nouvelle: &NouvelleCampagne) -> Result<Choix, ErreurJeu> {
     let bibliotheque = bibliotheque::charger()?;
     let mut choix = generateur::choix_par_defaut(bibliotheque, &nouvelle.genre, "", "", None)?;
-    if !nouvelle.univers.is_empty() && !nouvelle.surprends_moi {
-        choix.nom = nouvelle.univers.clone();
+    if !nouvelle.surprends_moi {
+        // Sans nom, l'univers garde celui du genre ; le cadre et l'année écrits par le joueur valent quand même
+        if !nouvelle.univers.is_empty() {
+            choix.nom = nouvelle.univers.clone();
+        }
         choix.cadre = strip_python(&nouvelle.cadre).to_string();
         choix.annee = nouvelle.annee;
     }
@@ -1719,7 +1722,7 @@ pub fn nouvelle_campagne<'c>(
             "40 caractères au plus : des lettres sans accent, des chiffres et des tirets.".to_string(),
         ));
     };
-    if campagne::racine(&emplacements.donnees).join(&nom).exists() {
+    if campagne::nom_pris(&emplacements.donnees, &nom) {
         return Err(ErreurJeu::Refus(format!("La campagne « {nom} » existe déjà.")));
     }
     let choix = choix_de(nouvelle)?;

@@ -266,7 +266,9 @@ pub fn decrire_campagne(donnees: &Path, nom: &str) -> DescriptionCampagne {
             .as_ref()
             .and_then(|t| t.fin.as_ref())
             .and_then(|f| f.nom.clone());
-        let (etat, etape) = if partie.personnage.etat == Etat::Mort {
+        // Un point de destin peut encore sauver un mort : la partie continue (`Jeu::mort`)
+        let perdu = partie.personnage.etat == Etat::Mort && partie.personnage.points_destin == 0;
+        let (etat, etape) = if perdu {
             ("mort".to_string(), "mort".to_string())
         } else if trame::arretee(laissee.as_ref()) {
             let etape = fin.map_or_else(|| "terminée".to_string(), |f| format!("terminée ({f})"));
@@ -372,11 +374,14 @@ pub fn jeter_campagne(donnees: &Path, nom: &str, en_cours: Option<&str>) -> Resu
         .map_err(|e| format!("mise à la corbeille impossible : {e}"))
 }
 
-/// Restaure une campagne de la corbeille ; refusé si une campagne du même nom existe déjà.
-pub fn restaurer_campagne(donnees: &Path, jetee: &str) -> Result<String, String> {
+/// Restaure une campagne de la corbeille ; refusé si une campagne du même nom existe déjà, ou se crée en ce moment.
+pub fn restaurer_campagne(donnees: &Path, jetee: &str, en_cours: Option<&str>) -> Result<String, String> {
     let jetees = campagne::jetees(donnees).map_err(|e| e.to_string())?;
     if !jetees.iter().any(|j| j == jetee) {
         return Err("Cette campagne n'est pas dans la corbeille.".to_string());
+    }
+    if en_cours.is_some() && en_cours == jetee.rsplit_once('_').map(|(nom, _)| nom) {
+        return Err("Une campagne du même nom est en cours : termine la partie d'abord.".to_string());
     }
     campagne::restaurer(donnees, jetee)
         .map_err(|e| format!("restauration impossible : {e}"))?
@@ -540,6 +545,45 @@ mod tests {
     }
 
     #[test]
+    fn un_mort_qui_a_un_point_de_destin_se_reprend() {
+        use aria_moteur::personnage::DEBUTANT;
+        use aria_moteur::sauvegarde::Partie;
+        use aria_moteur::univers::univers_etalon;
+        let d = Dossier::nouveau("destin");
+        let univers = univers_etalon("cyberpunk.json", false).unwrap();
+        let mut kaito = univers
+            .creer_personnage("Netrunner", &[], DEBUTANT, &aria_moteur::demo::fiche_kaito())
+            .unwrap();
+        kaito.etat = Etat::Mort;
+        let c = Campagne::nommee(&d.0, "neo-tokyo");
+        for (points, etat) in [(1, "en-cours"), (0, "mort")] {
+            kaito.points_destin = points;
+            sauvegarde::sauvegarder(&Partie::nouvelle(kaito.clone(), univers.clone()), &c.sauvegarde())
+                .unwrap();
+            assert_eq!(decrire_campagne(&d.0, "neo-tokyo").etat, etat);
+        }
+    }
+
+    #[test]
+    fn restaurer_ne_touche_pas_a_une_campagne_qui_se_cree() {
+        let d = Dossier::nouveau("restaurer");
+        let jetee = "osaka_20261225-101500";
+        std::fs::create_dir_all(campagne::corbeille(&d.0).join(jetee)).unwrap();
+        std::fs::write(campagne::corbeille(&d.0).join(jetee).join("univers.json"), "{}").unwrap();
+        let place = campagne::racine(&d.0).join("osaka");
+        std::fs::create_dir_all(&place).unwrap();
+        std::fs::write(place.join("campagne.json"), "{}").unwrap();
+        assert!(
+            restaurer_campagne(&d.0, jetee, Some("osaka"))
+                .unwrap_err()
+                .contains("en cours")
+        );
+        // Abandonnée, elle laisse la place
+        assert_eq!(restaurer_campagne(&d.0, jetee, None).unwrap(), "osaka");
+        assert!(place.join("univers.json").is_file() && !place.join("campagne.json").exists());
+    }
+
+    #[test]
     fn le_personnage_du_jeu_se_liste_mais_ne_se_supprime_pas() {
         let d = Dossier::nouveau("personnages");
         let liste = lister_personnages(&d.0);
@@ -586,7 +630,7 @@ mod tests {
         let jetees = lister_corbeille(&d.0).unwrap();
         assert_eq!(jetees.len(), 1);
         assert_eq!(jetees[0].nom, "osaka");
-        assert_eq!(restaurer_campagne(&d.0, &jetees[0].id).unwrap(), "osaka");
+        assert_eq!(restaurer_campagne(&d.0, &jetees[0].id, None).unwrap(), "osaka");
         jeter_campagne(&d.0, "osaka", None).unwrap();
         assert!(vider_corbeille(&d.0, false).is_err());
         assert_eq!(vider_corbeille(&d.0, true).unwrap(), 1);

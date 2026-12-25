@@ -182,7 +182,7 @@ pub fn preparer_nouvelle(donnees: &Path, d: &DemandeNouvelle) -> Result<Nouvelle
     let nom = campagne::nom_valide(&d.nom).ok_or_else(|| {
         "Le nom : 40 caractères au plus, des lettres sans accent, des chiffres et des tirets.".to_string()
     })?;
-    if campagne::racine(donnees).join(&nom).exists() {
+    if campagne::nom_pris(donnees, &nom) {
         return Err(format!("La campagne « {nom} » existe déjà."));
     }
     if !GENRES.contains(&d.genre.as_str()) {
@@ -418,7 +418,12 @@ mod tests {
                 .unwrap_err()
                 .starts_with("Le nom")
         );
-        std::fs::create_dir_all(campagne::racine(&d.0).join("osaka")).unwrap();
+        // Une création arrêtée avant son univers ne bloque pas son nom
+        let osaka = campagne::racine(&d.0).join("osaka");
+        std::fs::create_dir_all(&osaka).unwrap();
+        std::fs::write(osaka.join("campagne.json"), "{}").unwrap();
+        assert!(preparer_nouvelle(&d.0, &demande("osaka")).is_ok());
+        std::fs::write(osaka.join("univers.json"), "{}").unwrap();
         assert!(
             preparer_nouvelle(&d.0, &demande("osaka"))
                 .unwrap_err()

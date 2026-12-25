@@ -81,6 +81,25 @@ pub fn noms(donnees: &Path) -> io::Result<Vec<String>> {
     Ok(noms)
 }
 
+/// Vrai si ce nom est pris par une campagne. Une création arrêtée avant son univers ne laisse que son type
+/// (`campagne.json`) : elle n'apparaît nulle part, et son nom reste libre.
+pub fn nom_pris(donnees: &Path, nom: &str) -> bool {
+    let dossier = racine(donnees).join(nom);
+    dossier.exists() && !abandonnee(&dossier)
+}
+
+/// Le dossier d'une création arrêtée avant son univers : rien d'autre que son type, ou un fichier à moitié écrit.
+fn abandonnee(dossier: &Path) -> bool {
+    const RESTES: [&str; 3] = ["campagne.json", "campagne.json.tmp", "univers.json.tmp"];
+    fs::read_dir(dossier).is_ok_and(|entrees| {
+        entrees.into_iter().all(|e| {
+            e.is_ok_and(|e| {
+                e.path().is_file() && e.file_name().to_str().is_some_and(|nom| RESTES.contains(&nom))
+            })
+        })
+    })
+}
+
 /// Une date et une heure, pour nommer une campagne jetée dans la corbeille (« nom_AAAAMMJJ-HHMMSS »).
 ///
 /// Le moteur Python prenait l'heure locale ; la bibliothèque standard de Rust ne la connaît pas : c'est à
@@ -181,8 +200,13 @@ pub fn restaurer(donnees: &Path, jetee: &str) -> io::Result<Option<String>> {
     let nom = jetee.rsplit_once('_').map_or(jetee, |(nom, _)| nom);
     verifier_composant(nom)?;
     let racine = racine(donnees);
-    if racine.join(nom).exists() {
+    if nom_pris(donnees, nom) {
         return Ok(None);
+    }
+    let place = racine.join(nom);
+    if place.exists() {
+        // une création abandonnée : rien à garder
+        fs::remove_dir_all(&place)?;
     }
     fs::create_dir_all(&racine)?;
     fs::rename(corbeille(donnees).join(jetee), racine.join(nom))?;
