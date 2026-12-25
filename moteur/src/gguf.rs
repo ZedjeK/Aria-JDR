@@ -5,7 +5,7 @@
 //! rendues en JSON, comme le `dict` de la 0.3.
 
 use std::fs::File;
-use std::io::{BufReader, Read, Seek, SeekFrom};
+use std::io::{BufReader, Read, Seek};
 use std::path::Path;
 
 use serde_json::{Map, Value, json};
@@ -71,7 +71,9 @@ impl<R: Read + Seek> Lecteur<R> {
 
     fn sauter(&mut self, n: u64) -> Result<(), GgufInvalide> {
         let decalage = i64::try_from(n).map_err(|_| GgufInvalide::Tronque)?;
-        self.f.seek(SeekFrom::Current(decalage))?;
+        // `seek` jetterait le tampon : 1 Mo relu à chaque mot d'un vocabulaire qui en compte des centaines de milliers,
+        // près d'une minute avant chaque partie. `seek_relative` avance dans ce qui est déjà lu.
+        self.f.seek_relative(decalage)?;
         Ok(())
     }
 
@@ -142,9 +144,12 @@ impl<R: Read + Seek> Lecteur<R> {
 
 /// Les métadonnées d'un fichier GGUF, clé par clé.
 pub fn lire_metadonnees(chemin: &Path) -> Result<Map<String, Value>, GgufInvalide> {
-    let fichier = File::open(chemin)?;
+    lire(File::open(chemin)?)
+}
+
+fn lire<R: Read + Seek>(source: R) -> Result<Map<String, Value>, GgufInvalide> {
     let mut l = Lecteur {
-        f: BufReader::with_capacity(1024 * 1024, fichier),
+        f: BufReader::with_capacity(1024 * 1024, source),
     };
     let magie: [u8; 4] = l.octets().map_err(|_| GgufInvalide::PasGguf)?;
     if &magie != MAGIE {
@@ -274,5 +279,49 @@ pub(crate) mod tests {
             std::fs::write(&chemin, contenu).unwrap();
             assert!(lire_metadonnees(&chemin).is_err());
         }
+    }
+
+    /// Un fichier en mémoire qui compte les octets qu'on lui lit.
+    struct Compteur(std::io::Cursor<Vec<u8>>, std::rc::Rc<std::cell::Cell<usize>>);
+
+    impl Read for Compteur {
+        fn read(&mut self, tampon: &mut [u8]) -> std::io::Result<usize> {
+            let lus = self.0.read(tampon)?;
+            self.1.set(self.1.get() + lus);
+            Ok(lus)
+        }
+    }
+
+    impl Seek for Compteur {
+        fn seek(&mut self, ou: std::io::SeekFrom) -> std::io::Result<u64> {
+            self.0.seek(ou)
+        }
+    }
+
+    #[test]
+    fn un_long_vocabulaire_ne_relit_pas_le_fichier_a_chaque_mot() {
+        let mots = 200_000_u64;
+        let mut fichier = b"GGUF".to_vec();
+        fichier.extend(3u32.to_le_bytes());
+        fichier.extend(0u64.to_le_bytes());
+        fichier.extend(1u64.to_le_bytes());
+        fichier.extend(6u64.to_le_bytes());
+        fichier.extend(b"tokens");
+        fichier.extend(TABLEAU.to_le_bytes());
+        fichier.extend(CHAINE.to_le_bytes());
+        fichier.extend(mots.to_le_bytes());
+        for _ in 0..mots {
+            fichier.extend(5u64.to_le_bytes());
+            fichier.extend(b"motif");
+        }
+        let taille = fichier.len();
+        let lus = std::rc::Rc::new(std::cell::Cell::new(0));
+        let meta = lire(Compteur(std::io::Cursor::new(fichier), lus.clone())).unwrap();
+        assert_eq!(meta["tokens"], json!({ "longueur": mots }));
+        assert!(
+            lus.get() <= taille,
+            "{} octets lus pour un fichier de {taille}",
+            lus.get()
+        );
     }
 }
