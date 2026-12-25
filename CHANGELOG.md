@@ -5,6 +5,8 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+## 0.4.1
+
 ### Ajouté
 
 - La page « MJ de ce PC » liste les modèles que le jeu accepte, avec leur nom de fichier exact, et dit lesquels sont présents.
