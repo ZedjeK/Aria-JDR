@@ -21,7 +21,8 @@ pub async fn etat_mj(etat: State<'_, Etat>) -> Result<EtatMj, String> {
         .map_err(|e| format!("lecture du MJ interrompue : {e}"))
 }
 
-/// L'Explorateur de Windows, par son chemin entier : un nom seul serait d'abord cherché à côté de l'exe du jeu.
+/// L'Explorateur de Windows, par son chemin entier : un nom seul serait d'abord cherché à côté de l'exe du jeu. À retirer
+/// quand le socle ouvrira lui-même le dossier des données (ZedjeK/Aria-Modele#524).
 fn explorateur() -> PathBuf {
     std::env::var_os("SystemRoot")
         .map(PathBuf::from)
@@ -72,8 +73,13 @@ pub fn lister_corbeille(etat: State<'_, Etat>) -> Result<Vec<Jetee>, String> {
 }
 
 #[tauri::command]
-pub fn restaurer_campagne(etat: State<'_, Etat>, id: String) -> Result<String, String> {
-    let nom = gestion::restaurer_campagne(etat.dossier.racine(), &id)?;
+pub fn restaurer_campagne(
+    etat: State<'_, Etat>,
+    partie: State<'_, Arc<Partie>>,
+    id: String,
+) -> Result<String, String> {
+    let en_cours = partie.campagne_ouverte();
+    let nom = gestion::restaurer_campagne(etat.dossier.racine(), &id, en_cours.as_deref())?;
     journal::consigner(
         &etat.dossier,
         "campagne",

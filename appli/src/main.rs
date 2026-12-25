@@ -5,6 +5,7 @@
 // Pas de console derrière la fenêtre, sauf en débogage.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod attache;
 mod commandes_demarrage;
 mod commandes_gestion;
 mod commandes_partie;
@@ -44,7 +45,18 @@ fn noter(genre: &str, bilan: &str) {
     }
 }
 
+/// Ce que la partie a pour se sauvegarder quand le jeu se ferme : le socle en donne quatre secondes en tout.
+const DELAI_DE_FERMETURE: std::time::Duration = std::time::Duration::from_secs(3);
+
+/// Chaque serveur du MJ que le jeu lance s'arrête avec lui, même s'il plante.
+fn attacher_le_serveur(processus: &std::process::Child) {
+    if let Err(erreur) = attache::au_jeu(processus) {
+        noter("mj", &format!("Serveur du MJ pas attaché au jeu : {erreur}"));
+    }
+}
+
 fn main() {
+    aria_moteur::llm::a_chaque_serveur(attacher_le_serveur);
     fenetre::lancer(
         IDENTITE,
         Appli::new(
@@ -81,6 +93,11 @@ fn main() {
         .empecher_mise_a_jour(|app| {
             app.try_state::<Arc<partie::Partie>>()
                 .and_then(|partie| partie.raison_d_attendre())
+        })
+        .avant_de_quitter(|app| {
+            if let Some(partie) = app.try_state::<Arc<partie::Partie>>() {
+                partie.fermer(DELAI_DE_FERMETURE);
+            }
         }),
     );
 }

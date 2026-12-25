@@ -11,8 +11,8 @@
     centre,
     formePion,
     hexagone,
-    initiales,
     legende,
+    pions,
     type VueCombat,
   } from '../lib/combat';
   import { habillageDe } from '../lib/carte';
@@ -32,6 +32,7 @@
 
   const habillage = $derived(habillageDe(null, reglage === 'genre' ? (vue.habillage ?? 'neon') : reglage));
   const toutes = $derived(cases(vue));
+  const tous = $derived(pions(vue.combattants));
   const cliquables = $derived(menuOuvert !== null && menuOuvert === vue.menu);
 
   function touche(evenement: KeyboardEvent, numero: number) {
@@ -44,7 +45,8 @@
 
 <div class="combat habillee" data-habillage={habillage}>
   <p class="titre">Round {vue.round} : {vue.lieu || 'combat'} ({vue.decor})</p>
-  <svg viewBox={boite(vue.largeur, vue.hauteur)} role="img" aria-label="La carte du combat">
+  <!-- Un groupe, pas une image : un lecteur d'écran ne verrait pas les destinations, qui sont des boutons. -->
+  <svg viewBox={boite(vue.largeur, vue.hauteur)} role="group" aria-label="La carte du combat">
     {#each toutes as c (c.cle)}
       <polygon
         points={hexagone(c.colonne, c.ligne)}
@@ -77,7 +79,7 @@
         </g>
       {/if}
     {/each}
-    {#each vue.combattants as c (c.nom)}
+    {#each tous as { cle, repere, combattant: c } (cle)}
       {@const [x, y] = centre(c.colonne, c.ligne)}
       {@const p = formePion(x, y, c.camp, habillage)}
       <g class={`jeton ${c.camp}`} class:a-terre={!c.debout}>
@@ -89,14 +91,14 @@
         {:else}
           <circle cx={p.x} cy={p.y} r={p.r} class="pion" />
         {/if}
-        <text {x} y={y + 0.26} text-anchor="middle" class="initiales">{initiales(c.nom)}</text>
+        <text {x} y={y + 0.26} text-anchor="middle" class="initiales">{repere}</text>
         <title>{c.nom} : {c.pv ? `${c.pv} PV, ` : ''}{c.etat}</title>
       </g>
     {/each}
   </svg>
   <ul class="liste">
-    {#each vue.combattants as c (c.nom)}
-      <li class={c.camp} class:en-jeu={c.actif}><span class="pastille"></span><span>{legende(c)}</span></li>
+    {#each tous as { cle, repere, combattant: c } (cle)}
+      <li class={c.camp} class:en-jeu={c.actif}><span class="pastille"></span><span>{legende(c, repere)}</span></li>
     {/each}
   </ul>
 </div>

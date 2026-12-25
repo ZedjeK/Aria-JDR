@@ -283,11 +283,18 @@ impl Partie {
         }
     }
 
+    /// Le jeu se ferme : arrête la partie et lui laisse `delai` pour se sauvegarder et arrêter le serveur du MJ. Quand
+    /// elle attend le joueur, c'est immédiat ; quand le MJ réfléchit, elle n'a pas le temps de finir, et la dernière
+    /// sauvegarde vaut. Vrai si elle est terminée.
+    pub fn fermer(&self, delai: Duration) -> bool {
+        if !self.active() {
+            return true;
+        }
+        self.arreter();
+        self.attendre_la_fin(delai)
+    }
+
     /// Attend que la partie se termine, `delai` au plus ; vrai si elle est terminée.
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "pour quitter proprement, quand le socle le permettra")
-    )]
     pub fn attendre_la_fin(&self, delai: Duration) -> bool {
         let e = self.verrou();
         let (e, _) = self
@@ -414,6 +421,23 @@ mod tests {
         repondre_quand(&p, "Je pars");
         assert!(p.attendre_la_fin(Duration::from_secs(2)));
         assert_eq!(p.raison_d_attendre(), None);
+    }
+
+    #[test]
+    fn fermer_le_jeu_arrete_la_partie_qui_attend_le_joueur() {
+        let p = partie();
+        assert!(p.fermer(Duration::ZERO), "rien ne tourne : rien à attendre");
+        let sauvegardee = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let temoin = Arc::clone(&sauvegardee);
+        p.demarrer("campagne", "Essai", None, move |c| {
+            let fin = c.entree("> ").map_or_else(Fin::from, |_| Fin::Terminee);
+            temoin.store(fin == Fin::Interrompue, std::sync::atomic::Ordering::SeqCst);
+            fin
+        })
+        .unwrap();
+        assert!(p.fermer(Duration::from_secs(2)));
+        assert!(sauvegardee.load(std::sync::atomic::Ordering::SeqCst));
+        assert!(!p.active());
     }
 
     #[test]

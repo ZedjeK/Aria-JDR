@@ -968,6 +968,14 @@ fn les_choix_d_une_nouvelle_campagne() {
     nouvelle.cadre = "Osaka, 2091".into();
     let choix = choix_de(&nouvelle).unwrap();
     assert!(choix.cadre == "Osaka, 2091" && choix.nom == "Osaka" && choix.genre == "Cyberpunk");
+    // sans nom d'univers, celui du genre ; le cadre et l'année du joueur ne se perdent pas
+    let sans_nom = NouvelleCampagne {
+        univers: String::new(),
+        annee: Some(2091),
+        ..nouvelle.clone()
+    };
+    let choix = choix_de(&sans_nom).unwrap();
+    assert!(choix.nom == "Cyberpunk" && choix.cadre == "Osaka, 2091" && choix.annee == Some(2091));
     nouvelle.surprends_moi = true; // le MJ propose le nom et le cadre : ceux donnés sont ignorés
     assert_eq!(choix_de(&nouvelle).unwrap().nom, "Cyberpunk");
     assert!(matches!(
@@ -999,7 +1007,9 @@ fn une_nouvelle_campagne_refuse_un_nom_pris_ou_illisible() {
         console_de(&joueur),
     );
     assert!(matches!(refus, Err(ErreurJeu::Refus(m)) if m.contains("40 caractères")));
-    Campagne::nommee(dossier.chemin(), "osaka").ouvrir().unwrap();
+    let osaka = Campagne::nommee(dossier.chemin(), "osaka");
+    osaka.ouvrir().unwrap();
+    std::fs::write(osaka.univers(), "{}").unwrap();
     let refus = nouvelle_campagne(
         &emplacements,
         &NouvelleCampagne::new("osaka", "Cyberpunk"),

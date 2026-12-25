@@ -126,6 +126,12 @@ export function etatDeLaPartie(
   return menu ? 'À toi de jouer : choisis une action (touches 1 à 9).' : 'À toi de jouer.';
 }
 
+/** Ce que dit la ligne d'état une fois l'arrêt demandé, tant que le jeu n'a pas pu s'arrêter. */
+export const arretDemande = (nature: string): string =>
+  nature === 'banc'
+    ? 'Arrêt demandé : la qualification s’arrête à la fin de la situation en cours.'
+    : 'Arrêt demandé : le jeu s’arrête dès que le MJ a fini ce qu’il fait (dix minutes au plus).';
+
 /** Ce que le jeu demande avant d'interrompre : le titre du dialogue, et ce qui se garde ou se perd. */
 export interface Interruption {
   titre: string;

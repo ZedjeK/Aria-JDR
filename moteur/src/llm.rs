@@ -11,6 +11,7 @@
 use std::fs::File;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
@@ -107,6 +108,16 @@ pub fn requete(messages: &[Value], options: &Options<'_>) -> Value {
     corps
 }
 
+/// Ce que l'appli fait de chaque serveur, sitôt lancé.
+static A_CHAQUE_SERVEUR: OnceLock<fn(&Child)> = OnceLock::new();
+
+/// Donne à l'appli chaque serveur que le jeu lance : elle l'attache à sa propre vie, car [`Serveur`] n'est pas lâché
+/// quand le processus du jeu finit d'un coup (fenêtre fermée en pleine partie, plantage). Le moteur, lui, n'appelle
+/// pas Windows. À dire une fois, au lancement ; un second appel ne change rien.
+pub fn a_chaque_serveur(faire: fn(&Child)) {
+    let _ = A_CHAQUE_SERVEUR.set(faire);
+}
+
 /// Un serveur llama lancé par le jeu, arrêté quand il est lâché.
 #[derive(Debug)]
 pub struct Serveur {
@@ -177,6 +188,9 @@ impl Serveur {
         let processus = commande
             .spawn()
             .map_err(|e| ErreurLLM::Lancement(e.to_string()))?;
+        if let Some(faire) = A_CHAQUE_SERVEUR.get() {
+            faire(&processus);
+        }
         self.processus = Some(processus);
         let limite = Instant::now() + Duration::from_secs(DELAI_CHARGEMENT);
         let sante = format!("{}/health", self.url());

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   accepteLeVide,
   ajouter,
+  arretDemande,
   attendUneAction,
   duree,
   etatDeLaPartie,
@@ -48,6 +49,11 @@ describe('la partie côté page', () => {
     expect(interruption('personnage').texte).toContain('perdu');
     // Une nature inconnue se traite comme une partie.
     expect(interruption('')).toEqual(interruption('campagne'));
+  });
+
+  it('dit que l’arrêt est demandé, et ce qu’il attend', () => {
+    expect(arretDemande('banc')).toContain('situation en cours');
+    expect(arretDemande('campagne')).toContain('le MJ');
   });
 
   it('laisse valider une question du moteur qui dit « Entrée pour… » sans rien écrire', () => {

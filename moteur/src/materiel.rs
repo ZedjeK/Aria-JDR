@@ -3,6 +3,7 @@
 //! Sert à choisir le modèle du MJ et ses réglages (voir `optimiseur`). L'empreinte du PC permet de savoir quand
 //! refaire la qualification : si la carte graphique change, le profil enregistré ne vaut plus.
 
+use std::path::PathBuf;
 use std::process::Command;
 
 pub const MIO: u64 = 1024 * 1024;
@@ -66,8 +67,35 @@ pub fn lire_nvidia_smi(sortie: &str) -> Vec<CarteGraphique> {
         .collect()
 }
 
+/// `nvidia-smi` par son chemin entier : un nom seul serait d'abord cherché à côté de l'exe du jeu. Le pilote le pose dans
+/// `System32`, ou dans son propre dossier quand il est ancien. `None` : pas de carte NVIDIA.
+#[cfg(windows)]
+fn nvidia_smi() -> Option<PathBuf> {
+    let dossier = |variable: &str, defaut: &str| {
+        std::env::var_os(variable)
+            .map(PathBuf::from)
+            .filter(|p| p.is_absolute())
+            .unwrap_or_else(|| PathBuf::from(defaut))
+    };
+    [
+        dossier("SystemRoot", r"C:\Windows").join("System32"),
+        dossier("ProgramFiles", r"C:\Program Files").join(r"NVIDIA Corporation\NVSMI"),
+    ]
+    .into_iter()
+    .map(|d| d.join("nvidia-smi.exe"))
+    .find(|p| p.is_file())
+}
+
+#[cfg(not(windows))]
+fn nvidia_smi() -> Option<PathBuf> {
+    Some(PathBuf::from("nvidia-smi"))
+}
+
 fn cartes() -> Vec<CarteGraphique> {
-    let mut commande = Command::new("nvidia-smi");
+    let Some(programme) = nvidia_smi() else {
+        return Vec::new();
+    };
+    let mut commande = Command::new(programme);
     commande.args([
         "--query-gpu=name,memory.total,memory.free",
         "--format=csv,noheader,nounits",
@@ -80,7 +108,7 @@ fn cartes() -> Vec<CarteGraphique> {
     }
     match commande.output() {
         Ok(sortie) => lire_nvidia_smi(&String::from_utf8_lossy(&sortie.stdout)),
-        // nvidia-smi absent : pas de carte NVIDIA.
+        // nvidia-smi ne se lance pas : comme s'il n'y avait pas de carte NVIDIA.
         Err(_) => Vec::new(),
     }
 }
