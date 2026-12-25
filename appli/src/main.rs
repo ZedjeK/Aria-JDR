@@ -5,7 +5,6 @@
 // Pas de console derrière la fenêtre, sauf en débogage.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod attache;
 mod commandes_demarrage;
 mod commandes_gestion;
 mod commandes_partie;
@@ -18,6 +17,7 @@ mod reglages_jeu;
 use std::sync::Arc;
 
 use aria_coeur::donnees::Dossier;
+use aria_coeur::enfants;
 use aria_coeur::fenetre::{self, Appli};
 use aria_coeur::identite::Identite;
 use aria_coeur::journal;
@@ -50,8 +50,8 @@ const DELAI_DE_FERMETURE: std::time::Duration = std::time::Duration::from_secs(3
 
 /// Chaque serveur du MJ que le jeu lance s'arrête avec lui, même s'il plante.
 fn attacher_le_serveur(processus: &std::process::Child) {
-    if let Err(erreur) = attache::au_jeu(processus) {
-        noter("mj", &format!("Serveur du MJ pas attaché au jeu : {erreur}"));
+    if let Err(erreur) = enfants::attacher(processus) {
+        noter("mj", &format!("Serveur du MJ : {erreur}"));
     }
 }
 
@@ -79,7 +79,6 @@ fn main() {
                 commandes_gestion::lister_corbeille,
                 commandes_gestion::restaurer_campagne,
                 commandes_gestion::vider_corbeille,
-                commandes_gestion::ouvrir_donnees,
                 commandes_gestion::options_creation,
                 commandes_gestion::lister_personnages,
                 commandes_gestion::supprimer_personnage,

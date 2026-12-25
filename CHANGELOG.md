@@ -5,6 +5,16 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+### Ajouté
+
+- Les Paramètres montrent le chemin du dossier des données et l'ouvrent dans l'Explorateur.
+
+### Corrigé
+
+- Une page dont l'affichage échoue le dit et se recharge : elle se vidait sans un mot.
+- Le journal ne perd plus de ligne quand une mise à jour relance le jeu, dès que les deux versions ont ce correctif.
+- « Ouvrir le dossier des données » marche aussi quand son chemin a une virgule, et dit si le dossier a disparu.
+
 ## 0.4.1
 
 ### Ajouté

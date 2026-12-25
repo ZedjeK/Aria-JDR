@@ -23,7 +23,6 @@ const COMMANDES_APPLI: &[&str] = &[
     "lister_corbeille",
     "restaurer_campagne",
     "vider_corbeille",
-    "ouvrir_donnees",
     "options_creation",
     "nouveau_personnage",
     "nouvelle_campagne",
