@@ -8,13 +8,28 @@ sont dans `docs/releases/`.
 ### Ajouté
 
 - Le Journal note quand la réflexion du MJ a été coupée par son budget et sa narration redemandée : une fuite de son raisonnement dans le texte se comprend ainsi après la partie.
+- `tools\proteger-depot.ps1`, repris du dépôt modèle : il pose et relit les protections GitHub du dépôt (fusion en squash, rulesets de la branche par défaut et des tags `v*`, check `tests` exigé, règle CodeQL, signalement privé, alertes et correctifs Dependabot, secret scanning, releases immuables, actions épinglées par SHA), après avoir enregistré l'état d'avant dans `.work\`.
+- `.github/release.yml` : les notes générées par GitHub rangent les PR par label de type (Nouveautés, Corrections, Sécurité, Dépendances, Documentation, CI et outils du dépôt, Autres changements).
+- Le modèle de PR (`.github/pull_request_template.md`) et les formulaires d'issue (`.github/ISSUE_TEMPLATE/` : bug, idée ; les failles passent par le signalement privé), repris du dépôt modèle.
+- `tools\proteger-depot.ps1` crée aussi les labels de type qui manquent (repris du dépôt modèle).
+- `.github/release-notes.md`, le modèle des notes de version auquel renvoyaient `docs/releases/LISEZ-MOI.md` et `tools/verifier-release.ps1` sans qu'il existe.
 
 ### Modifié
 
+- **Le jeu est réécrit en Rust**, sur la stack commune des applis Aria (Rust, Tauri 2, Svelte 5) et le socle du dépôt modèle : le moteur dans `moteur\` (règles, dés, combat et son IA, monde vivant, aléatoire, économie, univers et générateur, création, amorce, mémoire, MJ et ses outils, bancs, démo, simulateur), l'exe dans `appli\`, l'interface dans `interface\`. Les règles, le banc, les prompts et le format des campagnes sont ceux de la 0.3 : les tests de la 0.3 sont traduits, et à graine égale les deux moteurs tirent les mêmes dés, envoient au MJ les mêmes requêtes et écrivent les mêmes sauvegardes (vérifié sur des mondes, des combats menés par le code ou par le menu, les 88 situations du banc et trois parties complètes).
+- **Le jeu s'ouvre dans sa fenêtre**, et non plus dans le navigateur : plus de serveur web local (`127.0.0.1:8420`), ni de jeton d'instance. Il s'installe dans `%USERPROFILE%\.Aria-JDR\programme`, se met à jour et se désinstalle comme toute appli Aria (`docs/GUIDE.md`) ; le Journal, les Paramètres, l'export du diagnostic et la restauration des sauvegardes viennent du socle.
+- Les pages : Accueil (le MJ de ce PC, la démo sans MJ), Campagnes (et la corbeille), Personnages, Partie (d'où l'on commence une campagne, en reprend une ou crée un personnage), Carte, MJ de ce PC (et sa qualification), Réglages du jeu (le combat à pied, l'habillage des cartes). Les pastilles du haut disent si un MJ est qualifié et où en est la partie.
+- Le serveur llama et les modèles se rangent de préférence dans le dossier commun des applis Aria, `%USERPROFILE%\.Aria\moteurs\llama-prism\<version>\` et `%USERPROFILE%\.Aria\modeles\` (décision 0009) ; `%USERPROFILE%\Aria-LLM` reste lu à défaut.
+- Arrêter une partie (« Interrompre la partie ») la sauvegarde avant de la fermer ; la 0.3 ne sauvegardait qu'après chaque action.
+- La météo chiffre ce qui restait une consigne au MJ (REGLES.md 15.3) : suivre une piste −20 sous la pluie et +10 dans la neige (case `piste` de `test_competence`) ; 1 point de dégâts par période passée dehors sans armure sous la pluie acide (case `dehors` d'`avancer_temps`) ; −10 à chacun de ceux qui courent dans une poursuite à pied sous la neige (case `dehors` de `debut_poursuite`) ; un repos pris dehors pendant la canicule ne rend rien (case `dehors` de `repos`).
+- Un lieu caché ne se révèle plus sur n'importe quelle Investigation réussie : il faut que le personnage fouille le quartier pour y trouver un lieu, une personne ou une rumeur (case `fouille_quartier` de `test_competence`, REGLES.md 15.4).
+- Un véhicule tout-terrain ou blindé qui rate son test devant un barrage force le passage : il n'est pas bloqué, mais prend −20 au jet opposé (REGLES.md 12.3).
+- Le prompt du MJ dit quand cocher ces cases. Au banc, deux situations de plus (suivre une piste sous la pluie, ratisser un quartier) : 88 situations dont 23 pièges.
 - Interrompre la partie pendant un combat à pied ne le fait plus disparaître : à la reprise, il recommence au début de ton dernier tour, avec ta fiche telle qu'elle était à ce moment-là (REGLES.md 7.8). Le combat classique, mené par le MJ, reste perdu à l'interruption, comme avant.
-- Le socle des applis Aria passe de la 2.3.0 à la 2.20.0, avec son contrat, ses scripts et ses workflows. Lancer l'exe d'un zip pendant que le jeu est ouvert demande de le quitter d'abord ; « Annuler » à la proposition d'installation ne laisse plus de dossier derrière lui ; une mise à jour montre sa progression et s'annule, et une mise à jour ratée ne fait plus perdre la version gardée ; les réglages ne reviennent plus à leur valeur d'origine quand un autre programme tient leur fichier ; le bilan de la désinstallation nomme les dossiers que le jeu garde ; le fond montre une image immobile quand Windows demande moins d'animations.
+- Depuis les premiers essais de la 0.4, le socle des applis Aria passe de la 2.3.0 à la 2.21.0, avec son contrat, ses scripts et ses workflows. Lancer l'exe d'un zip pendant que le jeu est ouvert demande de le quitter d'abord ; « Annuler » à la proposition d'installation ne laisse plus de dossier derrière lui ; une mise à jour montre sa progression et s'annule, et une mise à jour ratée ne fait plus perdre la version gardée ; les réglages ne reviennent plus à leur valeur d'origine quand un autre programme tient leur fichier ; le bilan de la désinstallation nomme les dossiers que le jeu garde ; le fond montre une image immobile quand Windows demande moins d'animations ; le Journal ne note plus le nom d'un fichier restauré ; dans une petite fenêtre, le titre et les boutons d'un dialogue restent en vue.
 - Nouveau logo : la cartouche de la famille Aria, avec un d20 en symbole.
 - Le fond animé fait rouler des d20, comme le dit la fiche.
+- La 0.3 en Python passe dans `python\` (moteur, interface web, tests), où elle reste la référence ; ses tests tournent dans un workflow à part (`python.yml`). Les prompts du MJ passent dans `prompts\`, à la racine, à côté des univers et de la bibliothèque, communs aux deux moteurs.
 
 ### Corrigé
 
@@ -27,40 +42,12 @@ sont dans `docs/releases/`.
 - Pendant un combat, le MJ reçoit les positions de fin de round, en mots, avec la consigne de s'y tenir et de ne jamais raconter une blessure plus grave que l'état que donne le moteur.
 - Quand plusieurs versions du serveur llama sont rangées dans le dossier commun, le jeu lance la plus récente : il comparait leurs numéros comme du texte et pouvait préférer `b9999` à `b12128`.
 - Les réglages du combat à pied et l'habillage des cartes de la 0.3 passent dans la 0.4 : ils revenaient à leur valeur d'origine dès la fermeture de l'assistant du premier lancement. Si un essai de la 0.4 les a déjà perdus, restaure la plus ancienne copie de `reglages.json` dans la page « Journal » (« Sauvegardes »), puis relance le jeu : ils reviennent, et l'assistant du premier lancement se rouvre une fois.
-
-## 0.4.0-essai.1
-
-Version d'essai de la 0.4, publiée en préversion (décision 0014) : à jouer en vrai avant de publier la 0.4.0.
-
-### Ajouté
-
-- `tools\proteger-depot.ps1`, repris du dépôt modèle : il pose et relit les protections GitHub du dépôt (fusion en squash, rulesets de la branche par défaut et des tags `v*`, check `tests` exigé, règle CodeQL, signalement privé, alertes et correctifs Dependabot, secret scanning, releases immuables, actions épinglées par SHA), après avoir enregistré l'état d'avant dans `.work\`.
-- `.github/release.yml` : les notes générées par GitHub rangent les PR par label de type (Nouveautés, Corrections, Sécurité, Dépendances, Documentation, CI et outils du dépôt, Autres changements).
-- Le modèle de PR (`.github/pull_request_template.md`) et les formulaires d'issue (`.github/ISSUE_TEMPLATE/` : bug, idée ; les failles passent par le signalement privé), repris du dépôt modèle.
-- `tools\proteger-depot.ps1` crée aussi les labels de type qui manquent (repris du dépôt modèle).
-- `.github/release-notes.md`, le modèle des notes de version auquel renvoyaient `docs/releases/LISEZ-MOI.md` et `tools/verifier-release.ps1` sans qu'il existe.
-
-### Modifié
-
-- **Le jeu est réécrit en Rust**, sur la stack commune des applis Aria (Rust, Tauri 2, Svelte 5) et le socle 2.3.0 du dépôt modèle : le moteur dans `moteur\` (règles, dés, combat et son IA, monde vivant, aléatoire, économie, univers et générateur, création, amorce, mémoire, MJ et ses outils, bancs, démo, simulateur), l'exe dans `appli\`, l'interface dans `interface\`. Les règles, le banc, les prompts et le format des campagnes sont ceux de la 0.3 : les tests de la 0.3 sont traduits, et à graine égale les deux moteurs tirent les mêmes dés, envoient au MJ les mêmes requêtes et écrivent les mêmes sauvegardes (vérifié sur des mondes, des combats menés par le code ou par le menu, les 88 situations du banc et trois parties complètes). La version passe à 0.4.0, pas encore publiée.
-- **Le jeu s'ouvre dans sa fenêtre**, et non plus dans le navigateur : plus de serveur web local (`127.0.0.1:8420`), ni de jeton d'instance. Il s'installe dans `%USERPROFILE%\.Aria-JDR\programme`, se met à jour et se désinstalle comme toute appli Aria (`docs/GUIDE.md`) ; le Journal, les Paramètres, l'export du diagnostic et la restauration des sauvegardes viennent du socle.
-- Les pages : Accueil (le MJ de ce PC, la démo sans MJ), Campagnes (et la corbeille), Personnages, Partie (d'où l'on commence une campagne, en reprend une ou crée un personnage), Carte, MJ de ce PC (et sa qualification), Réglages du jeu (le combat à pied, l'habillage des cartes). Les pastilles du haut disent si un MJ est qualifié et où en est la partie.
-- Le serveur llama et les modèles se rangent de préférence dans le dossier commun des applis Aria, `%USERPROFILE%\.Aria\moteurs\llama-prism\<version>\` et `%USERPROFILE%\.Aria\modeles\` (décision 0009) ; `%USERPROFILE%\Aria-LLM` reste lu à défaut.
-- Arrêter une partie (« Interrompre la partie ») la sauvegarde avant de la fermer ; la 0.3 ne sauvegardait qu'après chaque action.
-- La 0.3 en Python passe dans `python\` (moteur, interface web, tests), où elle reste la référence ; ses tests tournent dans un workflow à part (`python.yml`). Les prompts du MJ passent dans `prompts\`, à la racine, à côté des univers et de la bibliothèque, communs aux deux moteurs.
+- Requalifier le MJ seul (`python -m aria.banc`) effaçait du profil le budget du générateur, mesuré par son propre banc : le jeu créait alors univers, personnages et amorces avec le budget du MJ, sans mesure. Le budget du générateur est désormais gardé quand le modèle et la carte graphique ne changent pas, et le banc dit sinon de relancer celui du générateur.
 
 ### Retiré
 
 - Le menu en console (`python -m aria`) et les options de la ligne de commande (`aria.jeu --campagne…`, `aria.banc --tous`, `--budgets`) : tout se fait dans la fenêtre. Ils restent dans `python\` pour la 0.3.
 - L'exe PyInstaller, qui se décompressait dans `cache\` à chaque lancement.
-- La météo chiffre ce qui restait une consigne au MJ (REGLES.md 15.3) : suivre une piste −20 sous la pluie et +10 dans la neige (case `piste` de `test_competence`) ; 1 point de dégâts par période passée dehors sans armure sous la pluie acide (case `dehors` d'`avancer_temps`) ; −10 à chacun de ceux qui courent dans une poursuite à pied sous la neige (case `dehors` de `debut_poursuite`) ; un repos pris dehors pendant la canicule ne rend rien (case `dehors` de `repos`).
-- Un lieu caché ne se révèle plus sur n'importe quelle Investigation réussie : il faut que le personnage fouille le quartier pour y trouver un lieu, une personne ou une rumeur (case `fouille_quartier` de `test_competence`, REGLES.md 15.4).
-- Un véhicule tout-terrain ou blindé qui rate son test devant un barrage force le passage : il n'est pas bloqué, mais prend −20 au jet opposé (REGLES.md 12.3).
-- Le prompt du MJ dit quand cocher ces cases. Au banc, deux situations de plus (suivre une piste sous la pluie, ratisser un quartier) : 88 situations dont 23 pièges.
-
-### Corrigé
-
-- Requalifier le MJ seul (`python -m aria.banc`) effaçait du profil le budget du générateur, mesuré par son propre banc : le jeu créait alors univers, personnages et amorces avec le budget du MJ, sans mesure. Le budget du générateur est désormais gardé quand le modèle et la carte graphique ne changent pas, et le banc dit sinon de relancer celui du générateur.
 
 ## 0.3.0
 
