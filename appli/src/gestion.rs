@@ -58,9 +58,26 @@ fn moteur_commun(commun: &Path) -> Option<PathBuf> {
         .map(|(_, serveur)| serveur)
 }
 
+/// Le serveur à lancer : le plus récent du dossier commun, sinon celui de la 0.3 (`ancien`). Sans serveur nulle part,
+/// c'est l'endroit conseillé pour le ranger, que l'interface montre : « <version> » y reste à remplacer.
+fn serveur(commun: &Path, ancien: &Path) -> PathBuf {
+    let de_la_0_3 = ancien.join("llama-prism").join("llama-server.exe");
+    if let Some(recent) = moteur_commun(commun) {
+        recent
+    } else if de_la_0_3.is_file() {
+        de_la_0_3
+    } else {
+        commun
+            .join("moteurs")
+            .join("llama-prism")
+            .join("<version>")
+            .join("llama-server.exe")
+    }
+}
+
 /// Le dossier des modèles, entre le commun et celui de la 0.3 : d'abord celui qui tient le modèle retenu par le
-/// banc, sinon celui qui tient un modèle du catalogue, sinon le commun s'il existe. Un dossier commun rempli par une
-/// autre appli Aria, sans aucun modèle du jeu, ne cache donc pas ceux de la 0.3.
+/// banc, sinon celui qui tient un modèle du catalogue, sinon le commun (sauf si seul l'ancien existe). Un dossier
+/// commun rempli par une autre appli Aria, sans aucun modèle du jeu, ne cache donc pas ceux de la 0.3.
 fn dossier_des_modeles(commun: &Path, ancien: &Path, retenu: Option<&str>) -> PathBuf {
     let choix = [commun, ancien];
     let tient = |fichier: &str| choix.iter().find(|d| d.join(fichier).is_file());
@@ -74,7 +91,15 @@ fn dossier_des_modeles(commun: &Path, ancien: &Path, retenu: Option<&str>) -> Pa
         })
         .or_else(|| CATALOGUE.iter().find_map(|m| tient(m.fichier)))
         .map_or_else(
-            || if commun.is_dir() { commun } else { ancien }.to_path_buf(),
+            || {
+                // Rien de connu : là où ranger un modèle, c'est-à-dire le commun, sauf si seul l'ancien existe.
+                if ancien.is_dir() && !commun.is_dir() {
+                    ancien
+                } else {
+                    commun
+                }
+                .to_path_buf()
+            },
             |d| d.to_path_buf(),
         )
 }
@@ -92,10 +117,29 @@ pub fn emplacements(retenu: Option<&str>) -> Emplacements {
     let profil = profil_utilisateur();
     let commun = profil.join(".Aria");
     let ancien = profil.join("Aria-LLM");
-    let moteur =
-        moteur_commun(&commun).unwrap_or_else(|| ancien.join("llama-prism").join("llama-server.exe"));
+    let moteur = serveur(&commun, &ancien);
     let modeles = dossier_des_modeles(&commun.join("modeles"), &ancien.join("modeles"), retenu);
     Emplacements { moteur, modeles }
+}
+
+/// Un modèle que le jeu accepte, et s'il est dans le dossier des modèles.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct ModeleAccepte {
+    pub nom: &'static str,
+    pub fichier: &'static str,
+    pub present: bool,
+}
+
+/// Les modèles que le jeu accepte, du meilleur au plus léger, avec ceux qui sont dans `dossier`.
+fn modeles_acceptes(dossier: &Path) -> Vec<ModeleAccepte> {
+    CATALOGUE
+        .iter()
+        .map(|m| ModeleAccepte {
+            nom: m.nom,
+            fichier: m.fichier,
+            present: dossier.join(m.fichier).is_file(),
+        })
+        .collect()
 }
 
 /// Ce que l'interface sait du MJ de ce PC.
@@ -104,6 +148,8 @@ pub fn emplacements(retenu: Option<&str>) -> Emplacements {
 pub struct EtatMj {
     pub moteur_present: bool,
     pub moteur: String,
+    pub dossier_modeles: String,
+    pub modeles: Vec<ModeleAccepte>,
     pub qualifie: bool,
     pub modele: String,
     pub fichier: String,
@@ -130,6 +176,8 @@ pub fn etat_mj(donnees: &Path) -> EtatMj {
     let mut etat = EtatMj {
         moteur_present: lieux.moteur.is_file(),
         moteur: lieux.moteur.display().to_string(),
+        dossier_modeles: lieux.modeles.display().to_string(),
+        modeles: modeles_acceptes(&lieux.modeles),
         qualifie: false,
         modele: String::new(),
         fichier: String::new(),
@@ -349,7 +397,6 @@ pub struct DescriptionPersonnage {
     /// Le nom de son fichier, « livre » pour celui qui vient avec le jeu.
     pub id: String,
     pub nom: String,
-    pub titre: String,
     pub genre: String,
     pub parcours: String,
     pub cran: String,
@@ -364,7 +411,6 @@ pub fn lister_personnages(donnees: &Path) -> Vec<DescriptionPersonnage> {
         .map(|p| DescriptionPersonnage {
             id: identifiant(p),
             nom: p.nom(),
-            titre: p.titre(),
             genre: p.genre.clone(),
             parcours: p.parcours.clone(),
             cran: p.cran(),
@@ -459,7 +505,38 @@ mod tests {
     fn sans_dossier_commun_les_modeles_restent_ceux_de_la_0_3() {
         let d = Dossier::nouveau("sans-commun");
         let (commun, ancien) = (d.0.join("commun"), d.0.join("ancien"));
+        // Aucun des deux n'existe : le commun, où ranger un modèle.
+        assert_eq!(dossier_des_modeles(&commun, &ancien, None), commun);
+        std::fs::create_dir_all(&ancien).unwrap();
         assert_eq!(dossier_des_modeles(&commun, &ancien, None), ancien);
+    }
+
+    #[test]
+    fn sans_serveur_l_endroit_conseille_est_le_dossier_commun() {
+        let d = Dossier::nouveau("serveur-absent");
+        let (commun, ancien) = (d.0.join(".Aria"), d.0.join("Aria-LLM"));
+        let conseille = serveur(&commun, &ancien);
+        assert!(conseille.starts_with(&commun) && !conseille.is_file());
+        // Celui de la 0.3 sert tant que le commun n'en a pas.
+        let de_la_0_3 = ancien.join("llama-prism").join("llama-server.exe");
+        std::fs::create_dir_all(de_la_0_3.parent().unwrap()).unwrap();
+        std::fs::write(&de_la_0_3, b"x").unwrap();
+        assert_eq!(serveur(&commun, &ancien), de_la_0_3);
+        let recent = commun.join("moteurs").join("llama-prism").join("b12128");
+        std::fs::create_dir_all(&recent).unwrap();
+        std::fs::write(recent.join("llama-server.exe"), b"x").unwrap();
+        assert_eq!(serveur(&commun, &ancien), recent.join("llama-server.exe"));
+    }
+
+    #[test]
+    fn les_modeles_acceptes_disent_lesquels_sont_la() {
+        let d = Dossier::nouveau("modeles-acceptes");
+        assert!(modeles_acceptes(&d.0.join("absent")).iter().all(|m| !m.present));
+        std::fs::write(d.0.join(CATALOGUE[0].fichier), b"x").unwrap();
+        std::fs::write(d.0.join("inconnu.gguf"), b"x").unwrap();
+        let liste = modeles_acceptes(&d.0);
+        assert_eq!(liste.len(), CATALOGUE.len());
+        assert!(liste[0].present && liste[1..].iter().all(|m| !m.present));
     }
 
     #[test]

@@ -4,7 +4,7 @@
   joueur ont écrit n'entre dans du HTML : du texte seulement.
 -->
 <script lang="ts">
-  import { ASavoir, Bouton, Panneau, messageErreur } from 'aria-interface';
+  import { ASavoir, Bouton, Dialogue, Panneau, messageErreur } from 'aria-interface';
   import {
     arreterPartie,
     combatPartie,
@@ -19,6 +19,7 @@
   import CarteCombat from '../composants/CarteCombat.svelte';
   import NouveauPersonnage from '../dialogues/NouveauPersonnage.svelte';
   import NouvelleCampagne from '../dialogues/NouvelleCampagne.svelte';
+  import { seReprend } from '../lib/campagnes';
   import { lireVue as lireCombat, type VueCombat } from '../lib/combat';
   import {
     accepteLeVide,
@@ -26,6 +27,7 @@
     attendUneAction,
     duree,
     etatDeLaPartie,
+    interruption,
     type Journal,
     type OptionMenu,
   } from '../lib/partie';
@@ -54,12 +56,14 @@
   let dialogue = $state<'campagne' | 'personnage' | null>(null);
   let campagnes = $state.raw<DescriptionCampagne[]>([]);
   let occupe = $state(false);
+  let aInterrompre = $state(false);
 
   const menu = $derived(attend !== null ? journal.menu : null);
   const libre = $derived(attend !== null && menu === null);
   /** « Entrée pour… » : on peut répondre sans rien écrire. */
   const videPermis = $derived(libre && accepteLeVide(attend));
   const etat = $derived(etatDeLaPartie(actif, attend, menu, nature, dernier));
+  const question = $derived(interruption(nature));
   const travaille = $derived(actif && attend === null);
   const indication = $derived(
     attend === null || menu ? '' : attend.trim() === '>' ? 'Écris ce que fait ton personnage' : attend.trim(),
@@ -78,8 +82,11 @@
       try {
         habillage = (await lireReglagesJeu()).cartes.habillage;
         const e = await etatPartie();
+        if (!vivant) return;
         titre = e.titre;
         nature = e.nature;
+        // Sans attendre le premier message : une qualification ne dit rien le temps de charger le modèle.
+        actif = e.actif;
         while (vivant) {
           const lot = await evenementsPartie(dernier, 20_000);
           if (!vivant) break;
@@ -96,6 +103,8 @@
           combat = lot.actif ? lireCombat(await combatPartie()) : null;
           defiler(enBas);
           if (!lot.actif) {
+            // Finie pendant que la question était posée : elle ne vaut pas pour la suivante.
+            aInterrompre = false;
             // Pas de partie : on regarde de temps en temps si une autre a démarré.
             await new Promise((r) => setTimeout(r, 2000));
             const e2 = await etatPartie();
@@ -153,7 +162,8 @@
   }
 
   function touche(evenement: KeyboardEvent) {
-    if (!menu || evenement.altKey || evenement.ctrlKey || evenement.metaKey) return;
+    // Un dialogue ouvert garde le clavier : un chiffre ne joue pas le tour derrière lui.
+    if (!menu || aInterrompre || evenement.altKey || evenement.ctrlKey || evenement.metaKey) return;
     const n = Number.parseInt(evenement.key, 10);
     const option = Number.isInteger(n) ? menu.options[n - 1] : undefined;
     if (option) {
@@ -167,7 +177,7 @@
     if (actif) return;
     void (async () => {
       try {
-        campagnes = (await listerCampagnes()).filter((c) => c.lisible && c.etat !== 'terminee' && c.etat !== 'mort');
+        campagnes = (await listerCampagnes()).filter(seReprend);
       } catch (e) {
         signaler(messageErreur(e), true);
       }
@@ -203,6 +213,7 @@
   }
 
   async function interrompre() {
+    aInterrompre = false;
     try {
       await arreterPartie();
     } catch (e) {
@@ -227,7 +238,9 @@
       {#each journal.lignes as ligne (ligne.n)}
         <p class={ligne.genre}>{ligne.texte}</p>
       {:else}
-        <p class="vide">Aucune partie n'est ouverte : commence ou reprends une campagne.</p>
+        <p class="vide">
+          {actif ? 'Ça démarre…' : "Aucune partie n'est ouverte : commence ou reprends une campagne."}
+        </p>
       {/each}
     </div>
 
@@ -280,10 +293,22 @@
       {etat}{#if travaille}&nbsp;Depuis {duree(maintenant - depuis)}.{/if}
     </p>
     {#if actif}
-      <Bouton genre="discret" onclick={interrompre}>Interrompre la partie</Bouton>
+      <Bouton genre="discret" onclick={() => (aInterrompre = true)}>
+        {nature === 'banc' ? 'Interrompre la qualification' : 'Interrompre la partie'}
+      </Bouton>
     {/if}
   </Panneau>
 </div>
+
+{#if aInterrompre && actif}
+  <Dialogue titre={question.titre} fermer={() => (aInterrompre = false)}>
+    <p>{question.texte}</p>
+    {#snippet pied()}
+      <Bouton genre="discret" onclick={() => (aInterrompre = false)}>Continuer</Bouton>
+      <Bouton genre="principal" onclick={() => void interrompre()}>Interrompre</Bouton>
+    {/snippet}
+  </Dialogue>
+{/if}
 
 {#if dialogue === 'campagne'}
   <NouvelleCampagne fermer={() => (dialogue = null)} demarree={() => void demarree()} />

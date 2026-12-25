@@ -5,9 +5,24 @@ sont dans `docs/releases/`.
 
 ## Non publié
 
+### Ajouté
+
+- La page « MJ de ce PC » liste les modèles que le jeu accepte, avec leur nom de fichier exact, et dit lesquels sont présents.
+
 ### Modifié
 
 - « Désinstaller » nomme tes campagnes et tes personnages parmi ce que « Supprimer aussi mes données » efface.
+
+### Corrigé
+
+- « Interrompre la partie » demande confirmation, comme dans la 0.3, et dit ce qui se garde ou se perd : un clic de travers pouvait arrêter une qualification de plus d'une heure.
+- La démo, la qualification, la création d'un personnage et « S'y rendre » ouvrent la page Partie, comme dans la 0.3.
+- La page Partie dit tout de suite qu'une qualification tourne : elle affichait « Aucune partie n'est ouverte » le temps de charger le modèle.
+- Une campagne se reprend aussi depuis la page Campagnes, comme dans la 0.3.
+- « Ouvrir le dossier des données », perdu depuis la 0.3, revient dans la page Campagnes : la mémoire de tes campagnes s'y lit et s'y retouche.
+- Sans serveur du MJ, le jeu montre où le ranger, dans le dossier commun, au lieu de l'emplacement de la 0.3.
+- Nouvelle campagne : le champ de l'année n'est plus trop étroit pour son texte d'aide.
+- Personnages : la ligne d'un personnage ne répète plus son nom, son genre et « livré avec le jeu ».
 
 ## 0.4.0
 

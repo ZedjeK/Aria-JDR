@@ -125,3 +125,37 @@ export function etatDeLaPartie(
   }
   return menu ? 'À toi de jouer : choisis une action (touches 1 à 9).' : 'À toi de jouer.';
 }
+
+/** Ce que le jeu demande avant d'interrompre : le titre du dialogue, et ce qui se garde ou se perd. */
+export interface Interruption {
+  titre: string;
+  texte: string;
+}
+
+/** La question posée avant d'interrompre, selon ce qui tourne (`EtatPartie.nature`). */
+export function interruption(nature: string): Interruption {
+  switch (nature) {
+    case 'banc':
+      return {
+        titre: 'Interrompre la qualification ?',
+        texte:
+          'La mesure en cours est perdue : tant qu’aucun MJ n’est retenu, la prochaine repart de zéro, pour plus ' +
+          'd’une heure. Un MJ déjà retenu reste en place.',
+      };
+    case 'personnage':
+      return {
+        titre: 'Interrompre la création ?',
+        texte: 'Ce personnage n’est pas encore enregistré : il est perdu.',
+      };
+    case 'demo':
+      return { titre: 'Interrompre la démo ?', texte: 'La prochaine repart du début.' };
+    default:
+      return {
+        titre: 'Interrompre la partie ?',
+        texte:
+          'Elle est sauvegardée, puis fermée : tu la reprendras où tu l’as laissée. Un combat à pied reprend au ' +
+          'début de ton dernier tour ; un combat mené par le MJ ne se garde pas. Si la campagne est encore en préparation, ' +
+          'l’étape en cours est à refaire.',
+      };
+  }
+}

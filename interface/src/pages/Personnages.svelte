@@ -9,9 +9,11 @@
 
   interface Props {
     signaler: (texte: string, erreur?: boolean) => void;
+    /** Ouvre une autre page du menu. */
+    ouvrir: (page: string) => boolean;
   }
 
-  let { signaler }: Props = $props();
+  let { signaler, ouvrir }: Props = $props();
 
   let personnages = $state.raw<DescriptionPersonnage[] | null>(null);
   let aSupprimer = $state<DescriptionPersonnage | null>(null);
@@ -48,7 +50,7 @@
 
   function creee() {
     creation = false;
-    signaler('La création se joue dans la page Partie.');
+    ouvrir('partie');
   }
 </script>
 
@@ -66,7 +68,7 @@
           <li>
             <div>
               <strong>{p.nom}</strong>
-              <span class="detail">{p.titre} · {p.genre} · {p.cran}{p.livre ? ' · livré avec le jeu' : ''}</span>
+              <span class="detail">{p.parcours} · {p.genre} · {p.cran}{p.livre ? ' · livré avec le jeu' : ''}</span>
             </div>
             {#if !p.livre}
               <Bouton genre="discret" petit desactive={occupe} onclick={() => (aSupprimer = p)}>Supprimer</Bouton>

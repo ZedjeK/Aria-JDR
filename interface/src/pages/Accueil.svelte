@@ -9,9 +9,11 @@
   interface Props {
     identite: Identite | null;
     signaler: (texte: string, erreur?: boolean) => void;
+    /** Ouvre une autre page du menu. */
+    ouvrir: (page: string) => boolean;
   }
 
-  let { identite, signaler }: Props = $props();
+  let { identite, signaler, ouvrir }: Props = $props();
 
   let mj = $state.raw<EtatMj | null>(null);
   let occupe = $state(false);
@@ -30,7 +32,7 @@
     occupe = true;
     try {
       await jouerDemo();
-      signaler('La démo a commencé : elle se joue dans la page Partie.');
+      ouvrir('partie');
     } catch (e) {
       signaler(messageErreur(e), true);
     } finally {
@@ -43,8 +45,8 @@
 {#if identite}<p class="sous-titre">{identite.promesse}</p>{/if}
 
 <ASavoir>
-  Commence ou reprends une campagne dans la page Partie, prépare un personnage dans Personnages. Le MJ se qualifie
-  une fois par PC, dans « MJ de ce PC ».
+  Commence une campagne dans la page Partie, reprends-la de là ou de Campagnes, prépare un personnage dans
+  Personnages. Le MJ se qualifie une fois par PC, dans « MJ de ce PC ».
 </ASavoir>
 
 <Panneau titre="Le MJ de ce PC" accentue={mj?.qualifie ?? false}>
@@ -55,7 +57,7 @@
   {:else if mj.moteurPresent}
     <p>Pas encore de MJ qualifié sur ce PC : aucune campagne ne démarre sans lui. Qualifie-le dans « MJ de ce PC ».</p>
   {:else}
-    <p>Le serveur du MJ est introuvable ({mj.moteur}) : sans lui, seule la démo se joue.</p>
+    <p>Le serveur du MJ est introuvable : sans lui, seule la démo se joue. « MJ de ce PC » dit où le ranger.</p>
   {/if}
 </Panneau>
 

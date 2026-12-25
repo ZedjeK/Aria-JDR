@@ -158,13 +158,15 @@ Ensuite :
 
 - **Accueil** : le MJ de ce PC, et la démo sans MJ.
 - **Campagnes** : tes campagnes, avec leur univers, leurs réglages, le personnage et où il en est ; la corbeille,
-  d'où une campagne se restaure.
+  d'où une campagne se restaure. À partir de la version qui suivra la 0.4.0, une campagne se reprend aussi d'ici, et
+  « Ouvrir le dossier des données » mène à sa mémoire.
 - **Personnages** : les personnages que tu prépares à l'avance, hors campagne, pour un genre. Kaito, le Netrunner
   de la démo, est livré avec le jeu.
 - **Partie** : la partie en cours. Quand rien ne tourne, c'est d'ici qu'on commence une nouvelle campagne, qu'on en
   reprend une ou qu'on crée un personnage.
 - **Carte** : la carte de la campagne en cours.
-- **MJ de ce PC** : le modèle retenu, son budget de réflexion, et sa qualification.
+- **MJ de ce PC** : le modèle retenu, son budget de réflexion, et sa qualification. À partir de la version qui suivra
+  la 0.4.0, elle liste aussi les modèles que le jeu accepte, avec leur nom de fichier exact.
 - **Réglages du jeu** : le combat à pied et l'habillage des cartes.
 
 Les pastilles du haut disent si un MJ est qualifié et où en est la partie. Le Journal et les Paramètres viennent
@@ -174,7 +176,8 @@ du socle commun des applis Aria.
 saisie, des raccourcis : `état` (ta fiche, ton argent et ton niveau de vie ; le coût de la vie est débité tous les
 7 jours de jeu, voir REGLES.md 13), `inventaire`, `carte`, `monde`, `pistes`. « Quitter la session » : le MJ range
 la scène en cours dans la mémoire, puis viennent la progression des compétences et la sauvegarde.
-« Interrompre la partie » la sauvegarde et la ferme. La partie est aussi sauvegardée après chaque action. Au
+« Interrompre la partie » la sauvegarde et la ferme (à partir de la version qui suivra la 0.4.0, le jeu demande
+confirmation et dit ce qui se perd). La partie est aussi sauvegardée après chaque action. Au
 lancement suivant, la campagne reprend là où tu l'as laissée, et le MJ te rappelle où vous en étiez.
 
 **En combat à pied** (à mains nues, au couteau, au pistolet, au fusil), c'est le code qui mène :

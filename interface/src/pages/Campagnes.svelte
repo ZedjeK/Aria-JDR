@@ -8,17 +8,22 @@
     jeterCampagne,
     listerCampagnes,
     listerCorbeille,
+    ouvrirDonnees,
+    reprendreCampagne,
     restaurerCampagne,
     viderCorbeille,
     type DescriptionCampagne,
     type Jetee,
   } from '../api';
+  import { seReprend } from '../lib/campagnes';
 
   interface Props {
     signaler: (texte: string, erreur?: boolean) => void;
+    /** Ouvre une autre page du menu. */
+    ouvrir: (page: string) => boolean;
   }
 
-  let { signaler }: Props = $props();
+  let { signaler, ouvrir }: Props = $props();
 
   let campagnes = $state.raw<DescriptionCampagne[] | null>(null);
   let corbeille = $state.raw<Jetee[]>([]);
@@ -60,6 +65,26 @@
   const jeter = (nom: string) => agir(() => jeterCampagne(nom), `« ${nom} » est dans la corbeille.`);
   const restaurer = (j: Jetee) => agir(() => restaurerCampagne(j.id), `« ${j.nom} » est restaurée.`);
 
+  async function reprendre(nom: string) {
+    occupe = true;
+    try {
+      await reprendreCampagne(nom);
+      ouvrir('partie');
+    } catch (e) {
+      signaler(messageErreur(e), true);
+    } finally {
+      occupe = false;
+    }
+  }
+
+  async function montrerLeDossier() {
+    try {
+      await ouvrirDonnees();
+    } catch (e) {
+      signaler(messageErreur(e), true);
+    }
+  }
+
   async function vider() {
     aVider = false;
     await agir(() => viderCorbeille(true), 'La corbeille est vidée.');
@@ -68,8 +93,8 @@
 
 <div class="page">
   <ASavoir>
-    Tes campagnes sont dans le dossier de données du jeu. Mettre une campagne à la corbeille ne l'efface pas : elle
-    se restaure tant que la corbeille n'est pas vidée. On commence ou on reprend une campagne dans la page Partie.
+    Chaque campagne a son dossier, dans « campagnes » : sa mémoire s'y lit et s'y retouche, hors partie. Mettre une
+    campagne à la corbeille ne l'efface pas : elle se restaure tant que la corbeille n'est pas vidée.
   </ASavoir>
 
   <Panneau titre="Campagnes">
@@ -93,13 +118,19 @@
                 <span class="detail erreur">illisible ({c.erreur})</span>
               {/if}
             </div>
-            <Bouton genre="discret" petit desactive={occupe} onclick={() => void jeter(c.nom)}>
-              Mettre à la corbeille
-            </Bouton>
+            <div class="actions">
+              {#if seReprend(c)}
+                <Bouton petit desactive={occupe} onclick={() => void reprendre(c.nom)}>Reprendre</Bouton>
+              {/if}
+              <Bouton genre="discret" petit desactive={occupe} onclick={() => void jeter(c.nom)}>
+                Mettre à la corbeille
+              </Bouton>
+            </div>
           </li>
         {/each}
       </ul>
     {/if}
+    <Bouton genre="discret" onclick={() => void montrerLeDossier()}>Ouvrir le dossier des données</Bouton>
   </Panneau>
 
   <Panneau titre="Corbeille">
@@ -151,6 +182,11 @@
     gap: 1rem;
     border-bottom: 1px solid var(--ligne);
     padding-bottom: 0.5rem;
+  }
+  .actions {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
   }
   .detail {
     display: block;

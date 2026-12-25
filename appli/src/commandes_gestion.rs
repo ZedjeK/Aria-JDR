@@ -1,6 +1,8 @@
 //! Les commandes de la gestion : campagnes, corbeille et MJ de ce PC. Chacune figure aussi dans build.rs et dans
 //! capabilities\principale.json. Les lectures qui touchent au disque ou au matériel tournent sur un fil à part.
 
+use std::path::PathBuf;
+use std::process::Command;
 use std::sync::Arc;
 
 use aria_coeur::fenetre::Etat;
@@ -17,6 +19,27 @@ pub async fn etat_mj(etat: State<'_, Etat>) -> Result<EtatMj, String> {
     tauri::async_runtime::spawn_blocking(move || gestion::etat_mj(&donnees))
         .await
         .map_err(|e| format!("lecture du MJ interrompue : {e}"))
+}
+
+/// L'Explorateur de Windows, par son chemin entier : un nom seul serait d'abord cherché à côté de l'exe du jeu.
+fn explorateur() -> PathBuf {
+    std::env::var_os("SystemRoot")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+        .unwrap_or_else(|| PathBuf::from(r"C:\Windows"))
+        .join("explorer.exe")
+}
+
+/// Ouvre le dossier des données dans l'Explorateur : la mémoire des campagnes s'y lit et s'y retouche. L'interface ne
+/// donne aucun chemin, c'est toujours ce dossier-là.
+#[tauri::command]
+pub fn ouvrir_donnees(etat: State<'_, Etat>) -> Result<(), String> {
+    // L'Explorateur rend un code d'erreur même quand il réussit : on ne juge que son lancement.
+    Command::new(explorateur())
+        .arg(etat.dossier.racine())
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| format!("Impossible d'ouvrir le dossier des données : {e}"))
 }
 
 #[tauri::command]
@@ -93,4 +116,18 @@ pub fn supprimer_personnage(etat: State<'_, Etat>, id: String) -> Result<String,
         &format!("Personnage « {nom} » supprimé."),
     );
     Ok(nom)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn l_explorateur_se_lance_par_son_chemin_entier() {
+        let chemin = explorateur();
+        assert!(chemin.is_absolute());
+        assert_eq!(chemin.file_name().and_then(|n| n.to_str()), Some("explorer.exe"));
+        #[cfg(windows)]
+        assert!(chemin.is_file());
+    }
 }
